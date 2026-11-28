@@ -13,7 +13,7 @@ const topics = ["Тревога и переживания", "Отношения 
 
 export default function LandingPage() {
   const { data: session } = authClient.useSession();
-  const destination = session ? "/chat" : "/auth/sign-in";
+  const destination = session ? "/space" : "/auth/sign-in";
   return (
     <main className="landing">
       <header className="landing-nav">
