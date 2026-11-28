@@ -1,0 +1,11 @@
+"use client";
+import "../space.css";
+import {useEffect,useState} from "react";
+import {authClient} from "@/lib/auth/client";
+import {SpaceShell} from "../SpaceShell";
+const prompts=[{id:"needs",tag:"ПОТРЕБНОСТИ",title:"Чего мне сейчас не хватает?",desc:"Попробуй заметить не только проблему, но и то, что могло бы поддержать тебя."},{id:"values",tag:"ЦЕННОСТИ",title:"Что для меня по-настоящему важно?",desc:"Какие принципы ты не хочешь терять, даже когда обстоятельства сложные?"},{id:"patterns",tag:"ПОВТОРЯЮЩИЕСЯ СИТУАЦИИ",title:"Что я замечаю за собой снова и снова?",desc:"Без обвинений: просто посмотри, какие ситуации или реакции повторяются."}];
+export default function SelfPage(){const {data:session}=authClient.useSession();const [answers,setAnswers]=useState<Record<string,string>>({});const [ready,setReady]=useState(false);const key="ap-self-v1:"+(session?.user.email||"account").toLowerCase();useEffect(()=>{if(!session)return;try{setAnswers(JSON.parse(localStorage.getItem(key)||"{}"))}catch{}setReady(true)},[session,key]);useEffect(()=>{if(ready)localStorage.setItem(key,JSON.stringify(answers))},[answers,ready,key]);return <SpaceShell active="self" eyebrow="БЕЗ СПЕШКИ И САМООСУЖДЕНИЯ" title="Разобраться в себе." description="Небольшие вопросы, которые помогают услышать собственные мысли. Здесь нет правильных ответов.">
+<div className="space-reflection-hero"><span>ТВОЯ ТОЧКА ОПОРЫ</span><h2>Не обязательно сразу во всём разобраться.</h2><p>Выбери один вопрос, который откликается сегодня. Можно отвечать коротко, возвращаться позже или оставить поле пустым.</p></div>
+<div className="space-reflection-grid">{prompts.map(p=><article className="reflection-card" key={p.id}><span>{p.tag}</span><h3>{p.title}</h3><p>{p.desc}</p><textarea value={answers[p.id]||""} maxLength={1800} onChange={e=>setAnswers(v=>({...v,[p.id]:e.target.value}))} placeholder="Запиши то, что приходит в голову…"/><div className="reflection-save-row"><small>Сохраняется в этом аккаунте на устройстве</small><button disabled={!ready} onClick={()=>localStorage.setItem(key,JSON.stringify(answers))}>Сохранить</button></div></article>)}</div>
+<div className="library-note">Подсказка: если вопрос вызывает сильные переживания, не нужно заставлять себя продолжать. Можно сделать паузу и вернуться к нему позже.</div>
+</SpaceShell>}
