@@ -90,8 +90,6 @@ export async function POST(request: NextRequest) {
 
     if (!response.ok) {
       const providerError = await response.json().catch(() => null);
-      const providerMessage =
-        typeof providerError?.error?.message === "string" ? providerError.error.message : "";
       console.error("Gemini API request failed", {
         status: response.status,
         statusText: response.statusText,
