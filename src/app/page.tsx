@@ -47,6 +47,15 @@ export default function LandingPage() {
         <div className="intro-grid"><h2>Тебе не нужно<br/><em>проходить через всё</em><br/>в одиночку.</h2><div className="intro-text"><p>Бывают дни, когда сложно понять даже самого себя. Мы создали AI Psychology, чтобы у тебя было место для честного разговора — о большом и маленьком, о важном и о том, что пока трудно назвать.</p><p>Здесь можно говорить как есть. Без правильных формулировок и страха показаться непонятым.</p><Link className="text-link" href={destination}>Попробовать прямо сейчас <span>↗</span></Link></div></div>
       </section>
 
+      <section className="photo-stories" aria-label="Атмосфера AI Psychology">
+        <div className="photo-stories-heading"><div className="section-kicker">НЕБОЛЬШИЕ ПАУЗЫ ДЛЯ СЕБЯ</div><h2>Иногда ясность приходит<br/><em>в тишине.</em></h2><p>Место, чтобы выдохнуть, услышать себя и спокойно поговорить о том, что действительно важно.</p></div>
+        <div className="photo-stories-grid">
+          <figure className="story-photo story-photo-wide"><img src="https://images.unsplash.com/photo-1756244834590-b1a32e94df40?auto=format&fit=crop&w=1400&q=85" alt="Тихое горное озеро на рассвете"/><figcaption>Найти немного тишины</figcaption></figure>
+          <figure className="story-photo"><img src="https://images.unsplash.com/photo-1779129360551-8929a1c51868?auto=format&fit=crop&w=900&q=85" alt="Человек у окна смотрит на озеро и горы"/><figcaption>Побыть наедине с мыслями</figcaption></figure>
+          <figure className="story-photo"><img src="https://images.unsplash.com/photo-1738035249325-602e5f2bff4f?auto=format&fit=crop&w=900&q=85" alt="Двое людей спокойно беседуют за чашкой кофе"/><figcaption>Быть услышанным</figcaption></figure>
+        </div>
+      </section>
+
       <section className="features-section" id="how">
         <div className="section-heading"><div><div className="section-kicker">ПОДДЕРЖКА, КОТОРАЯ НАЧИНАЕТСЯ С ДИАЛОГА</div><h2>От хаоса в мыслях<br/><em>к ясности внутри.</em></h2></div><p>Не обязательно знать, с чего начать. Достаточно рассказать, что происходит — дальше разберёмся вместе.</p></div>
         <div className="feature-grid">{features.map((item)=><article className="feature-card" key={item.n}><div className="feature-number">{item.n}</div><div className="feature-icon">{item.n==="01"?"◌":item.n==="02"?"⌁":"↗"}</div><h3>{item.title}</h3><p>{item.text}</p></article>)}</div>
@@ -60,6 +69,12 @@ export default function LandingPage() {
       <section className="steps-section">
         <div className="section-kicker">ВСЁ ПРОСТО</div><h2>Три шага. <em>Один разговор.</em></h2>
         <div className="steps-grid"><div><span>01</span><h3>Открой чат</h3><p>Войди или создай аккаунт — твои разговоры будут доступны в твоём пространстве.</p></div><div><span>02</span><h3>Расскажи, что чувствуешь</h3><p>Можно начать с одной фразы, вопроса или просто с того, что накопилось.</p></div><div><span>03</span><h3>Разберёмся вместе</h3><p>Обсудим ситуацию, посмотрим на неё с разных сторон и подумаем о следующих шагах.</p></div></div>
+      </section>
+
+      <section className="quiet-banner">
+        <img src="https://images.unsplash.com/photo-1770228227994-0034e0b24e1a?auto=format&fit=crop&w=1800&q=85" alt="Спокойный момент у окна с чашкой кофе"/>
+        <div className="quiet-banner-shade"/>
+        <div className="quiet-banner-copy"><span className="section-kicker">МОЖНО НЕ СПЕШИТЬ</span><h2>Начни с одного<br/><em>честного разговора.</em></h2></div>
       </section>
 
       <section className="closing-section">
