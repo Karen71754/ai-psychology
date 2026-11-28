@@ -121,3 +121,75 @@ html{scroll-behavior:smooth}
     linear-gradient(145deg, #0b1118 0%, #090d12 52%, #0c1118 100%);
   background-attachment: fixed;
 }
+
+
+/* Full-screen conversation: no frame, panel, or decorative overlay */
+.app-shell {
+  min-height: 100dvh;
+  background: transparent;
+}
+.app-shell::before { display: none; }
+.main {
+  min-height: 100dvh;
+  background-color: #090d12;
+  background-image:
+    radial-gradient(ellipse at 18% 12%, rgba(80,119,151,.19) 0%, transparent 43%),
+    radial-gradient(ellipse at 84% 78%, rgba(93,111,139,.13) 0%, transparent 42%),
+    linear-gradient(145deg,#0b1118 0%,#090d12 55%,#0c1118 100%);
+  background-attachment: fixed;
+}
+.conversation {
+  width: 100%;
+  max-width: none;
+  min-height: calc(100dvh - 65px);
+  margin: 0;
+  padding: 28px clamp(22px,5vw,76px) 20px;
+}
+.conversation-title { max-width: 100%; }
+.messages {
+  flex: 1;
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+  padding: 30px 0 26px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  background-image: none;
+  box-shadow: none;
+  overflow-y: auto;
+}
+.messages::before, .messages::after { display: none !important; }
+.message-line { max-width: min(100%, 980px); }
+.message-content { max-width: 100%; }
+.assistant .message-content {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.assistant .message-text { color: #edf3f8; }
+.user .message-content { max-width: min(78%, 780px); }
+.composer-area { width: min(100%, 980px); max-width: 980px; }
+.assistant-mark img { animation: none !important; }
+@media(max-width:760px) {
+  .conversation {
+    min-height: calc(100dvh - 58px);
+    padding: 20px 16px 14px;
+  }
+  .messages {
+    min-height: 0;
+    max-height: none;
+    margin: 0;
+    padding: 22px 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .assistant .message-content { padding: 0; }
+  .user .message-content { max-width: 88%; }
+}
