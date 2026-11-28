@@ -5,7 +5,7 @@ import { checkRateLimit, ensureDatabase } from "@/lib/db";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const VALID_KEY = /^(chats|moods|journal|goals|practices|self|relationships|materials|day:\d{4}-\d{2}-\d{2})$/;
+const VALID_KEY = /^(chats|moods|journal|goals|practices|self|relationships|materials|memory|day:\d{4}-\d{2}-\d{2})$/;
 const MAX_PAYLOAD_BYTES = 3_500_000;
 
 function response(data: unknown, status = 200) {
@@ -65,6 +65,13 @@ export async function PUT(request: NextRequest) {
     const key = typeof body.key === "string" ? body.key : "";
     if (!VALID_KEY.test(key) || !Object.prototype.hasOwnProperty.call(body, "data")) {
       return response({ error: "Некорректные данные." }, 400);
+    }
+
+    if (key === "memory") {
+      const value = body.data as Record<string, unknown> | null;
+      if (!value || typeof value !== "object" || typeof value.enabled !== "boolean") {
+        return response({ error: "Некорректные настройки памяти." }, 400);
+      }
     }
 
     const allowed = await checkRateLimit(userId, "user-data", { perMinute: 90, perDay: 2500 });

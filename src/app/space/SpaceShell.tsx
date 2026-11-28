@@ -16,6 +16,7 @@ const items = [
   { href:"/space/relationships", key:"relationships", label:"Мои отношения", icon:"users" },
   { href:"/space/day", key:"day", label:"Мой день", icon:"sun" },
   { href:"/space/materials", key:"materials", label:"Мои материалы", icon:"bookmark" },
+  { href:"/space/memory", key:"memory", label:"Живая память", icon:"brain" },
 ];
 function Icon({name}:{name:string}) {
   const paths:Record<string,string> = {
@@ -28,6 +29,7 @@ function Icon({name}:{name:string}) {
     users:"M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z M20 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75",
     sun:"M12 3v2 M12 19v2 M3 12h2 M19 12h2 M5.64 5.64l1.42 1.42 M16.94 16.94l1.42 1.42 M18.36 5.64l-1.42 1.42 M7.06 16.94l-1.42 1.42 M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z",
     bookmark:"M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4V4.5Z",
+    brain:"M12 4a3 3 0 0 0-5.8 1.1A3.5 3.5 0 0 0 4 11a3.5 3.5 0 0 0 2.2 5.9A3 3 0 0 0 12 18 M12 4a3 3 0 0 1 5.8 1.1A3.5 3.5 0 0 1 20 11a3.5 3.5 0 0 1-2.2 5.9A3 3 0 0 1 12 18 M12 4v16 M8 9h2 M14 13h2",
   };
   return <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]||paths.grid}/></svg>;
 }
