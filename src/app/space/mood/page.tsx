@@ -5,13 +5,13 @@ import {SpaceShell} from "../SpaceShell";
 import {authClient} from "@/lib/auth/client";
 type Mood={value:string;label:string;note:string;date:string};
 const options=[{value:"😔",label:"Тяжело",hint:"Сегодня непросто"},{value:"😕",label:"Не очень",hint:"Есть о чём подумать"},{value:"😐",label:"Нормально",hint:"День как день"},{value:"🙂",label:"Хорошо",hint:"Есть спокойствие"},{value:"😊",label:"Отлично",hint:"Чувствую себя хорошо"}];
-const today=()=>new Date().toLocaleDateString("ru-CA");
+const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")};
 export default function MoodPage(){
  const {data:session}=authClient.useSession();
- const [items,setItems]=useState<Mood[]>([]);const [note,setNote]=useState("");const [ready,setReady]=useState(false);
+ const [items,setItems]=useState<Mood[]>([]);const [note,setNote]=useState("");const [loadedKey,setLoadedKey]=useState("");
  const account=(session?.user.email||"account").toLowerCase();
- useEffect(()=>{if(!session)return;try{setItems(JSON.parse(localStorage.getItem("ap-moods-v1:"+account)||"[]"))}catch{}setReady(true)},[session,account]);
- useEffect(()=>{if(ready)localStorage.setItem("ap-moods-v1:"+account,JSON.stringify(items))},[items,ready,account]);
+ useEffect(()=>{if(!session)return;setLoadedKey("");try{setItems(JSON.parse(localStorage.getItem("ap-moods-v1:"+account)||"[]"))}catch{setItems([])}setLoadedKey(account)},[session,account]);
+ useEffect(()=>{if(loadedKey===account)localStorage.setItem("ap-moods-v1:"+account,JSON.stringify(items))},[items,loadedKey,account]);
  const current=items.find(x=>x.date===today());
  function save(value:string){setItems(prev=>[{value,label:options.find(x=>x.value===value)?.label||"",note:note.trim(),date:today()},...prev.filter(x=>x.date!==today())]);setNote("")}
  return <SpaceShell active="mood" eyebrow="ЗАМЕТЬ, ЧТО ПРОИСХОДИТ ВНУТРИ" title="Настроение." description="Не оценивай себя — просто отметь, как ты чувствуешь себя сегодня.">
