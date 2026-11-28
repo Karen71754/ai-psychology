@@ -4,7 +4,13 @@ import { auth } from "@/lib/auth/server";
 
 export const runtime = "nodejs";
 const MAX_MESSAGES = 24;
-const MAX_MESSAGE_LENGTH = 6000;\nconst MODE_GUIDANCE: Record<string, string> = {\n  listen: "Режим «Выслушать»: сначала внимательно выслушай, отражай чувства и задавай бережные уточняющие вопросы. Не спеши давать советы, пока пользователь сам их не попросит.",\n  advice: "Режим «Нужен совет»: помоги разобраться в ситуации и предложи конкретные, реалистичные следующие шаги. Не навязывай решение.",\n  honest: "Режим «Честный разговор»: говори прямо и уважительно, отмечай противоречия и возможные последствия, не унижай и не осуждай.",\n  flexible: "Режим «Гибкий»: самостоятельно подбирай баланс поддержки, вопросов и практических советов по контексту."\n};
+const MAX_MESSAGE_LENGTH = 6000;
+const MODE_GUIDANCE: Record<string, string> = {
+  listen: "Режим «Выслушать»: сначала внимательно выслушай, отражай чувства и задавай бережные уточняющие вопросы. Не спеши давать советы, пока пользователь сам их не попросит.",
+  advice: "Режим «Нужен совет»: помоги разобраться в ситуации и предложи конкретные, реалистичные следующие шаги. Не навязывай решение.",
+  honest: "Режим «Честный разговор»: говори прямо и уважительно, отмечай противоречия и возможные последствия, не унижай и не осуждай.",
+  flexible: "Режим «Гибкий»: самостоятельно подбирай баланс поддержки, вопросов и практических советов по контексту."
+};
 type ChatMessage = { role: "user" | "assistant"; content: string };
 
 export async function POST(request: NextRequest) {
@@ -14,7 +20,8 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "На сервере не настроен GEMINI_API_KEY." }, { status: 503 });
     }
 
-    const body = await request.json();\n    const mode = typeof body?.mode === "string" && MODE_GUIDANCE[body.mode] ? body.mode : "flexible";
+    const body = await request.json();
+    const mode = typeof body?.mode === "string" && MODE_GUIDANCE[body.mode] ? body.mode : "flexible";
     if (!Array.isArray(body?.messages) || body.messages.length === 0) {
       return NextResponse.json({ error: "Добавь сообщение, чтобы начать разговор." }, { status: 400 });
     }
@@ -47,7 +54,10 @@ export async function POST(request: NextRequest) {
         },
         body: JSON.stringify({
           systemInstruction: {
-            parts: [{ text: `${PSYCHOLOGY_SYSTEM_PROMPT}\\n\\nТЕКУЩИЙ РЕЖИМ ОБЩЕНИЯ:\\n${MODE_GUIDANCE[mode]}` }],
+            parts: [{ text: `${PSYCHOLOGY_SYSTEM_PROMPT}\
+\
+ТЕКУЩИЙ РЕЖИМ ОБЩЕНИЯ:\
+${MODE_GUIDANCE[mode]}` }],
           },
           contents: messages.map((message) => ({
             role: message.role === "assistant" ? "model" : "user",
