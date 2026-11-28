@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { ReactNode } from "react";
+import { ReactNode, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth/client";
 
@@ -32,7 +32,8 @@ function Icon({name}:{name:string}) {
 export function SpaceShell({active,eyebrow,title,description,children}:{active:string;eyebrow:string;title:string;description:string;children:ReactNode}) {
   const router=useRouter();
   const {data:session,isPending}=authClient.useSession();
-  if(isPending||!session) return <main className="auth-loading"><img src="/ai-orb.svg" width="52" height="52" alt=""/><p>Открываем твоё пространство…</p></main>;
+  useEffect(()=>{if(!isPending&&!session)router.replace("/auth/sign-in")},[isPending,session,router]);
+  if(isPending||!session) return <main className="auth-loading"><img src="/ai-orb.svg" width="52" height="52" alt=""/><p>{isPending?"Открываем твоё пространство…":"Перенаправляем на страницу входа…"}</p></main>;
   return <main className="space-app">
     <aside className="space-rail">
       <Link href="/space" className="space-logo"><img src="/ai-orb.svg" alt=""/><span>AI <b>Psychology</b></span></Link>
