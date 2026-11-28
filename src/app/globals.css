@@ -399,3 +399,46 @@ p,li,.message-text,.chat-name,.space-feature-card p { font-family:'Plus Jakarta 
   .story-photo img,.story-photo-wide img { height:300px; }
   .story-photo figcaption { min-height:70px;margin-top:11px;padding:15px 34px 15px 18px;font-size:18px;border-radius:13px; }
 }
+
+
+/* Hard layout guarantee: captions are normal-flow siblings BELOW each photo */
+.photo-stories-grid > figure.story-photo,
+.photo-stories-grid > figure.story-photo-wide {
+  display:grid !important;
+  grid-template-rows:auto auto !important;
+  align-content:start !important;
+  height:auto !important;
+  min-height:0 !important;
+  overflow:visible !important;
+}
+.photo-stories-grid > figure.story-photo > img {
+  grid-row:1 !important;
+  display:block !important;
+  position:relative !important;
+  width:100% !important;
+  height:clamp(260px,29vw,430px) !important;
+  min-height:0 !important;
+  margin:0 !important;
+}
+.photo-stories-grid > figure.story-photo-wide > img {
+  height:clamp(300px,34vw,480px) !important;
+}
+.photo-stories-grid > figure.story-photo > figcaption {
+  grid-row:2 !important;
+  position:static !important;
+  inset:auto !important;
+  display:flex !important;
+  width:100% !important;
+  margin:15px 0 0 !important;
+  transform:none;
+  z-index:1;
+}
+@media(max-width:700px) {
+  .photo-stories-grid > figure.story-photo > img,
+  .photo-stories-grid > figure.story-photo-wide > img {
+    height:300px !important;
+  }
+  .photo-stories-grid > figure.story-photo > figcaption {
+    margin-top:12px !important;
+  }
+}
