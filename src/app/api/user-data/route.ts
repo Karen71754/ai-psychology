@@ -6,7 +6,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const VALID_KEY = /^(chats|moods|journal|goals|practices|self|relationships|materials|day:\\d{4}-\\d{2}-\\d{2})$/;
-const MAX_PAYLOAD_BYTES = 2_000_000;
+const MAX_PAYLOAD_BYTES = 3_500_000;
 
 function response(data: unknown, status = 200) {
   return NextResponse.json(data, {
@@ -68,7 +68,7 @@ export async function PUT(request: NextRequest) {
     const serialized = JSON.stringify(body.data);
     await sql`
       INSERT INTO ai_user_data (user_id, data_key, payload, updated_at)
-      VALUES (${userId}, ${serialized}::jsonb, NOW())
+      VALUES (${userId}, ${key}, ${serialized}::jsonb, NOW())
       ON CONFLICT (user_id, data_key)
       DO UPDATE SET payload = EXCLUDED.payload, updated_at = NOW()
     `;
