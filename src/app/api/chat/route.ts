@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { PSYCHOLOGY_SYSTEM_PROMPT } from "@/lib/prompts";
 import { auth } from "@/lib/auth/server";
+import { checkRateLimit } from "@/lib/db";
 
 export const runtime = "nodejs";
 const MAX_MESSAGES = 24;
@@ -18,6 +19,19 @@ export async function POST(request: NextRequest) {
     const { data: session } = await auth.getSession();
     if (!session?.user) {
       return NextResponse.json({ error: "Войди в аккаунт, чтобы продолжить разговор." }, { status: 401 });
+    }
+
+    try {
+      const allowed = await checkRateLimit(String(session.user.id), "ai-chat", { perMinute: 8, perDay: 120 });
+      if (!allowed) {
+        return NextResponse.json(
+          { error: "Ты отправляешь сообщения слишком часто. Сделай небольшую паузу и попробуй снова." },
+          { status: 429 },
+        );
+      }
+    } catch (rateLimitError) {
+      // Keep the assistant available if the rate-limit table is temporarily unavailable.
+      console.error("Chat rate limit check failed", rateLimitError instanceof Error ? rateLimitError.message : "Unknown error");
     }
 
     const apiKey = process.env.GEMINI_API_KEY;
