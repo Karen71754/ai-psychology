@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { AuthView } from "@neondatabase/auth-ui";
 import { authClient } from "@/lib/auth/client";
@@ -18,7 +19,7 @@ export function AuthScreen({ path }: { path: string }) {
   const [notice, setNotice] = useState("");
 
   if (!["sign-in", "sign-up"].includes(path)) {
-    return <main className="auth-screen auth-screen-legacy"><div className="auth-brand"><span className="auth-mark"><img src="/ai-orb.svg" alt="" /></span><div><strong>AI Psychology</strong><span>Твоё пространство для разговора</span></div></div><AuthView path={path} /></main>;
+    return <main className="auth-screen auth-screen-legacy"><div className="auth-brand"><span className="auth-mark"><Image src="/ai-orb.svg" alt="" width={28} height={28} /></span><div><strong>AI Psychology</strong><span>Твоё пространство для разговора</span></div></div><AuthView path={path} /></main>;
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
