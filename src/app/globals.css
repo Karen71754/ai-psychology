@@ -112,96 +112,12 @@ html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){.assistant-mark img{animation:none}}
 
 
-/* Unified chat canvas, navigation and authentication polish */
-.main{position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 34%,rgba(89,133,170,.075),transparent 52%),linear-gradient(180deg,rgba(13,19,26,.35),rgba(7,10,14,.12))}
-.main:before{content:"";position:absolute;inset:65px 0 0;z-index:-1;pointer-events:none;opacity:.38;background-image:radial-gradient(circle at 1px 1px,rgba(190,219,242,.23) .8px,transparent 1px),linear-gradient(60deg,transparent 49.8%,rgba(156,195,225,.055) 50%,transparent 50.2%),linear-gradient(-60deg,transparent 49.8%,rgba(156,195,225,.04) 50%,transparent 50.2%);background-size:27px 27px,112px 112px,112px 112px;mask-image:radial-gradient(ellipse at 50% 45%,black 0%,transparent 78%)}
-.conversation{position:relative;width:min(1040px,100%);padding:30px 38px 24px}
-.conversation-title{padding:0 3px 22px}
-.messages{position:relative;isolation:isolate;max-width:100%;margin:16px 0 18px;padding:31px 28px 30px;gap:25px;border:1px solid rgba(164,201,230,.12);border-radius:26px;background:linear-gradient(145deg,rgba(19,28,38,.78),rgba(11,16,23,.64));box-shadow:inset 0 1px rgba(255,255,255,.035),0 22px 65px rgba(0,0,0,.2);background-image:radial-gradient(ellipse at 12% 0%,rgba(110,166,210,.10),transparent 38%),radial-gradient(ellipse at 92% 100%,rgba(110,166,210,.07),transparent 40%),radial-gradient(circle at 1px 1px,rgba(184,216,240,.12) .7px,transparent .9px);background-size:auto,auto,23px 23px}
-.messages:before,.messages:after{content:"";position:absolute;z-index:-1;pointer-events:none;border:1px solid rgba(164,204,235,.10);border-radius:50%;width:310px;height:310px;right:-175px;top:-190px;box-shadow:0 0 0 25px rgba(164,204,235,.018),0 0 0 52px rgba(164,204,235,.012)}
-.messages:after{width:210px;height:210px;right:auto;left:-125px;top:auto;bottom:-135px;box-shadow:0 0 0 24px rgba(164,204,235,.016),0 0 0 49px rgba(164,204,235,.01)}
-.message-line{max-width:min(100%,850px);gap:13px}
-.message-content{max-width:min(100%,790px)}
-.assistant .message-content{padding:15px 19px 10px;border:1px solid rgba(165,202,231,.095);border-radius:18px 18px 18px 5px;background:linear-gradient(145deg,rgba(28,39,51,.74),rgba(16,23,31,.64));box-shadow:inset 0 1px rgba(255,255,255,.025),0 10px 30px rgba(0,0,0,.13)}
-.assistant .message-text{font-size:16px;line-height:1.9;color:#edf3f8}
-.user .message-content{max-width:min(78%,720px)}
-.user .message-text{font-size:16px;line-height:1.85;padding:17px 21px;border-radius:20px 6px 20px 20px;border:1px solid rgba(172,207,234,.18);background:linear-gradient(145deg,rgba(62,83,103,.82),rgba(31,45,59,.94));box-shadow:0 12px 34px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.06)}
-.message-author{font-size:10px;letter-spacing:.35px}
-.assistant .message-tools{padding-left:2px}
-.composer-area{max-width:940px}
-.composer{border:1px solid rgba(157,198,231,.24);background:linear-gradient(145deg,rgba(25,36,48,.97),rgba(13,20,28,.98));box-shadow:0 18px 55px rgba(0,0,0,.4),inset 0 1px rgba(255,255,255,.055)}
-.composer:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.3;background-image:radial-gradient(circle at 1px 1px,rgba(188,220,245,.14) .7px,transparent .9px);background-size:18px 18px;mask-image:linear-gradient(90deg,black,transparent 70%)}
-.composer textarea,.composer button{position:relative;z-index:1}
-.new-chat{height:48px;gap:12px;padding:0 13px;border-radius:14px;border:1px solid rgba(160,199,229,.25);background:linear-gradient(110deg,rgba(116,164,203,.18),rgba(255,255,255,.045));box-shadow:inset 0 1px rgba(255,255,255,.045);font-size:12px;font-weight:650;letter-spacing:.05px}
-.new-chat svg{width:17px;height:17px;flex:0 0 17px;padding:3px;box-sizing:content-box;border:1px solid rgba(185,218,244,.23);border-radius:8px;color:#d9edfc;background:rgba(137,184,220,.13)}
-.new-chat kbd{padding:4px 6px;border-radius:6px;color:#9eafbd;background:rgba(4,10,16,.35);border-color:rgba(171,205,232,.12)}
-.new-chat:hover{background:linear-gradient(110deg,rgba(116,164,203,.27),rgba(255,255,255,.075));border-color:rgba(172,211,242,.4);box-shadow:0 10px 30px rgba(0,0,0,.22),0 0 24px rgba(110,166,210,.08)}
-.top-new{height:36px;padding:0 13px;border-radius:11px;border-color:rgba(160,199,229,.2);background:rgba(104,151,190,.11);color:#dcebf7;font-weight:600;transition:all .2s}
-.top-new:hover{transform:translateY(-1px);background:rgba(104,151,190,.2);border-color:rgba(172,211,242,.38)}
-.search-box,.archive-toggle{min-height:40px;border-radius:11px}
-.chat-entry{min-height:39px;border-radius:10px}
-.chat-entry.active{box-shadow:inset 2px 0 rgba(163,205,238,.75);background:linear-gradient(90deg,rgba(116,164,203,.15),rgba(116,164,203,.045))}
-.chat-name{font-size:11.5px}
-.auth-screen-custom{background:#080d13;color:#eef4f9}
-.auth-atmosphere{background:radial-gradient(ellipse at 14% 42%,rgba(91,145,190,.18),transparent 42%),radial-gradient(ellipse at 84% 17%,rgba(153,195,226,.09),transparent 36%),radial-gradient(ellipse at 55% 100%,rgba(53,91,125,.09),transparent 40%)}
-.auth-atmosphere span{border-color:rgba(161,202,234,.11)}
-.auth-mark{width:44px;height:44px;padding:0;overflow:hidden;border:1px solid rgba(168,207,237,.32);border-radius:15px;background:radial-gradient(circle at 50% 45%,rgba(114,169,211,.25),#111c27 75%);box-shadow:0 0 28px rgba(105,165,211,.12)}
-.auth-mark img{width:100%;height:100%;display:block;object-fit:cover}
-.auth-layout{width:min(1080px,100%);grid-template-columns:minmax(0,1fr) minmax(390px,450px);gap:clamp(38px,7vw,100px);align-items:center}
-.auth-welcome{max-width:480px}
-.auth-eyebrow{color:#a9c5db;letter-spacing:1.65px}
-.auth-welcome h1{max-width:470px;font-size:clamp(42px,4.2vw,58px);line-height:1.12;letter-spacing:-2.4px}
-.auth-welcome h1 em{color:#b5d1e7}
-.auth-welcome>p{font-size:13px;line-height:1.95;color:#a8b6c2}
-.auth-trust{color:#c3d9e9}
-.auth-trust small{color:#8294a4}
-.auth-card{width:100%;padding:32px 32px 27px;border:1px solid rgba(171,207,234,.2);border-radius:22px;background:linear-gradient(150deg,rgba(24,36,48,.97),rgba(12,19,27,.99));box-shadow:0 32px 100px rgba(0,0,0,.58),inset 0 1px rgba(255,255,255,.055);backdrop-filter:blur(28px)}
-.auth-card-top{display:flex;flex-direction:column;align-items:stretch;gap:15px}
-.auth-card-kicker{font-size:9px;letter-spacing:1.6px;color:#91aec4}
-.auth-mode-tabs{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid rgba(166,203,231,.14);border-radius:12px;background:rgba(4,10,16,.56)}
-.auth-mode-tabs button{min-height:38px;padding:9px 12px;border-radius:9px;color:#9eafbd;font-size:11px;font-weight:600;transition:all .2s}
-.auth-mode-tabs button.active{background:linear-gradient(135deg,#d9eaf6,#a8c8df);color:#142332;box-shadow:0 5px 16px rgba(103,159,201,.17)}
-.auth-card h2{margin:24px 0 7px;font-size:25px;letter-spacing:-.8px}
-.auth-card-subtitle{margin:0 0 23px;font-size:11px;line-height:1.6;color:#9aabba}
-.google-auth{height:47px;border:1px solid rgba(171,207,234,.2);border-radius:11px;background:rgba(255,255,255,.045);font-size:11px;font-weight:600}
-.google-auth:hover{background:rgba(133,181,218,.1);border-color:rgba(171,207,234,.38)}
-.auth-divider{gap:14px;margin:21px 0;color:#8497a7;font-size:9px}
-.auth-divider span{background:rgba(171,207,234,.15)}
-.auth-form{gap:17px}
-.auth-form label{gap:8px;color:#c5d3de;font-size:10px;font-weight:600}
-.auth-form input{height:47px;padding:0 14px;border:1px solid rgba(171,207,234,.16);border-radius:10px;background:rgba(4,10,16,.48);font-size:12px;color:#f0f6fb}
-.auth-form input::placeholder{color:#718494}
-.auth-form input:focus{border-color:#9dc6e4;box-shadow:0 0 0 3px rgba(126,180,219,.11)}
-.password-field{width:100%;display:flex;align-items:center}
-.password-field input{padding-right:82px}
-.password-field button{right:11px;color:#a9c5da;font-size:10px;font-weight:600}
-.auth-forgot a{color:#a9cbe3;font-size:10px}
-.auth-submit{height:49px;margin-top:3px;border:1px solid rgba(230,244,255,.3);border-radius:11px;background:linear-gradient(120deg,#dcecf8,#9fc2dc);color:#122231;font-size:12px;font-weight:750;box-shadow:0 10px 26px rgba(89,145,188,.18)}
-.auth-submit:hover:not(:disabled){filter:brightness(1.07);box-shadow:0 13px 30px rgba(89,145,188,.25)}
-.auth-error,.auth-notice{border-radius:10px;font-size:10px}
-.auth-switch{margin:21px 0 0;color:#9aabba;font-size:10px}
-.auth-switch button{color:#b8d7ed;font-size:10px}
-.auth-legal{margin-top:20px;color:#75899a;font-size:9px}
-.auth-home-link{color:#a2b6c7!important}
-.auth-screen-legacy{background:#080d13}
-@media(max-width:900px){.auth-layout{grid-template-columns:1fr minmax(360px,420px);gap:30px}.auth-welcome h1{font-size:42px}}
-@media(max-width:700px){
- .conversation{padding:22px 15px 16px}
- .messages{margin:12px 0 15px;padding:22px 13px 23px;border-radius:20px;gap:21px;max-height:calc(100vh - 300px)}
- .assistant .message-content{padding:13px 14px 8px}
- .assistant .message-text,.user .message-text{font-size:15px;line-height:1.8}
- .user .message-content{max-width:88%}
- .user .message-text{padding:14px 16px}
- .auth-screen-custom{padding:82px 17px 62px}
- .auth-layout{display:flex;flex-direction:column;gap:24px;margin:38px auto 24px;width:min(460px,100%)}
- .auth-welcome{max-width:none}
- .auth-welcome h1{font-size:37px;line-height:1.12;margin:14px 0 9px}
- .auth-welcome>p{font-size:11px;line-height:1.7}
- .auth-card{padding:24px 20px 22px;border-radius:19px}
- .auth-card-top{gap:12px}
- .auth-mode-tabs button{min-height:40px;font-size:10px}
- .auth-card h2{font-size:23px;margin-top:20px}
- .auth-trust{display:none}
+/* Calm static background — keep the conversation itself unobstructed */
+.main {
+  background-color: #090d12;
+  background-image:
+    radial-gradient(ellipse at 18% 18%, rgba(80, 119, 151, 0.16) 0%, transparent 42%),
+    radial-gradient(ellipse at 82% 72%, rgba(93, 111, 139, 0.11) 0%, transparent 40%),
+    linear-gradient(145deg, #0b1118 0%, #090d12 52%, #0c1118 100%);
+  background-attachment: fixed;
 }
-@media(max-width:390px){.auth-mode-tabs button{padding:8px 5px;font-size:9px}.auth-card{padding:21px 16px}}
-@media(prefers-reduced-motion:reduce){.messages:before,.messages:after{display:none}}
