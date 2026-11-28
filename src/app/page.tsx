@@ -12,6 +12,20 @@ const makeId = () => typeof crypto !== "undefined" && "randomUUID" in crypto ? c
 const makeChat = (): Chat => ({ id: makeId(), title: "Новый чат", messages: [welcome], updatedAt: Date.now() });
 const day = (value: number) => new Date(value).toLocaleDateString("ru-RU");
 
+function Icon({name}: {name: "plus"|"search"|"archive"|"message"|"more"|"menu"|"close"|"logout"}) {
+  const paths: Record<string, string> = {
+    plus: "M12 5v14M5 12h14",
+    search: "m20 20-4.4-4.4M10.8 17a6.2 6.2 0 1 0 0-12.4 6.2 6.2 0 0 0 0 12.4Z",
+    archive: "M3 5h18v4H3zM5 9v10h14V9M10 13h4",
+    message: "M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l-2 2v-9.5A7.5 7.5 0 0 1 10.5 4H12a8 8 0 0 1 8 7.5Z",
+    more: "M5 12h.01M12 12h.01M19 12h.01",
+    menu: "M4 6h16M4 12h16M4 18h16",
+    close: "M6 6l12 12M18 6 6 18",
+    logout: "M10 17l5-5-5-5M15 12H3M21 19V5"
+  };
+  return <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={paths[name]}/></svg>;
+}
+
 export default function Home() {
   const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
@@ -43,6 +57,24 @@ export default function Home() {
   const active = chats.find(c => c.id === activeId) || chats.find(c => !c.archived) || chats[0];
   const messages = active?.messages || [welcome];
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" }); }, [messages, loading]);
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        const chat = makeChat();
+        setChats(prev => [chat, ...prev]);
+        setActiveId(chat.id);
+        setInput("");
+        setError("");
+        setSearch("");
+        setArchivedView(false);
+        setMobileOpen(false);
+      }
+      if (event.key === "Escape") { setMenuId(""); setMobileOpen(false); }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   const filtered = useMemo(() => chats.filter(c => (archivedView ? c.archived : !c.archived) && c.title.toLowerCase().includes(search.toLowerCase())).sort((a,b) => Number(!!b.pinned)-Number(!!a.pinned) || b.updatedAt-a.updatedAt), [chats, search, archivedView]);
   const groups = useMemo(() => {
@@ -91,21 +123,21 @@ export default function Home() {
   return <main className="app-shell">
     {mobileOpen&&<button className="mobile-scrim" aria-label="Закрыть меню" onClick={()=>setMobileOpen(false)}/>}
     <aside className={`sidebar ${mobileOpen?"sidebar-open":""}`}>
-      <div className="sidebar-head"><a className="brand" href="#top"><img src="/icon.svg" alt=""/><span>AI <b>Psychology</b></span></a><button className="icon-btn mobile-close" onClick={()=>setMobileOpen(false)} aria-label="Закрыть меню">×</button></div>
-      <button className="new-chat" onClick={newChat}><span>＋</span> Новый чат <kbd>Ctrl K</kbd></button>
-      <label className="search-box"><span>⌕</span><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Поиск по чатам" aria-label="Поиск по чатам"/></label>
-      <button className={`archive-toggle ${archivedView?"selected":""}`} onClick={()=>setArchivedView(v=>!v)}>{archivedView?"← Все чаты":"▣ Архив"}</button>
+      <div className="sidebar-head"><a className="brand" href="#top"><img src="/icon.svg" alt=""/><span>AI <b>Psychology</b></span></a><button className="icon-btn mobile-close" onClick={()=>setMobileOpen(false)} aria-label="Закрыть меню"><Icon name="close"/></button></div>
+      <button className="new-chat" onClick={newChat}><Icon name="plus"/> Новый чат <kbd>Ctrl K</kbd></button>
+      <label className="search-box"><Icon name="search"/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Поиск по чатам" aria-label="Поиск по чатам"/></label>
+      <button className={`archive-toggle ${archivedView?"selected":""}`} onClick={()=>setArchivedView(v=>!v)}>{archivedView?"← Все чаты":<><Icon name="archive"/> Архив</>}</button>
       <div className="history-scroll">
         {groups.length?groups.map(g=><section className="history-group" key={g.title}><div className="group-title">{g.title}</div>{g.items.map(c=><div className={`chat-entry ${active?.id===c.id?"active":""}`} key={c.id}>
-          <button className="chat-select" onClick={()=>{setActiveId(c.id);setMobileOpen(false);setError("");}}><span className="chat-glyph">◌</span><span className="chat-name">{c.title}</span></button>
-          <button className="chat-more" onClick={()=>setMenuId(menuId===c.id?"":c.id)} aria-label="Действия с чатом">•••</button>
+          <button className="chat-select" onClick={()=>{setActiveId(c.id);setMobileOpen(false);setError("");}}><span className="chat-glyph"><Icon name="message"/></span><span className="chat-name">{c.title}</span></button>
+          <button className="chat-more" onClick={()=>setMenuId(menuId===c.id?"":c.id)} aria-label="Действия с чатом"><Icon name="more"/></button>
           {menuId===c.id&&<div className="chat-menu"><button onClick={()=>{patchChat(c.id,{pinned:!c.pinned});setMenuId("");}}>{c.pinned?"Открепить":"Закрепить"}</button><button onClick={()=>rename(c)}>Переименовать</button><button onClick={()=>{patchChat(c.id,{archived:!c.archived});setMenuId("");if(activeId===c.id){const next=chats.find(x=>x.id!==c.id&&!x.archived);if(next)setActiveId(next.id);}}}>{c.archived?"Вернуть из архива":"В архив"}</button><button className="danger" onClick={()=>remove(c)}>Удалить</button></div>}
         </div>)}</section>):<div className="no-chats">{search?"Ничего не найдено":"Здесь появятся твои разговоры"}</div>}
       </div>
-      <div className="sidebar-footer"><div className="user-chip"><span className="user-avatar">{(session.user.name||session.user.email||"A").slice(0,1).toUpperCase()}</span><span className="user-meta"><b>{session.user.name||"Мой аккаунт"}</b><small>{session.user.email}</small></span><button className="logout" title="Выйти" onClick={()=>authClient.signOut().then(()=>router.replace("/auth/sign-in"))}>↗</button></div></div>
+      <div className="sidebar-footer"><div className="user-chip"><span className="user-avatar">{(session.user.name||session.user.email||"A").slice(0,1).toUpperCase()}</span><span className="user-meta"><b>{session.user.name||"Мой аккаунт"}</b><small>{session.user.email}</small></span><button className="logout" title="Выйти" aria-label="Выйти" onClick={()=>authClient.signOut().then(()=>router.replace("/auth/sign-in"))}><Icon name="logout"/></button></div></div>
     </aside>
     <section className="main" id="top">
-      <header className="topbar"><button className="icon-btn mobile-open" onClick={()=>setMobileOpen(true)} aria-label="Открыть меню">☰</button><div className="top-brand"><img src="/icon.svg" alt=""/><span>Тихое место для важных мыслей</span></div><div className="top-actions"><span className="online-dot"/> На связи <button className="top-new" onClick={newChat}>＋ Новый чат</button></div></header>
+      <header className="topbar"><button className="icon-btn mobile-open" onClick={()=>setMobileOpen(true)} aria-label="Открыть меню"><Icon name="menu"/></button><div className="top-brand"><img src="/icon.svg" alt=""/><span>Тихое место для важных мыслей</span></div><div className="top-actions"><span className="online-dot"/> На связи <button className="top-new" onClick={newChat}>＋ Новый чат</button></div></header>
       <div className="conversation">
         <div className="conversation-title"><div className="assistant-mark"><img src="/icon.svg" alt="AI Psychology"/></div><div><h1>{active?.title==="Новый чат"?"Рад, что ты здесь":active?.title}</h1><p>AI Psychology <span>·</span> пространство без осуждения</p></div></div>
         <div className="messages" aria-live="polite">{messages.map((m,i)=><div className={`message-line ${m.role}`} key={`${active?.id}-${i}`}><div className="message-avatar">{m.role==="assistant"?<img src="/icon.svg" alt="AI"/>:<span>{(session.user.name||session.user.email||"Я").slice(0,1).toUpperCase()}</span>}</div><div className="message-content"><div className="message-author">{m.role==="assistant"?"AI Psychology":"Ты"}</div><div className="message-text">{m.content}</div><div className="message-tools"><button onClick={()=>copy(m.content)}>Копировать</button></div></div></div>)}{loading&&<div className="message-line assistant"><div className="message-avatar"><img src="/icon.svg" alt="AI"/></div><div className="message-content"><div className="message-author">AI Psychology</div><div className="message-text typing"><i/><i/><i/> Печатаю…</div></div></div>}<div ref={endRef}/></div>
