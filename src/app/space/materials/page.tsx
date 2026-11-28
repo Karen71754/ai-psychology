@@ -1,6 +1,5 @@
 "use client";
 import "../space.css";
-import {useState} from "react";
 import {authClient} from "@/lib/auth/client";
 import Link from "next/link";
 import {SpaceShell} from "../SpaceShell";
