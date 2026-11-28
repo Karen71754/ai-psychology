@@ -44,7 +44,7 @@ export function SpaceShell({active,eyebrow,title,description,children,storageSta
     </aside>
     <section className="space-main">
       <header className="space-header"><div className="space-mobile-brand"><img src="/ai-orb.svg" alt=""/> AI Psychology</div><span className="space-header-note">ТВОЁ ЛИЧНОЕ ПРОСТРАНСТВО</span><span className={"space-sync-status "+storageStatus}>{storageStatus==="synced"?"Сохранено в облаке":storageStatus==="local"?"Нет связи с облаком":"Синхронизация…"}</span><Link href="/chat" className="space-open-chat">Открыть чат <span>↗</span></Link></header>
-      <div className="space-page-content"><div className="space-page-heading"><div className="space-page-eyebrow">{eyebrow}</div><h1>{title}</h1><p>{description}</p></div>{children}</div>
+      <div className="space-page-content"><div className="space-page-heading"><div className="space-page-eyebrow">{eyebrow}</div><h1>{title}</h1><p>{description}</p></div>{storageStatus==="loading"?<div className="space-cloud-loading">Синхронизируем твоё пространство…</div>:children}</div>
     </section>
     <nav className="space-mobile-nav" aria-label="Основные разделы">{items.slice(1,5).map(item=><Link key={item.key} href={item.href} className={active===item.key?"active":""}><Icon name={item.icon}/><span>{item.label}</span></Link>)}<Link href="/space" className={active==="overview"?"active":""}><Icon name="grid"/><span>Все</span></Link></nav>
   </main>;
