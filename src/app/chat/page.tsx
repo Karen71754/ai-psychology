@@ -38,7 +38,8 @@ export default function Home() {
   const [menuId, setMenuId] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [archivedView, setArchivedView] = useState(false);
-  const [ready, setReady] = useState(false);
+  const [loadedKey, setLoadedKey] = useState("");
+  const scopedStorageKey = session ? `${STORAGE_KEY}:${(session.user.email || session.user.id).toLowerCase()}` : "";
   const [chatMode, setChatMode] = useState("flexible");
   const endRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
@@ -46,16 +47,39 @@ export default function Home() {
   useEffect(() => { if (!isPending && !session) router.replace("/auth/sign-in"); }, [isPending, session, router]);
   useEffect(() => { const params = new URLSearchParams(window.location.search); const mode = params.get("mode"); if (mode && ["listen","advice","honest","flexible"].includes(mode)) setChatMode(mode); }, []);
   useEffect(() => {
+    if (isPending || !session || !scopedStorageKey) return;
+    setLoadedKey("");
+    setChats([]);
+    setActiveId("");
     try {
-      const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]") as Chat[];
+      let raw = localStorage.getItem(scopedStorageKey);
+      // One-time migration: keep existing chats by assigning the legacy browser history
+      // to the account that first opens the updated chat.
+      if (!raw) {
+        const legacy = localStorage.getItem(STORAGE_KEY);
+        if (legacy) {
+          raw = legacy;
+          localStorage.setItem(scopedStorageKey, legacy);
+          localStorage.removeItem(STORAGE_KEY);
+        }
+      }
+      const parsed = JSON.parse(raw || "[]") as Chat[];
       const valid = Array.isArray(parsed) ? parsed.filter(c => c && typeof c.id === "string" && Array.isArray(c.messages)) : [];
       const list = valid.length ? valid : [makeChat()];
       setChats(list);
       setActiveId(list.find(c => !c.archived)?.id || list[0].id);
-    } catch { const c = makeChat(); setChats([c]); setActiveId(c.id); }
-    setReady(true);
-  }, []);
-  useEffect(() => { if (ready) localStorage.setItem(STORAGE_KEY, JSON.stringify(chats)); }, [chats, ready]);
+    } catch {
+      const c = makeChat();
+      setChats([c]);
+      setActiveId(c.id);
+    }
+    setLoadedKey(scopedStorageKey);
+  }, [isPending, session, scopedStorageKey]);
+  useEffect(() => {
+    if (loadedKey === scopedStorageKey && scopedStorageKey) {
+      localStorage.setItem(scopedStorageKey, JSON.stringify(chats));
+    }
+  }, [chats, loadedKey, scopedStorageKey]);
   const active = chats.find(c => c.id === activeId) || chats.find(c => !c.archived) || chats[0];
   const messages = active?.messages || [welcome];
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" }); }, [messages, loading]);
@@ -120,7 +144,7 @@ export default function Home() {
   function stop(){abortRef.current?.abort();setLoading(false);}
   function copy(text:string){navigator.clipboard?.writeText(text).catch(()=>{});}
 
-  if(isPending||!session) return <main className="auth-loading"><img src="/ai-orb.svg" width="52" height="52" alt=""/><p>Открываем твоё пространство…</p></main>;
+  if(isPending||!session||loadedKey!==scopedStorageKey) return <main className="auth-loading"><img src="/ai-orb.svg" width="52" height="52" alt=""/><p>Открываем твои разговоры…</p></main>;
 
   return <main className="app-shell">
     {mobileOpen&&<button className="mobile-scrim" aria-label="Закрыть меню" onClick={()=>setMobileOpen(false)}/>}
