@@ -2,13 +2,15 @@
 import "../space.css";
 import {useEffect,useState} from "react";
 import {SpaceShell} from "../SpaceShell";
+import {authClient} from "@/lib/auth/client";
 type Mood={value:string;label:string;note:string;date:string};
 const options=[{value:"😔",label:"Тяжело",hint:"Сегодня непросто"},{value:"😕",label:"Не очень",hint:"Есть о чём подумать"},{value:"😐",label:"Нормально",hint:"День как день"},{value:"🙂",label:"Хорошо",hint:"Есть спокойствие"},{value:"😊",label:"Отлично",hint:"Чувствую себя хорошо"}];
 const today=()=>new Date().toLocaleDateString("ru-CA");
 export default function MoodPage(){
+ const {data:session}=authClient.useSession();
  const [items,setItems]=useState<Mood[]>([]);const [note,setNote]=useState("");const [ready,setReady]=useState(false);
- const [account,setAccount]=useState("account");
- useEffect(()=>{const a=(localStorage.getItem("ap-active-account")||"account").toLowerCase();setAccount(a);try{setItems(JSON.parse(localStorage.getItem("ap-moods-v1:"+a)||"[]"))}catch{}setReady(true)},[]);
+ const account=(session?.user.email||"account").toLowerCase();
+ useEffect(()=>{if(!session)return;try{setItems(JSON.parse(localStorage.getItem("ap-moods-v1:"+account)||"[]"))}catch{}setReady(true)},[session,account]);
  useEffect(()=>{if(ready)localStorage.setItem("ap-moods-v1:"+account,JSON.stringify(items))},[items,ready,account]);
  const current=items.find(x=>x.date===today());
  function save(value:string){setItems(prev=>[{value,label:options.find(x=>x.value===value)?.label||"",note:note.trim(),date:today()},...prev.filter(x=>x.date!==today())]);setNote("")}
