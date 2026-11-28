@@ -2,11 +2,14 @@
 import "../space.css";
 import {useEffect,useState} from "react";
 import {SpaceShell} from "../SpaceShell";
+import {authClient} from "@/lib/auth/client";
 type Goal={id:string;text:string;done:boolean};
 type Mood={value:string;label:string;note:string;date:string};
 export default function ProgressPage(){
- const [goals,setGoals]=useState<Goal[]>([]);const [moods,setMoods]=useState<Mood[]>([]);const [journalCount,setJournalCount]=useState(0);const [text,setText]=useState("");const [ready,setReady]=useState(false);const [account,setAccount]=useState("account");
- useEffect(()=>{const a=(localStorage.getItem("ap-active-account")||"account").toLowerCase();setAccount(a);try{setGoals(JSON.parse(localStorage.getItem("ap-goals-v1:"+a)||"[]"));setMoods(JSON.parse(localStorage.getItem("ap-moods-v1:"+a)||"[]"));setJournalCount(JSON.parse(localStorage.getItem("ap-journal-v1:"+a)||"[]").length)}catch{}setReady(true)},[]);
+ const {data:session}=authClient.useSession();
+ const [goals,setGoals]=useState<Goal[]>([]);const [moods,setMoods]=useState<Mood[]>([]);const [journalCount,setJournalCount]=useState(0);const [text,setText]=useState("");const [ready,setReady]=useState(false);
+ const account=(session?.user.email||"account").toLowerCase();
+ useEffect(()=>{if(!session)return;try{setGoals(JSON.parse(localStorage.getItem("ap-goals-v1:"+account)||"[]"));setMoods(JSON.parse(localStorage.getItem("ap-moods-v1:"+account)||"[]"));setJournalCount(JSON.parse(localStorage.getItem("ap-journal-v1:"+account)||"[]").length)}catch{}setReady(true)},[session,account]);
  useEffect(()=>{if(ready)localStorage.setItem("ap-goals-v1:"+account,JSON.stringify(goals))},[goals,ready,account]);
  function add(){if(!text.trim())return;setGoals(p=>[{id:Date.now().toString(),text:text.trim(),done:false},...p]);setText("")}
  const done=goals.filter(g=>g.done).length;
