@@ -26,13 +26,13 @@ export function AuthScreen({ path }: { path: string }) {
     setBusy(true); setError(""); setNotice("");
     try {
       const result = mode === "sign-in"
-        ? await authClient.signIn.email({ email: email.trim(), password, callbackURL: "/chat" })
-        : await authClient.signUp.email({ name: name.trim(), email: email.trim(), password, callbackURL: "/chat" });
+        ? await authClient.signIn.email({ email: email.trim(), password, callbackURL: "/space" })
+        : await authClient.signUp.email({ name: name.trim(), email: email.trim(), password, callbackURL: "/space" });
       if (result && "error" in result && result.error) {
         setError(result.error.message || "Не получилось выполнить запрос. Проверь данные и попробуй ещё раз.");
         return;
       }
-      router.push("/chat");
+      router.push("/space");
       router.refresh();
     } catch (e) {
       setError(e instanceof Error ? e.message : "Что-то пошло не так. Попробуй ещё раз.");
@@ -42,7 +42,7 @@ export function AuthScreen({ path }: { path: string }) {
   async function google() {
     setBusy(true); setError(""); setNotice("");
     try {
-      const result = await authClient.signIn.social({ provider: "google", callbackURL: "/chat" });
+      const result = await authClient.signIn.social({ provider: "google", callbackURL: "/space" });
       if (result && "error" in result && result.error) setError(result.error.message || "Не удалось войти через Google.");
     } catch (e) { setError(e instanceof Error ? e.message : "Не удалось открыть вход через Google."); }
     finally { setBusy(false); }
