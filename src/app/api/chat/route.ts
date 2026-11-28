@@ -54,10 +54,7 @@ export async function POST(request: NextRequest) {
         },
         body: JSON.stringify({
           systemInstruction: {
-            parts: [{ text: `${PSYCHOLOGY_SYSTEM_PROMPT}\
-\
-ТЕКУЩИЙ РЕЖИМ ОБЩЕНИЯ:\
-${MODE_GUIDANCE[mode]}` }],
+            parts: [{ text: PSYCHOLOGY_SYSTEM_PROMPT + "\n\nТЕКУЩИЙ РЕЖИМ ОБЩЕНИЯ:\n" + MODE_GUIDANCE[mode] }],
           },
           contents: messages.map((message) => ({
             role: message.role === "assistant" ? "model" : "user",
