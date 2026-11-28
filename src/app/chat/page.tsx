@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
+import { FormEvent, startTransition, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth/client";
 import { useCloudStorage } from "@/lib/use-cloud-storage";
@@ -11,7 +11,10 @@ const STORAGE_KEY = "ai-psychology-chats-v3";
 const welcome: Message = { role: "assistant", content: "Привет. Это пространство, где можно выдохнуть, разобраться в мыслях и поговорить без осуждения.\n\nЧто сейчас у тебя на уме?" };
 const makeId = () => typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 const makeChat = (): Chat => ({ id: makeId(), title: "Новый чат", messages: [welcome], updatedAt: Date.now() });
+const EMPTY_CHAT: Chat = { id: "initial-chat", title: "Новый чат", messages: [welcome], updatedAt: 0 };
 const day = (value: number) => new Date(value).toLocaleDateString("ru-RU");
+const TODAY_LABEL = day(Date.now());
+const YESTERDAY_LABEL = day(Date.now() - 86400000);
 
 function Icon({name}: {name: "plus"|"search"|"archive"|"message"|"more"|"menu"|"close"|"logout"}) {
   const paths: Record<string, string> = {
@@ -40,20 +43,13 @@ export default function Home() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [archivedView, setArchivedView] = useState(false);
   const scopedStorageKey = session ? `${STORAGE_KEY}:${(session.user.email || session.user.id).toLowerCase()}` : "";
-  const { data: chats, setData: setChats, ready: chatsReady, status: chatStorageStatus } = useCloudStorage<Chat[]>({ key: "chats", localKey: scopedStorageKey, legacyKeys: [STORAGE_KEY], initialValue: [makeChat()], enabled: !!session && !isPending });
+  const { data: chats, setData: setChats, ready: chatsReady, status: chatStorageStatus } = useCloudStorage<Chat[]>({ key: "chats", localKey: scopedStorageKey, legacyKeys: [STORAGE_KEY], initialValue: [EMPTY_CHAT], enabled: !!session && !isPending });
   const [chatMode, setChatMode] = useState("flexible");
   const endRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => { if (!isPending && !session) router.replace("/auth/sign-in"); }, [isPending, session, router]);
-  useEffect(() => { const params = new URLSearchParams(window.location.search); const mode = params.get("mode"); if (mode && ["listen","advice","honest","flexible"].includes(mode)) setChatMode(mode); }, []);
-  useEffect(() => {
-    if (!chatsReady) return;
-    setActiveId(current => {
-      if (chats.some(chat => chat.id === current)) return current;
-      return chats.find(chat => !chat.archived)?.id || chats[0]?.id || "";
-    });
-  }, [chats, chatsReady]);
+  useEffect(() => { const params = new URLSearchParams(window.location.search); const mode = params.get("mode"); if (mode && ["listen","advice","honest","flexible"].includes(mode)) startTransition(() => setChatMode(mode)); }, []);
   const active = chats.find(c => c.id === activeId) || chats.find(c => !c.archived) || chats[0];
   const messages = active?.messages || [welcome];
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" }); }, [messages, loading]);
@@ -78,7 +74,7 @@ export default function Home() {
 
   const filtered = useMemo(() => chats.filter(c => (archivedView ? c.archived : !c.archived) && c.title.toLowerCase().includes(search.toLowerCase())).sort((a,b) => Number(!!b.pinned)-Number(!!a.pinned) || b.updatedAt-a.updatedAt), [chats, search, archivedView]);
   const groups = useMemo(() => {
-    const today = day(Date.now()), yesterday = day(Date.now()-86400000);
+    const today = TODAY_LABEL, yesterday = YESTERDAY_LABEL;
     return [
       { title: "Закреплённые", items: filtered.filter(c=>c.pinned) },
       { title: "Сегодня", items: filtered.filter(c=>!c.pinned && day(c.updatedAt)===today) },
