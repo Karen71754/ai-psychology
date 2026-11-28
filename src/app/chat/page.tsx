@@ -7,7 +7,9 @@ import { authClient } from "@/lib/auth/client";
 type Message = { role: "user" | "assistant"; content: string };
 type Chat = { id: string; title: string; messages: Message[]; updatedAt: number; pinned?: boolean; archived?: boolean };
 const STORAGE_KEY = "ai-psychology-chats-v3";
-const welcome: Message = { role: "assistant", content: "Привет. Это пространство, где можно выдохнуть, разобраться в мыслях и поговорить без осуждения.\n\nЧто сейчас у тебя на уме?" };
+const welcome: Message = { role: "assistant", content: "Привет. Это пространство, где можно выдохнуть, разобраться в мыслях и поговорить без осуждения.
+
+Что сейчас у тебя на уме?" };
 const makeId = () => typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 const makeChat = (): Chat => ({ id: makeId(), title: "Новый чат", messages: [welcome], updatedAt: Date.now() });
 const day = (value: number) => new Date(value).toLocaleDateString("ru-RU");
@@ -38,11 +40,13 @@ export default function Home() {
   const [menuId, setMenuId] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [archivedView, setArchivedView] = useState(false);
-  const [ready, setReady] = useState(false);\n  const [chatMode, setChatMode] = useState("flexible");
+  const [ready, setReady] = useState(false);
+  const [chatMode, setChatMode] = useState("flexible");
   const endRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
 
-  useEffect(() => { if (!isPending && !session) router.replace("/auth/sign-in"); }, [isPending, session, router]);\n  useEffect(() => { const params = new URLSearchParams(window.location.search); const mode = params.get("mode"); if (mode && ["listen","advice","honest","flexible"].includes(mode)) setChatMode(mode); }, []);
+  useEffect(() => { if (!isPending && !session) router.replace("/auth/sign-in"); }, [isPending, session, router]);
+  useEffect(() => { const params = new URLSearchParams(window.location.search); const mode = params.get("mode"); if (mode && ["listen","advice","honest","flexible"].includes(mode)) setChatMode(mode); }, []);
   useEffect(() => {
     try {
       const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]") as Chat[];
@@ -124,7 +128,8 @@ export default function Home() {
     {mobileOpen&&<button className="mobile-scrim" aria-label="Закрыть меню" onClick={()=>setMobileOpen(false)}/>}
     <aside className={`sidebar ${mobileOpen?"sidebar-open":""}`}>
       <div className="sidebar-head"><a className="brand" href="#top"><img src="/ai-orb.svg" alt=""/><span>AI <b>Psychology</b></span></a><button className="icon-btn mobile-close" onClick={()=>setMobileOpen(false)} aria-label="Закрыть меню"><Icon name="close"/></button></div>
-      <a className="new-chat space-nav-link" href="/space"><span className="space-nav-symbol">⌂</span> Моё пространство</a>\n      <button className="new-chat" onClick={newChat}><Icon name="plus"/> Новый чат <kbd>Ctrl K</kbd></button>
+      <a className="new-chat space-nav-link" href="/space"><span className="space-nav-symbol">⌂</span> Моё пространство</a>
+      <button className="new-chat" onClick={newChat}><Icon name="plus"/> Новый чат <kbd>Ctrl K</kbd></button>
       <label className="search-box"><Icon name="search"/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Поиск по чатам" aria-label="Поиск по чатам"/></label>
       <button className={`archive-toggle ${archivedView?"selected":""}`} onClick={()=>setArchivedView(v=>!v)}>{archivedView?"← Все чаты":<><Icon name="archive"/> Архив</>}</button>
       <div className="history-scroll">
