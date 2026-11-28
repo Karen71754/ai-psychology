@@ -1,0 +1,42 @@
+"use client";
+import Link from "next/link";
+import { ReactNode } from "react";
+import { useRouter } from "next/navigation";
+import { authClient } from "@/lib/auth/client";
+
+const items = [
+  { href:"/space", key:"overview", label:"Обзор", icon:"grid" },
+  { href:"/space/mood", key:"mood", label:"Настроение", icon:"heart" },
+  { href:"/space/journal", key:"journal", label:"Дневник", icon:"book" },
+  { href:"/space/practices", key:"practices", label:"Практики", icon:"spark" },
+  { href:"/space/progress", key:"progress", label:"Прогресс", icon:"chart" },
+];
+function Icon({name}:{name:string}) {
+  const paths:Record<string,string> = {
+    grid:"M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z",
+    heart:"M20.8 8.8c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z",
+    book:"M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z M4 5.5v16.5",
+    spark:"m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z",
+    chart:"M4 19V5 M4 19h17 M8 16v-4 M13 16V7 M18 16v-7",
+  };
+  return <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]||paths.grid}/></svg>;
+}
+export function SpaceShell({active,eyebrow,title,description,children}:{active:string;eyebrow:string;title:string;description:string;children:ReactNode}) {
+  const router=useRouter();
+  const {data:session,isPending}=authClient.useSession();
+  if(isPending||!session) return <main className="auth-loading"><img src="/ai-orb.svg" width="52" height="52" alt=""/><p>Открываем твоё пространство…</p></main>;
+  return <main className="space-app">
+    <aside className="space-rail">
+      <Link href="/space" className="space-logo"><img src="/ai-orb.svg" alt=""/><span>AI <b>Psychology</b></span></Link>
+      <div className="space-rail-label">ТВОЁ ПРОСТРАНСТВО</div>
+      <nav className="space-nav">{items.map(item=><Link key={item.key} href={item.href} className={active===item.key?"active":""}><Icon name={item.icon}/><span>{item.label}</span>{active===item.key&&<i/>}</Link>)}</nav>
+      <div className="space-rail-bottom"><div className="space-user-avatar">{(session.user.name||session.user.email||"A").slice(0,1).toUpperCase()}</div><div className="space-user-data"><b>{session.user.name||"Мой аккаунт"}</b><small>{session.user.email}</small></div><button title="Выйти" onClick={()=>authClient.signOut().then(()=>router.replace("/auth/sign-in"))}>↗</button></div>
+    </aside>
+    <section className="space-main">
+      <header className="space-header"><div className="space-mobile-brand"><img src="/ai-orb.svg" alt=""/> AI Psychology</div><span className="space-header-note">ТВОЁ ЛИЧНОЕ ПРОСТРАНСТВО</span><Link href="/chat" className="space-open-chat">Открыть чат <span>↗</span></Link></header>
+      <div className="space-page-content"><div className="space-page-heading"><div className="space-page-eyebrow">{eyebrow}</div><h1>{title}</h1><p>{description}</p></div>{children}</div>
+    </section>
+    <nav className="space-mobile-nav" aria-label="Разделы">{items.map(item=><Link key={item.key} href={item.href} className={active===item.key?"active":""}><Icon name={item.icon}/><span>{item.label}</span></Link>)}</nav>
+  </main>;
+}
+export function SpaceIcon({name}:{name:string}) { return <Icon name={name}/>; }
