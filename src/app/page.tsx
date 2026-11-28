@@ -32,13 +32,14 @@ export default function LandingPage() {
           <p className="hero-lead">Пространство, где тебя выслушают, помогут разобраться в мыслях и найти опору — спокойно, бережно и без осуждения.</p>
           <div className="hero-actions"><Link className="primary-cta" href={destination}>Начать разговор <span>↗</span></Link><a className="secondary-cta" href="#how">Узнать, как это работает <span>↓</span></a></div>
           <div className="hero-note"><span className="note-icon">✳</span><span>Твой темп. Твои темы. Без необходимости казаться сильнее, чем ты есть.</span></div>
+          <div className="hello-note"><span className="hello-note-mark">✦</span><span><b>Можно начать с простого «привет».</b><small>Не нужно искать правильные слова — начни так, как удобно тебе.</small></span></div>
         </div>
         <div className="hero-art" aria-label="Иллюстрация спокойного пространства для саморефлексии"><Image className="hero-photo" src="/hero-mental-wellness.svg" alt="Человек в спокойном вечернем пейзаже и светящаяся сеть нейронных связей" width={1400} height={1000} />
           <div className="art-orbit orbit-one"/><div className="art-orbit orbit-two"/><div className="art-glow"/>
           <div className="art-card art-card-back"><span className="mini-label">СЕЙЧАС</span><span className="back-line line-long"/><span className="back-line line-short"/><span className="back-line line-mid"/></div>
           <div className="art-card art-card-front"><span className="art-star">✳</span><span className="art-quote">«Не обязательно<br/>иметь все ответы<br/>прямо сейчас».</span><span className="art-caption">Дай себе немного времени</span></div>
           <div className="art-leaf leaf-a"/><div className="art-leaf leaf-b"/>
-          <div className="floating-pill"><span/> Здесь можно начать с простого «привет»</div>
+          
         </div>
         <div className="hero-bottom"><span>01 / ПРОСТРАНСТВО ДЛЯ ТЕБЯ</span><span>СЛУШАТЬ · ПОНИМАТЬ · ДВИГАТЬСЯ ДАЛЬШЕ</span></div>
       </section>
