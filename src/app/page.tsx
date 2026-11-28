@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { authClient } from "@/lib/auth/client";
 
 const features = [
@@ -32,7 +33,7 @@ export default function LandingPage() {
           <div className="hero-actions"><Link className="primary-cta" href={destination}>Начать разговор <span>↗</span></Link><a className="secondary-cta" href="#how">Узнать, как это работает <span>↓</span></a></div>
           <div className="hero-note"><span className="note-icon">✳</span><span>Твой темп. Твои темы. Без необходимости казаться сильнее, чем ты есть.</span></div>
         </div>
-        <div className="hero-art" aria-label="Иллюстрация спокойного пространства для саморефлексии"><img className="hero-photo" src="/hero-mental-wellness.svg" alt="Человек в спокойном вечернем пейзаже и светящаяся сеть нейронных связей" />
+        <div className="hero-art" aria-label="Иллюстрация спокойного пространства для саморефлексии"><Image className="hero-photo" src="/hero-mental-wellness.svg" alt="Человек в спокойном вечернем пейзаже и светящаяся сеть нейронных связей" width={1400} height={1000} />
           <div className="art-orbit orbit-one"/><div className="art-orbit orbit-two"/><div className="art-glow"/>
           <div className="art-card art-card-back"><span className="mini-label">СЕЙЧАС</span><span className="back-line line-long"/><span className="back-line line-short"/><span className="back-line line-mid"/></div>
           <div className="art-card art-card-front"><span className="art-star">✳</span><span className="art-quote">«Не обязательно<br/>иметь все ответы<br/>прямо сейчас».</span><span className="art-caption">Дай себе немного времени</span></div>
@@ -50,9 +51,9 @@ export default function LandingPage() {
       <section className="photo-stories" aria-label="Атмосфера AI Psychology">
         <div className="photo-stories-heading"><div className="section-kicker">НЕБОЛЬШИЕ ПАУЗЫ ДЛЯ СЕБЯ</div><h2>Иногда ясность приходит<br/><em>в тишине.</em></h2><p>Место, чтобы выдохнуть, услышать себя и спокойно поговорить о том, что действительно важно.</p></div>
         <div className="photo-stories-grid">
-          <figure className="story-photo story-photo-wide"><img src="https://images.unsplash.com/photo-1756244834590-b1a32e94df40?auto=format&fit=crop&w=1400&q=85" alt="Тихое горное озеро на рассвете"/><figcaption>Найти немного тишины</figcaption></figure>
-          <figure className="story-photo"><img src="https://images.unsplash.com/photo-1779129360551-8929a1c51868?auto=format&fit=crop&w=900&q=85" alt="Человек у окна смотрит на озеро и горы"/><figcaption>Побыть наедине с мыслями</figcaption></figure>
-          <figure className="story-photo"><img src="https://images.unsplash.com/photo-1738035249325-602e5f2bff4f?auto=format&fit=crop&w=900&q=85" alt="Двое людей спокойно беседуют за чашкой кофе"/><figcaption>Быть услышанным</figcaption></figure>
+          <figure className="story-photo story-photo-wide"><Image src="https://images.unsplash.com/photo-1756244834590-b1a32e94df40?auto=format&fit=crop&w=1400&q=85" alt="Тихое горное озеро на рассвете" width={1400} height={900} unoptimized/><figcaption>Найти немного тишины</figcaption></figure>
+          <figure className="story-photo"><Image src="https://images.unsplash.com/photo-1779129360551-8929a1c51868?auto=format&fit=crop&w=900&q=85" alt="Человек у окна смотрит на озеро и горы" width={900} height={900} unoptimized/><figcaption>Побыть наедине с мыслями</figcaption></figure>
+          <figure className="story-photo"><Image src="https://images.unsplash.com/photo-1738035249325-602e5f2bff4f?auto=format&fit=crop&w=900&q=85" alt="Двое людей спокойно беседуют за чашкой кофе" width={900} height={900} unoptimized/><figcaption>Быть услышанным</figcaption></figure>
         </div>
       </section>
 
@@ -72,7 +73,7 @@ export default function LandingPage() {
       </section>
 
       <section className="quiet-banner">
-        <img src="https://images.unsplash.com/photo-1770228227994-0034e0b24e1a?auto=format&fit=crop&w=1800&q=85" alt="Спокойный момент у окна с чашкой кофе"/>
+        <Image src="https://images.unsplash.com/photo-1770228227994-0034e0b24e1a?auto=format&fit=crop&w=1800&q=85" alt="Спокойный момент у окна с чашкой кофе" width={1800} height={1200} unoptimized/>
         <div className="quiet-banner-shade"/>
         <div className="quiet-banner-copy"><span className="section-kicker">МОЖНО НЕ СПЕШИТЬ</span><h2>Начни с одного<br/><em>честного разговора.</em></h2></div>
       </section>
