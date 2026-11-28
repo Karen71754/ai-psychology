@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ReactNode, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth/client";
+import type { CloudStorageStatus } from "@/lib/use-cloud-storage";
 
 const items = [
   { href:"/space", key:"overview", label:"Обзор", icon:"grid" },
@@ -29,7 +30,7 @@ function Icon({name}:{name:string}) {
   };
   return <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]||paths.grid}/></svg>;
 }
-export function SpaceShell({active,eyebrow,title,description,children}:{active:string;eyebrow:string;title:string;description:string;children:ReactNode}) {
+export function SpaceShell({active,eyebrow,title,description,children,storageStatus="loading"}:{active:string;eyebrow:string;title:string;description:string;children:ReactNode;storageStatus?:CloudStorageStatus}) {
   const router=useRouter();
   const {data:session,isPending}=authClient.useSession();
   useEffect(()=>{if(!isPending&&!session)router.replace("/auth/sign-in")},[isPending,session,router]);
@@ -42,7 +43,7 @@ export function SpaceShell({active,eyebrow,title,description,children}:{active:s
       <div className="space-rail-bottom"><div className="space-user-avatar">{(session.user.name||session.user.email||"A").slice(0,1).toUpperCase()}</div><div className="space-user-data"><b>{session.user.name||"Мой аккаунт"}</b><small>{session.user.email}</small></div><button title="Выйти" onClick={()=>authClient.signOut().then(()=>router.replace("/auth/sign-in"))}>↗</button></div>
     </aside>
     <section className="space-main">
-      <header className="space-header"><div className="space-mobile-brand"><img src="/ai-orb.svg" alt=""/> AI Psychology</div><span className="space-header-note">ТВОЁ ЛИЧНОЕ ПРОСТРАНСТВО</span><Link href="/chat" className="space-open-chat">Открыть чат <span>↗</span></Link></header>
+      <header className="space-header"><div className="space-mobile-brand"><img src="/ai-orb.svg" alt=""/> AI Psychology</div><span className="space-header-note">ТВОЁ ЛИЧНОЕ ПРОСТРАНСТВО</span><span className={"space-sync-status "+storageStatus}>{storageStatus==="synced"?"Сохранено в облаке":storageStatus==="local"?"Нет связи с облаком":"Синхронизация…"}</span><Link href="/chat" className="space-open-chat">Открыть чат <span>↗</span></Link></header>
       <div className="space-page-content"><div className="space-page-heading"><div className="space-page-eyebrow">{eyebrow}</div><h1>{title}</h1><p>{description}</p></div>{children}</div>
     </section>
     <nav className="space-mobile-nav" aria-label="Основные разделы">{items.slice(1,5).map(item=><Link key={item.key} href={item.href} className={active===item.key?"active":""}><Icon name={item.icon}/><span>{item.label}</span></Link>)}<Link href="/space" className={active==="overview"?"active":""}><Icon name="grid"/><span>Все</span></Link></nav>
