@@ -125,3 +125,6 @@
 
 /* Small-screen and long-navigation polish */
 .space-rail{overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(151,184,207,.2) transparent}
+
+.space-sync-status{font-size:8px;letter-spacing:.25px;color:#8da2b2;white-space:nowrap}.space-sync-status.synced{color:#8fbea8}.space-sync-status.local{color:#d8b27d}
+@media(max-width:720px){.space-sync-status{display:none}}
