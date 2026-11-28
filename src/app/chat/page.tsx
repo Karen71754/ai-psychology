@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth/client";
+import { useCloudStorage } from "@/lib/use-cloud-storage";
 
 type Message = { role: "user" | "assistant"; content: string };
 type Chat = { id: string; title: string; messages: Message[]; updatedAt: number; pinned?: boolean; archived?: boolean };
@@ -29,7 +30,7 @@ function Icon({name}: {name: "plus"|"search"|"archive"|"message"|"more"|"menu"|"
 export default function Home() {
   const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
-  const [chats, setChats] = useState<Chat[]>([]);
+
   const [activeId, setActiveId] = useState("");
   const [input, setInput] = useState("");
   const [search, setSearch] = useState("");
@@ -38,8 +39,8 @@ export default function Home() {
   const [menuId, setMenuId] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [archivedView, setArchivedView] = useState(false);
-  const [loadedKey, setLoadedKey] = useState("");
   const scopedStorageKey = session ? `${STORAGE_KEY}:${(session.user.email || session.user.id).toLowerCase()}` : "";
+  const { data: chats, setData: setChats, ready: chatsReady, status: chatStorageStatus } = useCloudStorage<Chat[]>({ key: "chats", localKey: scopedStorageKey, legacyKeys: [STORAGE_KEY], initialValue: [makeChat()], enabled: !!session && !isPending });
   const [chatMode, setChatMode] = useState("flexible");
   const endRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
@@ -47,39 +48,12 @@ export default function Home() {
   useEffect(() => { if (!isPending && !session) router.replace("/auth/sign-in"); }, [isPending, session, router]);
   useEffect(() => { const params = new URLSearchParams(window.location.search); const mode = params.get("mode"); if (mode && ["listen","advice","honest","flexible"].includes(mode)) setChatMode(mode); }, []);
   useEffect(() => {
-    if (isPending || !session || !scopedStorageKey) return;
-    setLoadedKey("");
-    setChats([]);
-    setActiveId("");
-    try {
-      let raw = localStorage.getItem(scopedStorageKey);
-      // One-time migration: keep existing chats by assigning the legacy browser history
-      // to the account that first opens the updated chat.
-      if (!raw) {
-        const legacy = localStorage.getItem(STORAGE_KEY);
-        if (legacy) {
-          raw = legacy;
-          localStorage.setItem(scopedStorageKey, legacy);
-          localStorage.removeItem(STORAGE_KEY);
-        }
-      }
-      const parsed = JSON.parse(raw || "[]") as Chat[];
-      const valid = Array.isArray(parsed) ? parsed.filter(c => c && typeof c.id === "string" && Array.isArray(c.messages)) : [];
-      const list = valid.length ? valid : [makeChat()];
-      setChats(list);
-      setActiveId(list.find(c => !c.archived)?.id || list[0].id);
-    } catch {
-      const c = makeChat();
-      setChats([c]);
-      setActiveId(c.id);
-    }
-    setLoadedKey(scopedStorageKey);
-  }, [isPending, session, scopedStorageKey]);
-  useEffect(() => {
-    if (loadedKey === scopedStorageKey && scopedStorageKey) {
-      localStorage.setItem(scopedStorageKey, JSON.stringify(chats));
-    }
-  }, [chats, loadedKey, scopedStorageKey]);
+    if (!chatsReady) return;
+    setActiveId(current => {
+      if (chats.some(chat => chat.id === current)) return current;
+      return chats.find(chat => !chat.archived)?.id || chats[0]?.id || "";
+    });
+  }, [chats, chatsReady]);
   const active = chats.find(c => c.id === activeId) || chats.find(c => !c.archived) || chats[0];
   const messages = active?.messages || [welcome];
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" }); }, [messages, loading]);
@@ -144,7 +118,7 @@ export default function Home() {
   function stop(){abortRef.current?.abort();setLoading(false);}
   function copy(text:string){navigator.clipboard?.writeText(text).catch(()=>{});}
 
-  if(isPending||!session||loadedKey!==scopedStorageKey) return <main className="auth-loading"><img src="/ai-orb.svg" width="52" height="52" alt=""/><p>Открываем твои разговоры…</p></main>;
+  if(isPending||!session||!chatsReady) return <main className="auth-loading"><img src="/ai-orb.svg" width="52" height="52" alt=""/><p>Открываем твои разговоры…</p></main>;
 
   return <main className="app-shell">
     {mobileOpen&&<button className="mobile-scrim" aria-label="Закрыть меню" onClick={()=>setMobileOpen(false)}/>}
@@ -161,7 +135,7 @@ export default function Home() {
           {menuId===c.id&&<div className="chat-menu"><button onClick={()=>{patchChat(c.id,{pinned:!c.pinned});setMenuId("");}}>{c.pinned?"Открепить":"Закрепить"}</button><button onClick={()=>rename(c)}>Переименовать</button><button onClick={()=>{patchChat(c.id,{archived:!c.archived});setMenuId("");if(activeId===c.id){const next=chats.find(x=>x.id!==c.id&&!x.archived);if(next)setActiveId(next.id);}}}>{c.archived?"Вернуть из архива":"В архив"}</button><button className="danger" onClick={()=>remove(c)}>Удалить</button></div>}
         </div>)}</section>):<div className="no-chats">{search?"Ничего не найдено":"Здесь появятся твои разговоры"}</div>}
       </div>
-      <div className="sidebar-footer"><div className="user-chip"><span className="user-avatar">{(session.user.name||session.user.email||"A").slice(0,1).toUpperCase()}</span><span className="user-meta"><b>{session.user.name||"Мой аккаунт"}</b><small>{session.user.email}</small></span><button className="logout" title="Выйти" aria-label="Выйти" onClick={()=>authClient.signOut().then(()=>router.replace("/auth/sign-in"))}><Icon name="logout"/></button></div></div>
+      <div className="sidebar-footer"><span className={"chat-cloud-status "+chatStorageStatus}>{chatStorageStatus==="synced"?"Синхронизировано":chatStorageStatus==="local"?"Нет связи с облаком":"Синхронизация…"}</span><div className="user-chip"><span className="user-avatar">{(session.user.name||session.user.email||"A").slice(0,1).toUpperCase()}</span><span className="user-meta"><b>{session.user.name||"Мой аккаунт"}</b><small>{session.user.email}</small></span><button className="logout" title="Выйти" aria-label="Выйти" onClick={()=>authClient.signOut().then(()=>router.replace("/auth/sign-in"))}><Icon name="logout"/></button></div></div>
     </aside>
     <section className="main" id="top">
       <header className="topbar"><button className="icon-btn mobile-open" onClick={()=>setMobileOpen(true)} aria-label="Открыть меню"><Icon name="menu"/></button><div className="top-brand"><img src="/ai-orb.svg" alt=""/><span>Тихое место для важных мыслей</span></div><div className="top-actions"><span className="online-dot"/> На связи <button className="top-new" onClick={newChat}>＋ Новый чат</button></div></header>
