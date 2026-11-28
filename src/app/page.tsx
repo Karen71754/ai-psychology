@@ -32,7 +32,7 @@ export default function LandingPage() {
           <div className="hero-actions"><Link className="primary-cta" href={destination}>Начать разговор <span>↗</span></Link><a className="secondary-cta" href="#how">Узнать, как это работает <span>↓</span></a></div>
           <div className="hero-note"><span className="note-icon">✳</span><span>Твой темп. Твои темы. Без необходимости казаться сильнее, чем ты есть.</span></div>
         </div>
-        <div className="hero-art" aria-label="Абстрактная иллюстрация спокойного пространства">
+        <div className="hero-art" aria-label="Иллюстрация спокойного пространства для саморефлексии"><img className="hero-photo" src="/hero-mental-wellness.svg" alt="Человек в спокойном вечернем пейзаже и светящаяся сеть нейронных связей" />
           <div className="art-orbit orbit-one"/><div className="art-orbit orbit-two"/><div className="art-glow"/>
           <div className="art-card art-card-back"><span className="mini-label">СЕЙЧАС</span><span className="back-line line-long"/><span className="back-line line-short"/><span className="back-line line-mid"/></div>
           <div className="art-card art-card-front"><span className="art-star">✳</span><span className="art-quote">«Не обязательно<br/>иметь все ответы<br/>прямо сейчас».</span><span className="art-caption">Дай себе немного времени</span></div>
