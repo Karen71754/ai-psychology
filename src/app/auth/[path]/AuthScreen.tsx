@@ -18,7 +18,7 @@ export function AuthScreen({ path }: { path: string }) {
   const [notice, setNotice] = useState("");
 
   if (!["sign-in", "sign-up"].includes(path)) {
-    return <main className="auth-screen auth-screen-legacy"><div className="auth-brand"><span className="auth-mark">ψ</span><div><strong>AI Psychology</strong><span>Твоё пространство для разговора</span></div></div><AuthView path={path} /></main>;
+    return <main className="auth-screen auth-screen-legacy"><div className="auth-brand"><span className="auth-mark"><img src="/ai-orb.svg" alt="" /></span><div><strong>AI Psychology</strong><span>Твоё пространство для разговора</span></div></div><AuthView path={path} /></main>;
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
