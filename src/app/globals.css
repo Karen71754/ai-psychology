@@ -749,3 +749,14 @@ p,li,.message-text,.chat-name,.space-feature-card p { font-family:'Plus Jakarta 
 @media(prefers-reduced-motion:reduce) {
   .landing *, .landing *::before, .landing *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
 }
+
+
+/* APHEYA brand identity */
+.brand-lockup{display:flex;flex-direction:column;gap:2px;line-height:1}
+.brand-lockup b{font:700 14px Sora,sans-serif;letter-spacing:1.5px;color:#e8f1ff}
+.brand-lockup small{font:600 7px 'Plus Jakarta Sans',sans-serif;letter-spacing:2.1px;color:#8ebcff}
+.landing-brand .brand-symbol{border-color:rgba(112,169,255,.5);background:linear-gradient(145deg,#19375f,#0c1728);color:#b9d8ff;font:700 23px Sora,sans-serif;box-shadow:0 0 25px rgba(67,139,255,.16)}
+.brand-slogan{margin:-12px 0 20px;color:#d5e5fb;font:600 15px Sora,sans-serif;letter-spacing:-.25px}
+.eyebrow{color:#9ac9ff}.eyebrow-dot{background:#438bff;box-shadow:0 0 12px #438bff99}
+.closing-orb{border-color:rgba(112,169,255,.48);background:linear-gradient(145deg,#19375f,#0c1728);font:700 31px Sora,sans-serif;color:#b9d8ff;box-shadow:0 0 60px rgba(67,139,255,.18)}
+@media(max-width:700px){.brand-slogan{font-size:13px;margin-top:-10px;margin-bottom:17px}}
