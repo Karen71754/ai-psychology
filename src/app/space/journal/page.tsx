@@ -7,10 +7,10 @@ type Entry={id:string;text:string;date:string};
 const uid=()=>typeof crypto!=="undefined"&&"randomUUID"in crypto?crypto.randomUUID():String(Date.now());
 export default function JournalPage(){
  const {data:session}=authClient.useSession();
- const [entries,setEntries]=useState<Entry[]>([]);const [text,setText]=useState("");const [ready,setReady]=useState(false);
+ const [entries,setEntries]=useState<Entry[]>([]);const [text,setText]=useState("");const [loadedKey,setLoadedKey]=useState("");
  const account=(session?.user.email||"account").toLowerCase();
- useEffect(()=>{if(!session)return;try{setEntries(JSON.parse(localStorage.getItem("ap-journal-v1:"+account)||"[]"))}catch{}setReady(true)},[session,account]);
- useEffect(()=>{if(ready)localStorage.setItem("ap-journal-v1:"+account,JSON.stringify(entries))},[entries,ready,account]);
+ useEffect(()=>{if(!session)return;setLoadedKey("");try{setEntries(JSON.parse(localStorage.getItem("ap-journal-v1:"+account)||"[]"))}catch{setEntries([])}setLoadedKey(account)},[session,account]);
+ useEffect(()=>{if(loadedKey===account)localStorage.setItem("ap-journal-v1:"+account,JSON.stringify(entries))},[entries,loadedKey,account]);
  function save(){if(!text.trim())return;setEntries(p=>[{id:uid(),text:text.trim(),date:new Date().toISOString()},...p]);setText("")}
  return <SpaceShell active="journal" eyebrow="МЕСТО ДЛЯ ТВОИХ МЫСЛЕЙ" title="Личный дневник." description="Пиши свободно. Здесь не нужно подбирать правильные слова или кому-то что-то доказывать.">
   <div className="journal-page-grid"><section className="space-panel journal-editor"><div className="space-panel-top"><div><span className="space-mini-label">НОВАЯ ЗАПИСЬ · {new Date().toLocaleDateString("ru-RU")}</span><h2>Что у тебя на уме?</h2><p>Начни с любой мысли — большой или совсем маленькой.</p></div><div className="journal-symbol">✎</div></div><textarea value={text} onChange={e=>setText(e.target.value)} placeholder="Сегодня я чувствую…&#10;&#10;Мне хочется рассказать о…&#10;&#10;Я заметил(а), что…"/><div className="journal-editor-bottom"><span>🔒 Личные записи · {text.length}/5000</span><button onClick={save} disabled={!text.trim()}>Сохранить запись <span>↗</span></button></div></section>
