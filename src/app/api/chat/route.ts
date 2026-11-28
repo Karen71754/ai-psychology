@@ -55,7 +55,7 @@ export async function POST(request: NextRequest) {
           })),
           generationConfig: {
             maxOutputTokens: 1100,
-            temperature: 0.7,
+            temperature: 0.8,
           },
         }),
         cache: "no-store",
