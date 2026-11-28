@@ -760,3 +760,69 @@ p,li,.message-text,.chat-name,.space-feature-card p { font-family:'Plus Jakarta 
 .eyebrow{color:#9ac9ff}.eyebrow-dot{background:#438bff;box-shadow:0 0 12px #438bff99}
 .closing-orb{border-color:rgba(112,169,255,.48);background:linear-gradient(145deg,#19375f,#0c1728);font:700 31px Sora,sans-serif;color:#b9d8ff;box-shadow:0 0 60px rgba(67,139,255,.18)}
 @media(max-width:700px){.brand-slogan{font-size:13px;margin-top:-10px;margin-bottom:17px}}
+
+
+/* APHEYA chat navigation — larger, clearer controls */
+.app-shell .sidebar{width:310px;flex-basis:310px;padding:22px 15px 15px}
+.app-shell .sidebar-head{padding:2px 8px 27px}
+.app-shell .brand{gap:12px;font-size:16px}
+.app-shell .brand img{width:40px;height:40px;border-radius:13px;filter:none}
+.app-shell .brand-lockup b{font-size:15px;letter-spacing:1.6px}
+.app-shell .brand-lockup small{font-size:8px;letter-spacing:2.2px}
+.app-shell .new-chat{min-height:51px;height:51px;padding:0 15px;gap:12px;border-radius:14px;font-size:14px;font-weight:650}
+.app-shell .new-chat svg{width:19px;height:19px}
+.app-shell .new-chat>span{font-size:21px}
+.app-shell .new-chat kbd{font-size:11px;padding:3px 6px}
+.app-shell .search-box{height:46px;gap:11px;margin-top:15px;padding:0 13px;border-radius:12px}
+.app-shell .search-box svg{width:18px;height:18px}
+.app-shell .search-box input{font-size:13px}
+.app-shell .archive-toggle{display:flex;align-items:center;gap:10px;min-height:44px;margin:12px 0 7px;padding:10px 12px;border-radius:11px;font-size:13px;font-weight:600}
+.app-shell .archive-toggle svg{width:18px;height:18px}
+.app-shell .history-group{margin:12px 0 18px}
+.app-shell .group-title{padding:0 11px 9px;font-size:11px;letter-spacing:.09em}
+.app-shell .chat-entry{min-height:43px;border-radius:11px}
+.app-shell .chat-select{min-height:43px;gap:10px;padding:0 10px}
+.app-shell .chat-glyph svg{width:17px;height:17px}
+.app-shell .chat-name{font-size:13px;line-height:1.45}
+.app-shell .chat-more{width:34px;height:34px}
+.app-shell .chat-more svg{width:18px;height:18px}
+.app-shell .chat-menu button{min-height:40px;padding:9px 13px;font-size:13px}
+.app-shell .no-chats{padding:16px 12px;font-size:13px;line-height:1.65}
+.app-shell .sidebar-footer{padding:12px 5px 3px}
+.app-shell .chat-cloud-status{font-size:11px}
+.app-shell .user-chip{min-height:57px;gap:11px;padding:8px 9px;border-radius:13px}
+.app-shell .user-avatar{width:36px;height:36px;font-size:14px}
+.app-shell .user-meta b{font-size:13px}
+.app-shell .user-meta small{font-size:11px}
+.app-shell .logout{width:34px;height:34px}
+.app-shell .logout svg{width:18px;height:18px}
+.app-shell .topbar{min-height:70px;padding:0 clamp(20px,3vw,42px)}
+.app-shell .top-brand{gap:11px;font-size:14px}
+.app-shell .top-brand img{width:32px;height:32px}
+.app-shell .top-actions{font-size:13px;gap:11px}
+.app-shell .top-new{min-height:40px;padding:0 14px;font-size:13px}
+.app-shell .conversation-title h1{font-size:clamp(23px,2.2vw,29px)}
+.app-shell .conversation-title p{font-size:13px}
+.app-shell .message-author{font-size:12px}
+.app-shell .message-text{font-size:15px;line-height:1.85}
+.app-shell .message-avatar{width:36px;height:36px}
+.app-shell .message-tools button{font-size:12px}
+.app-shell .composer textarea{font-size:15px;line-height:1.65}
+.app-shell .composer-bottom{font-size:11px}
+.app-shell .disclaimer{font-size:11px;line-height:1.6}
+@media(max-width:900px){
+ .app-shell .sidebar{width:310px;flex-basis:310px}
+}
+@media(max-width:700px){
+ .app-shell .sidebar{width:min(88vw,340px);flex-basis:min(88vw,340px);padding:19px 14px 14px}
+ .app-shell .new-chat{min-height:50px;height:50px;font-size:14px}
+ .app-shell .search-box{height:46px}
+ .app-shell .archive-toggle{min-height:46px;font-size:14px}
+ .app-shell .chat-name{font-size:14px}
+ .app-shell .topbar{min-height:62px;padding:0 15px}
+ .app-shell .top-brand{font-size:12px}
+ .app-shell .top-actions{font-size:12px}
+ .app-shell .top-new{font-size:12px;padding:0 10px}
+ .app-shell .message-text{font-size:15px}
+ .app-shell .composer textarea{font-size:16px}
+}
