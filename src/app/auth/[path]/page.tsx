@@ -1,29 +1,12 @@
-import { AuthView } from "@neondatabase/auth-ui";
-import { authViewPaths } from "@neondatabase/auth-ui/server";
+import { AuthScreen } from "./AuthScreen";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return Object.values(authViewPaths).map((path) => ({ path }));
+  return ["sign-in", "sign-up", "forgot-password", "reset-password", "callback", "sign-out", "two-factor"].map((path) => ({ path }));
 }
 
-export default async function AuthPage({
-  params,
-}: {
-  params: Promise<{ path: string }>;
-}) {
+export default async function AuthPage({ params }: { params: Promise<{ path: string }> }) {
   const { path } = await params;
-
-  return (
-    <main className="auth-screen">
-      <div className="auth-brand">
-        <span className="auth-mark">ψ</span>
-        <div>
-          <strong>AI Psychology</strong>
-          <span>Твоё пространство для разговора</span>
-        </div>
-      </div>
-      <AuthView path={path} />
-    </main>
-  );
+  return <AuthScreen path={path} />;
 }
