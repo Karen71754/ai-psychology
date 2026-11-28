@@ -70,7 +70,8 @@ export async function checkRateLimit(
         END
       RETURNING request_count
     `;
-    return Number(rows[0]?.request_count ?? 0);
+    const typedRows = rows as unknown as Array<{ request_count: number }>;
+    return Number(typedRows[0]?.request_count ?? 0);
   }
 
   const minuteCount = await increment("minute");
