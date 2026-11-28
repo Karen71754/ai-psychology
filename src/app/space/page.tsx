@@ -41,17 +41,19 @@ export default function SpacePage() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => { if (!isPending && !session) router.replace("/auth/sign-in"); }, [isPending, session, router]);
+  const accountKey = (session?.user.email || "account").toLowerCase();
   useEffect(() => {
+    if (!session) return;
     try {
-      setMoods(JSON.parse(localStorage.getItem("ap-moods-v1") || "[]"));
-      setJournal(JSON.parse(localStorage.getItem("ap-journal-v1") || "[]"));
-      setGoals(JSON.parse(localStorage.getItem("ap-goals-v1") || "[]"));
+      setMoods(JSON.parse(localStorage.getItem("ap-moods-v1:" + accountKey) || "[]"));
+      setJournal(JSON.parse(localStorage.getItem("ap-journal-v1:" + accountKey) || "[]"));
+      setGoals(JSON.parse(localStorage.getItem("ap-goals-v1:" + accountKey) || "[]"));
     } catch { /* start with an empty personal space */ }
     setReady(true);
-  }, []);
-  useEffect(() => { if (ready) localStorage.setItem("ap-moods-v1", JSON.stringify(moods)); }, [moods, ready]);
-  useEffect(() => { if (ready) localStorage.setItem("ap-journal-v1", JSON.stringify(journal)); }, [journal, ready]);
-  useEffect(() => { if (ready) localStorage.setItem("ap-goals-v1", JSON.stringify(goals)); }, [goals, ready]);
+  }, [session, accountKey]);
+  useEffect(() => { if (ready && session) localStorage.setItem("ap-moods-v1:" + accountKey, JSON.stringify(moods)); }, [moods, ready, session, accountKey]);
+  useEffect(() => { if (ready && session) localStorage.setItem("ap-journal-v1:" + accountKey, JSON.stringify(journal)); }, [journal, ready, session, accountKey]);
+  useEffect(() => { if (ready && session) localStorage.setItem("ap-goals-v1:" + accountKey, JSON.stringify(goals)); }, [goals, ready, session, accountKey]);
 
   const todayMood = moods.find(m => m.date === todayKey());
   const completed = goals.filter(g => g.done).length;
