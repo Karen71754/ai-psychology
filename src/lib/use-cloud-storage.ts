@@ -21,20 +21,16 @@ export function useCloudStorage<T>({
 }: Options<T>) {
   const initialRef = useRef(initialValue);
   const legacySignature = legacyKeys.join("|");
+  const identity = enabled ? `${key}::${localKey}::${legacySignature}` : "";
   const [data, setData] = useState<T>(initialValue);
-  const [ready, setReady] = useState(false);
-  const [status, setStatus] = useState<CloudStorageStatus>("loading");
+  const [loadedIdentity, setLoadedIdentity] = useState("");
+  const [storedStatus, setStoredStatus] = useState<CloudStorageStatus>("loading");
+  const ready = enabled && loadedIdentity === identity;
+  const status: CloudStorageStatus = ready ? storedStatus : "loading";
 
   useEffect(() => {
-    if (!enabled) {
-      setReady(false);
-      setStatus("loading");
-      return;
-    }
-
+    if (!enabled) return;
     let active = true;
-    setReady(false);
-    setStatus("loading");
 
     const readLocal = (): { found: boolean; value?: T } => {
       for (const storageKey of [localKey, ...legacySignature.split("|").filter(Boolean)]) {
@@ -61,7 +57,7 @@ export function useCloudStorage<T>({
           if (!active) return;
           setData(result.data);
           try { localStorage.setItem(localKey, JSON.stringify(result.data)); } catch {}
-          setStatus("synced");
+          setStoredStatus("synced");
         } else {
           const local = readLocal();
           const next = local.found ? local.value as T : initialRef.current;
@@ -76,21 +72,21 @@ export function useCloudStorage<T>({
             });
             if (!save.ok) throw new Error("Legacy data migration failed.");
           }
-          setStatus("synced");
+          setStoredStatus("synced");
         }
       } catch {
         if (!active) return;
         const local = readLocal();
         setData(local.found ? local.value as T : initialRef.current);
-        setStatus("local");
+        setStoredStatus("local");
       } finally {
-        if (active) setReady(true);
+        if (active) setLoadedIdentity(identity);
       }
     }
 
     void load();
     return () => { active = false; };
-  }, [enabled, key, localKey, legacySignature]);
+  }, [enabled, key, localKey, legacySignature, identity]);
 
   useEffect(() => {
     if (!enabled || !ready) return;
@@ -104,9 +100,9 @@ export function useCloudStorage<T>({
           body: JSON.stringify({ key, data }),
         });
         if (!response.ok) throw new Error("Cloud save failed.");
-        setStatus("synced");
+        setStoredStatus("synced");
       } catch {
-        setStatus("local");
+        setStoredStatus("local");
       }
     }, 650);
     return () => window.clearTimeout(timer);
