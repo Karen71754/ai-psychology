@@ -10,6 +10,10 @@ const items = [
   { href:"/space/journal", key:"journal", label:"Дневник", icon:"book" },
   { href:"/space/practices", key:"practices", label:"Практики", icon:"spark" },
   { href:"/space/progress", key:"progress", label:"Прогресс", icon:"chart" },
+  { href:"/space/self", key:"self", label:"Разобраться в себе", icon:"compass" },
+  { href:"/space/relationships", key:"relationships", label:"Мои отношения", icon:"users" },
+  { href:"/space/day", key:"day", label:"Мой день", icon:"sun" },
+  { href:"/space/materials", key:"materials", label:"Мои материалы", icon:"bookmark" },
 ];
 function Icon({name}:{name:string}) {
   const paths:Record<string,string> = {
@@ -18,6 +22,10 @@ function Icon({name}:{name:string}) {
     book:"M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z M4 5.5v16.5",
     spark:"m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z",
     chart:"M4 19V5 M4 19h17 M8 16v-4 M13 16V7 M18 16v-7",
+    compass:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z M15.5 8.5l-2.2 4.8-4.8 2.2 2.2-4.8 4.8-2.2Z",
+    users:"M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z M20 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75",
+    sun:"M12 3v2 M12 19v2 M3 12h2 M19 12h2 M5.64 5.64l1.42 1.42 M16.94 16.94l1.42 1.42 M18.36 5.64l-1.42 1.42 M7.06 16.94l-1.42 1.42 M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z",
+    bookmark:"M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4V4.5Z",
   };
   return <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]||paths.grid}/></svg>;
 }
@@ -36,7 +44,7 @@ export function SpaceShell({active,eyebrow,title,description,children}:{active:s
       <header className="space-header"><div className="space-mobile-brand"><img src="/ai-orb.svg" alt=""/> AI Psychology</div><span className="space-header-note">ТВОЁ ЛИЧНОЕ ПРОСТРАНСТВО</span><Link href="/chat" className="space-open-chat">Открыть чат <span>↗</span></Link></header>
       <div className="space-page-content"><div className="space-page-heading"><div className="space-page-eyebrow">{eyebrow}</div><h1>{title}</h1><p>{description}</p></div>{children}</div>
     </section>
-    <nav className="space-mobile-nav" aria-label="Разделы">{items.map(item=><Link key={item.key} href={item.href} className={active===item.key?"active":""}><Icon name={item.icon}/><span>{item.label}</span></Link>)}</nav>
+    <nav className="space-mobile-nav" aria-label="Основные разделы">{items.slice(0,5).map(item=><Link key={item.key} href={item.href} className={active===item.key?"active":""}><Icon name={item.icon}/><span>{item.label}</span></Link>)}<Link href="/space/materials" className={["self","relationships","day","materials"].includes(active)?"active":""}><Icon name="bookmark"/><span>Ещё</span></Link></nav>
   </main>;
 }
 export function SpaceIcon({name}:{name:string}) { return <Icon name={name}/>; }
