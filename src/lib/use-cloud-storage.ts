@@ -36,7 +36,10 @@ export function useCloudStorage<T>({
       for (const storageKey of [localKey, ...legacySignature.split("|").filter(Boolean)]) {
         try {
           const raw = localStorage.getItem(storageKey);
-          if (raw !== null) return { found: true, value: JSON.parse(raw) as T };
+          if (raw !== null) {
+            const parsed = JSON.parse(raw) as T | null;
+            if (parsed !== null) return { found: true, value: parsed };
+          }
         } catch {
           // Continue to the next legacy key if one browser entry is malformed.
         }
@@ -91,6 +94,7 @@ export function useCloudStorage<T>({
   useEffect(() => {
     if (!enabled || !ready) return;
     try { localStorage.setItem(localKey, JSON.stringify(data)); } catch {}
+    const controller = new AbortController();
     const timer = window.setTimeout(async () => {
       try {
         const response = await fetch("/api/user-data", {
@@ -98,14 +102,15 @@ export function useCloudStorage<T>({
           headers: { "Content-Type": "application/json" },
           credentials: "same-origin",
           body: JSON.stringify({ key, data }),
+          signal: controller.signal,
         });
         if (!response.ok) throw new Error("Cloud save failed.");
         setStoredStatus("synced");
       } catch {
-        setStoredStatus("local");
+        if (!controller.signal.aborted) setStoredStatus("local");
       }
     }, 650);
-    return () => window.clearTimeout(timer);
+    return () => { window.clearTimeout(timer); controller.abort(); };
   }, [data, enabled, key, localKey, ready]);
 
   return { data, setData: setData as Dispatch<SetStateAction<T>>, ready, status };
