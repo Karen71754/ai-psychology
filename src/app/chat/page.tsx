@@ -38,11 +38,11 @@ export default function Home() {
   const [menuId, setMenuId] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [archivedView, setArchivedView] = useState(false);
-  const [ready, setReady] = useState(false);
+  const [ready, setReady] = useState(false);\n  const [chatMode, setChatMode] = useState("flexible");
   const endRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
 
-  useEffect(() => { if (!isPending && !session) router.replace("/auth/sign-in"); }, [isPending, session, router]);
+  useEffect(() => { if (!isPending && !session) router.replace("/auth/sign-in"); }, [isPending, session, router]);\n  useEffect(() => { const params = new URLSearchParams(window.location.search); const mode = params.get("mode"); if (mode && ["listen","advice","honest","flexible"].includes(mode)) setChatMode(mode); }, []);
   useEffect(() => {
     try {
       const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]") as Chat[];
@@ -106,7 +106,7 @@ export default function Home() {
     patchChat(chatId,{messages:next,title,updatedAt:Date.now()}); setInput("");setError("");setLoading(true);
     const controller=new AbortController();abortRef.current=controller;
     try {
-      const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:next.slice(1)}),signal:controller.signal});
+      const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:next.slice(1), mode:chatMode}),signal:controller.signal});
       const data=await response.json();
       if(!response.ok) throw new Error(data.error||"Не удалось получить ответ.");
       setChats(prev=>prev.map(c=>c.id===chatId?{...c,messages:[...next,{role:"assistant",content:data.reply}],updatedAt:Date.now()}:c));
@@ -124,7 +124,7 @@ export default function Home() {
     {mobileOpen&&<button className="mobile-scrim" aria-label="Закрыть меню" onClick={()=>setMobileOpen(false)}/>}
     <aside className={`sidebar ${mobileOpen?"sidebar-open":""}`}>
       <div className="sidebar-head"><a className="brand" href="#top"><img src="/ai-orb.svg" alt=""/><span>AI <b>Psychology</b></span></a><button className="icon-btn mobile-close" onClick={()=>setMobileOpen(false)} aria-label="Закрыть меню"><Icon name="close"/></button></div>
-      <button className="new-chat" onClick={newChat}><Icon name="plus"/> Новый чат <kbd>Ctrl K</kbd></button>
+      <a className="new-chat space-nav-link" href="/space"><span className="space-nav-symbol">⌂</span> Моё пространство</a>\n      <button className="new-chat" onClick={newChat}><Icon name="plus"/> Новый чат <kbd>Ctrl K</kbd></button>
       <label className="search-box"><Icon name="search"/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Поиск по чатам" aria-label="Поиск по чатам"/></label>
       <button className={`archive-toggle ${archivedView?"selected":""}`} onClick={()=>setArchivedView(v=>!v)}>{archivedView?"← Все чаты":<><Icon name="archive"/> Архив</>}</button>
       <div className="history-scroll">
@@ -139,7 +139,7 @@ export default function Home() {
     <section className="main" id="top">
       <header className="topbar"><button className="icon-btn mobile-open" onClick={()=>setMobileOpen(true)} aria-label="Открыть меню"><Icon name="menu"/></button><div className="top-brand"><img src="/ai-orb.svg" alt=""/><span>Тихое место для важных мыслей</span></div><div className="top-actions"><span className="online-dot"/> На связи <button className="top-new" onClick={newChat}>＋ Новый чат</button></div></header>
       <div className="conversation">
-        <div className="conversation-title"><div className="assistant-mark"><img src="/ai-orb.svg" alt="AI Psychology"/></div><div><h1>{active?.title==="Новый чат"?"Рад, что ты здесь":active?.title}</h1><p>AI Psychology <span>·</span> пространство без осуждения</p></div></div>
+        <div className="conversation-title"><div className="assistant-mark"><img src="/ai-orb.svg" alt="AI Psychology"/></div><div><h1>{active?.title==="Новый чат"?"Рад, что ты здесь":active?.title}</h1><p>AI Psychology <span>·</span> пространство без осуждения</p></div><label className="chat-mode-picker"><span>РЕЖИМ</span><select value={chatMode} onChange={e=>setChatMode(e.target.value)}><option value="flexible">Гибкий</option><option value="listen">Выслушать</option><option value="advice">Нужен совет</option><option value="honest">Честный разговор</option></select></label></div>
         <div className="messages" aria-live="polite">{messages.map((m,i)=><div className={`message-line ${m.role}`} key={`${active?.id}-${i}`}><div className="message-avatar">{m.role==="assistant"?<img src="/ai-orb.svg" alt="AI"/>:<span>{(session.user.name||session.user.email||"Я").slice(0,1).toUpperCase()}</span>}</div><div className="message-content"><div className="message-author">{m.role==="assistant"?"AI Psychology":"Ты"}</div><div className="message-text">{m.content}</div><div className="message-tools"><button onClick={()=>copy(m.content)}>Копировать</button></div></div></div>)}{loading&&<div className="message-line assistant"><div className="message-avatar"><img src="/ai-orb.svg" alt="AI"/></div><div className="message-content"><div className="message-author">AI Psychology</div><div className="message-text typing"><i/><i/><i/> Печатаю…</div></div></div>}<div ref={endRef}/></div>
         {error&&<div className="error-banner" role="alert">{error}</div>}
         <div className="composer-area"><form className="composer" onSubmit={send}><textarea value={input} onChange={e=>setInput(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();e.currentTarget.form?.requestSubmit();}}} placeholder="Расскажи, что у тебя на душе…" rows={1} maxLength={6000} aria-label="Сообщение"/>{loading?<button type="button" className="stop-btn" onClick={stop} aria-label="Остановить ответ">■</button>:<button type="submit" disabled={!input.trim()} aria-label="Отправить">↑</button>}</form><div className="composer-bottom"><span>Enter — отправить · Shift + Enter — новая строка</span><span>{input.length}/6000</span></div><p className="disclaimer">AI Psychology — ИИ-помощник для эмоциональной поддержки и саморефлексии, не замена профессиональной помощи.</p></div>
