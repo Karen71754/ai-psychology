@@ -35,7 +35,8 @@ export async function GET(request: NextRequest) {
       WHERE user_id = ${userId} AND data_key = ${key}
       LIMIT 1
     `;
-    return response({ data: rows[0]?.payload ?? null });
+    const typedRows = rows as unknown as Array<{ payload: unknown }>;
+    return response({ data: typedRows[0]?.payload ?? null });
   } catch (error) {
     console.error("User data read failed", error instanceof Error ? error.message : "Unknown error");
     return response({ error: "Не удалось загрузить данные. Попробуй ещё раз." }, 503);
