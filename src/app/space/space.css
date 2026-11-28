@@ -128,3 +128,5 @@
 
 .space-sync-status{font-size:8px;letter-spacing:.25px;color:#8da2b2;white-space:nowrap}.space-sync-status.synced{color:#8fbea8}.space-sync-status.local{color:#d8b27d}
 @media(max-width:720px){.space-sync-status{display:none}}
+
+.space-cloud-loading{min-height:180px;display:grid;place-items:center;color:#8da2b2;font-size:11px;letter-spacing:.3px}
