@@ -2,11 +2,14 @@
 import "../space.css";
 import {useEffect,useState} from "react";
 import {SpaceShell} from "../SpaceShell";
+import {authClient} from "@/lib/auth/client";
 type Entry={id:string;text:string;date:string};
 const uid=()=>typeof crypto!=="undefined"&&"randomUUID"in crypto?crypto.randomUUID():String(Date.now());
 export default function JournalPage(){
- const [entries,setEntries]=useState<Entry[]>([]);const [text,setText]=useState("");const [ready,setReady]=useState(false);const [account,setAccount]=useState("account");
- useEffect(()=>{const a=(localStorage.getItem("ap-active-account")||"account").toLowerCase();setAccount(a);try{setEntries(JSON.parse(localStorage.getItem("ap-journal-v1:"+a)||"[]"))}catch{}setReady(true)},[]);
+ const {data:session}=authClient.useSession();
+ const [entries,setEntries]=useState<Entry[]>([]);const [text,setText]=useState("");const [ready,setReady]=useState(false);
+ const account=(session?.user.email||"account").toLowerCase();
+ useEffect(()=>{if(!session)return;try{setEntries(JSON.parse(localStorage.getItem("ap-journal-v1:"+account)||"[]"))}catch{}setReady(true)},[session,account]);
  useEffect(()=>{if(ready)localStorage.setItem("ap-journal-v1:"+account,JSON.stringify(entries))},[entries,ready,account]);
  function save(){if(!text.trim())return;setEntries(p=>[{id:uid(),text:text.trim(),date:new Date().toISOString()},...p]);setText("")}
  return <SpaceShell active="journal" eyebrow="МЕСТО ДЛЯ ТВОИХ МЫСЛЕЙ" title="Личный дневник." description="Пиши свободно. Здесь не нужно подбирать правильные слова или кому-то что-то доказывать.">
