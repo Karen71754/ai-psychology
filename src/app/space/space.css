@@ -122,3 +122,6 @@
 .progress-stats{grid-template-columns:repeat(5,minmax(0,1fr))}.progress-chart-panel{margin-top:17px}.progress-chart-panel .mood-week-chart{margin-top:18px}
 @media(max-width:900px){.progress-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){.progress-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.practice-progress-note{flex-wrap:wrap}.practice-progress-note>small{width:100%;margin-left:0}}
+
+/* Small-screen and long-navigation polish */
+.space-rail{overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(151,184,207,.2) transparent}
