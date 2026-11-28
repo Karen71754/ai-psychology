@@ -56,7 +56,12 @@ export async function PUT(request: NextRequest) {
       return response({ error: "Запись слишком большая. Уменьши размер вложений." }, 413);
     }
 
-    const body = JSON.parse(raw) as { key?: unknown; data?: unknown };
+    let body: { key?: unknown; data?: unknown };
+    try {
+      body = JSON.parse(raw) as { key?: unknown; data?: unknown };
+    } catch {
+      return response({ error: "Некорректный формат данных." }, 400);
+    }
     const key = typeof body.key === "string" ? body.key : "";
     if (!VALID_KEY.test(key) || !Object.prototype.hasOwnProperty.call(body, "data")) {
       return response({ error: "Некорректные данные." }, 400);
