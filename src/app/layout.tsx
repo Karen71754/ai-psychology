@@ -12,8 +12,8 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "AI Psychology — пространство для разговора",
-  description: "ИИ-помощник для саморефлексии, эмоциональной поддержки и жизненных трудностей.",
+  title: "АФЕЯ (APHEYA) — Ты можешь быть собой.",
+  description: "АФЕЯ — пространство для психологической поддержки, саморефлексии и честного разговора. Ты можешь быть собой.",
   icons: { icon: "/icon.svg" },
 };
 
