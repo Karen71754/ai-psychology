@@ -18,7 +18,7 @@ export default function LandingPage() {
   return (
     <main className="landing">
       <header className="landing-nav">
-        <Link className="landing-brand" href="/"><span className="brand-symbol">ψ</span><span>AI <b>Psychology</b></span></Link>
+        <Link className="landing-brand" href="/"><span className="brand-symbol">A</span><span className="brand-lockup"><b>АФЕЯ</b><small>APHEYA</small></span></Link>
         <nav className="landing-links" aria-label="Основная навигация">
           <a href="#about">О пространстве</a><a href="#how">Как это работает</a><a href="#topics">С чем помогаем</a>
         </nav>
@@ -27,7 +27,8 @@ export default function LandingPage() {
 
       <section className="hero-section">
         <div className="hero-copy">
-          <div className="eyebrow"><span className="eyebrow-dot"/> МЕСТО, ГДЕ МОЖНО БЫТЬ СОБОЙ</div>
+          <div className="eyebrow"><span className="eyebrow-dot"/> APHEYA · ПРОСТРАНСТВО ДЛЯ ТЕБЯ</div>
+          <div className="brand-slogan">Ты можешь быть собой.</div>
           <h1>Иногда важно просто <em>выговориться.</em></h1>
           <p className="hero-lead">Пространство, где тебя выслушают, помогут разобраться в мыслях и найти опору — спокойно, бережно и без осуждения.</p>
           <div className="hero-actions"><Link className="primary-cta" href={destination}>Начать разговор <span>↗</span></Link><a className="secondary-cta" href="#how">Узнать, как это работает <span>↓</span></a></div>
@@ -46,7 +47,7 @@ export default function LandingPage() {
 
       <section className="intro-section" id="about">
         <div className="section-kicker">НЕ НУЖНО ПОДБИРАТЬ СЛОВА</div>
-        <div className="intro-grid"><h2>Тебе не нужно<br/><em>проходить через всё</em><br/>в одиночку.</h2><div className="intro-text"><p>Бывают дни, когда сложно понять даже самого себя. Мы создали AI Psychology, чтобы у тебя было место для честного разговора — о большом и маленьком, о важном и о том, что пока трудно назвать.</p><p>Здесь можно говорить как есть. Без правильных формулировок и страха показаться непонятым.</p><Link className="text-link" href={destination}>Попробовать прямо сейчас <span>↗</span></Link></div></div>
+        <div className="intro-grid"><h2>Тебе не нужно<br/><em>проходить через всё</em><br/>в одиночку.</h2><div className="intro-text"><p>Бывают дни, когда сложно понять даже самого себя. Мы создали АФЕЮ, чтобы у тебя было место для честного разговора — о большом и маленьком, о важном и о том, что пока трудно назвать.</p><p>Здесь можно говорить как есть. Без правильных формулировок и страха показаться непонятым.</p><Link className="text-link" href={destination}>Попробовать прямо сейчас <span>↗</span></Link></div></div>
       </section>
 
       <section className="photo-stories" aria-label="Атмосфера AI Psychology">
@@ -80,11 +81,11 @@ export default function LandingPage() {
       </section>
 
       <section className="closing-section">
-        <div className="closing-orb">ψ</div><div className="section-kicker">ТЫ МОЖЕШЬ НАЧАТЬ СЕЙЧАС</div><h2>Давай начнём<br/><em>с того, что важно тебе.</em></h2><p>Не нужно готовиться к разговору. Просто приходи таким, какой ты есть.</p><Link className="primary-cta" href={destination}>Начать разговор <span>↗</span></Link>
+        <div className="closing-orb">A</div><div className="section-kicker">ТЫ МОЖЕШЬ НАЧАТЬ СЕЙЧАС</div><h2>Давай начнём<br/><em>с того, что важно тебе.</em></h2><p>Не нужно готовиться к разговору. Просто приходи таким, какой ты есть.</p><Link className="primary-cta" href={destination}>Начать разговор <span>↗</span></Link>
       </section>
 
-      <footer className="landing-footer"><Link className="landing-brand" href="/"><span className="brand-symbol">ψ</span><span>AI <b>Psychology</b></span></Link><span>Пространство для разговора и саморефлексии</span><span>AI Psychology © {new Date().getFullYear()}</span></footer>
-      <p className="landing-disclaimer">AI Psychology — инструмент эмоциональной поддержки и саморефлексии. Он не заменяет консультацию квалифицированного психолога или медицинского специалиста.</p>
+      <footer className="landing-footer"><Link className="landing-brand" href="/"><span className="brand-symbol">A</span><span className="brand-lockup"><b>АФЕЯ</b><small>APHEYA</small></span></Link><span>Пространство для разговора и саморефлексии</span><span>АФЕЯ · APHEYA © {new Date().getFullYear()}</span></footer>
+      <p className="landing-disclaimer">АФЕЯ (APHEYA) — инструмент эмоциональной поддержки и саморефлексии. Он не заменяет консультацию квалифицированного психолога или медицинского специалиста.</p>
     </main>
   );
 }
