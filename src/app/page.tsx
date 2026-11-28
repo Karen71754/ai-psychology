@@ -12,7 +12,7 @@ const features = [
 const topics = ["Тревога и переживания", "Отношения и общение", "Самооценка и уверенность", "Мотивация и выгорание", "Сложные решения", "Личные границы"];
 
 export default function LandingPage() {
-  const { data: session, isPending } = authClient.useSession();
+  const { data: session } = authClient.useSession();
   const destination = session ? "/chat" : "/auth/sign-in";
   return (
     <main className="landing">
