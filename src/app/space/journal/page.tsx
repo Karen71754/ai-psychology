@@ -1,6 +1,6 @@
 "use client";
 import "../space.css";
-import {useEffect,useMemo,useState} from "react";
+import {useMemo,useState} from "react";
 import {SpaceShell} from "../SpaceShell";
 import {authClient} from "@/lib/auth/client";
 import {useCloudStorage} from "@/lib/use-cloud-storage";
