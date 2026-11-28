@@ -1,6 +1,7 @@
 "use client";
 import "./space.css";
 import Link from "next/link";
+import Image from "next/image";
 import {authClient} from "@/lib/auth/client";
 import {useCloudStorage} from "@/lib/use-cloud-storage";
 import {SpaceShell,SpaceIcon} from "./SpaceShell";
@@ -23,7 +24,7 @@ export default function SpacePage(){
   {href:"/space/materials",icon:"bookmark",label:"Мои материалы",desc:"Собирай полезные подсказки и упражнения в одном месте",meta:"Твоя библиотека",tone:"amber",tag:"КОЛЛЕКЦИЯ"},
  ];
  return <SpaceShell active="overview" eyebrow="РАДЫ ТЕБЯ ВИДЕТЬ" title="Твоё пространство." description="Место, где можно остановиться, прислушаться к себе и выбрать то, что сейчас нужно." storageStatus={status}>
-  <div className="space-welcome-card"><div><span className="space-live-dot"/> ТВОЙ ЛИЧНЫЙ УГОЛОК</div><h2>С чего начнём сегодня?</h2><p>Не обязательно делать всё сразу. Выбери то, что подходит именно сейчас.</p><Link href="/chat" className="space-welcome-cta">Поговорить с ИИ <span>↗</span></Link><img src="/ai-orb.svg" alt="" /></div>
+  <div className="space-welcome-card"><div><span className="space-live-dot"/> ТВОЙ ЛИЧНЫЙ УГОЛОК</div><h2>С чего начнём сегодня?</h2><p>Не обязательно делать всё сразу. Выбери то, что подходит именно сейчас.</p><Link href="/chat" className="space-welcome-cta">Поговорить с ИИ <span>↗</span></Link><Image src="/ai-orb.svg" alt="" width={120} height={120} /></div>
   <div className="space-quick-head"><div><span>ТВОИ ИНСТРУМЕНТЫ</span><h2>Выбери, что тебе сейчас нужно</h2></div><small>8 разделов · в своём темпе</small></div>
   <div className="space-feature-grid">{cards.map(c=><Link href={c.href} className={"space-feature-card "+c.tone} key={c.href}><div className="space-feature-icon"><SpaceIcon name={c.icon}/></div><div className="space-feature-meta">{c.tag}<span>↗</span></div><h3>{c.label}</h3><p>{c.desc}</p><div className="space-feature-open"><span>{c.meta}</span><span>Открыть →</span></div></Link>)}</div>
   <div className="space-bottom-note"><span>✦</span><p>Не нужно торопиться или сравнивать себя с другими. Даже маленький шаг — уже движение.</p></div>
