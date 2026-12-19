@@ -77,12 +77,12 @@ export default function MemoryPage() {
           <span><b>Разрешить психологу запоминать важное</b><small>Сведения будут храниться в твоём аккаунте и использоваться в будущих разговорах.</small></span>
           <input type="checkbox" checked={memory.enabled} onChange={(event) => updateMemory({ enabled: event.target.checked })} />
         </label>
-        <p className="memory-privacy">Память выключена по умолчанию. Ты сам решаешь, включать ли её. Мы сохраняем краткие полезные заметки, а не полную копию переписки. Не добавляй сюда пароли, платёжные данные или другую секретную информацию.</p>
+        <p className="memory-privacy">Память выключена по умолчанию. Ты сам решаешь, включать ли её. Когда она включена, АФЕЯ после ответа может обновлять краткие заметки о важных обстоятельствах, незавершённых темах и предпочтениях. Случайные детали не должны становиться постоянными выводами. Выключение прекращает использование памяти в новых разговорах, но не удаляет уже сохранённые записи. Не добавляй сюда пароли, платёжные данные или другую секретную информацию.</p>
       </section>
 
       <section className="memory-panel">
         <div className="memory-panel-head">
-          <div><span>СОХРАНЁННЫЙ КОНТЕКСТ</span><h2>Что психолог помнит</h2></div>
+          <div><span>СОХРАНЁННЫЙ КОНТЕКСТ</span><h2>Что психолог помнит</h2><div className="memory-counts"><span>{memory.importantDetails.length} событий</span><span>{memory.openLoops.length} тем</span><span>{memory.preferences.length} предпочтений</span></div></div>
           <small>{updatedLabel}</small>
         </div>
         <label className="memory-field"><b>Общая картина</b><textarea value={memory.summary} onChange={(event) => updateMemory({ summary: event.target.value.slice(0, 3000) })} placeholder="Здесь появится краткое описание важных обстоятельств…" maxLength={3000} /></label>
