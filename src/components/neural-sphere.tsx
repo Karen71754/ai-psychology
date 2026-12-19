@@ -25,7 +25,8 @@ export function NeuralSphere() {
     if (!canvas || !context) return;
 
     const ctx = context;
-    const nodes = createNodes(190);
+    const isSmallScreen = window.matchMedia("(max-width: 640px)").matches;
+    const nodes = createNodes(isSmallScreen ? 132 : 190);
     const links: Array<[number, number, number]> = [];
     for (let i = 0; i < nodes.length; i += 1) {
       for (let j = i + 1; j < nodes.length; j += 1) {
@@ -46,12 +47,13 @@ export function NeuralSphere() {
     let targetX = 0;
     let targetY = 0;
     let visible = true;
+    let lastFrameTime = 0;
 
     const resize = () => {
       const bounds = canvas.getBoundingClientRect();
       width = Math.max(1, bounds.width);
       height = Math.max(1, bounds.height);
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      const ratio = Math.min(window.devicePixelRatio || 1, isSmallScreen ? 1.5 : 2);
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -70,9 +72,14 @@ export function NeuralSphere() {
     canvas.addEventListener("pointermove", onPointerMove);
     canvas.addEventListener("pointerleave", onPointerLeave);
 
-    const draw = () => {
+    const draw = (timestamp = 0) => {
       frame = 0;
       if (!visible) return;
+      if (!reducedMotion && timestamp - lastFrameTime < 1000 / 30) {
+        frame = requestAnimationFrame(draw);
+        return;
+      }
+      lastFrameTime = timestamp;
       ctx.clearRect(0, 0, width, height);
 
       const centerX = width * 0.5;
@@ -175,7 +182,8 @@ export function NeuralSphere() {
     }, { threshold: 0.05 });
     visibilityObserver.observe(canvas);
 
-    draw();
+    if (reducedMotion) draw(0);
+    else frame = requestAnimationFrame(draw);
     return () => {
       if (frame) cancelAnimationFrame(frame);
       observer.disconnect();
