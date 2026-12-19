@@ -115,3 +115,15 @@
 @media (prefers-reduced-motion: reduce) {
   .space-mobile-nav a, .chat-mobile-nav a, .space-mobile-nav svg, .chat-mobile-nav svg, .space-feature-card { animation: none !important; transition: none !important; }
 }
+
+/* Higher-specificity mobile overrides for route-level feature styles */
+@media (max-width: 760px) {
+  .space-app .today-world-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .space-app .space-feature-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .space-app .space-feature-card { min-height: 190px; padding: 15px; }
+  .space-app .space-welcome-card, .space-app .space-activity-block { display: none; }
+}
+@media (max-width: 390px) {
+  .space-app .today-world-grid, .space-app .space-feature-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .space-app .space-feature-card { min-height: 198px; padding: 13px; }
+}
