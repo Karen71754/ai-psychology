@@ -44,6 +44,8 @@ export default function MemoryPage() {
     return Number.isNaN(date.getTime()) ? "Недавно обновлено" : "Обновлено " + date.toLocaleString("ru-RU", { dateStyle: "medium", timeStyle: "short" });
   }, [memory.updatedAt]);
 
+  function updateMemory(patch: Partial<MemoryData>) { setData((current) => ({ ...current, ...patch, updatedAt: new Date().toISOString() })); }
+
   function clearMemory() {
     if (!window.confirm("Удалить всю сохранённую память? Психолог перестанет использовать прошлый контекст.")) return;
     setData({ ...EMPTY_MEMORY, enabled: false });
@@ -73,7 +75,7 @@ export default function MemoryPage() {
         </div>
         <label className="memory-toggle">
           <span><b>Разрешить психологу запоминать важное</b><small>Сведения будут храниться в твоём аккаунте и использоваться в будущих разговорах.</small></span>
-          <input type="checkbox" checked={memory.enabled} onChange={(event) => setData((current) => ({ ...current, enabled: event.target.checked }))} />
+          <input type="checkbox" checked={memory.enabled} onChange={(event) => updateMemory({ enabled: event.target.checked })} />
         </label>
         <p className="memory-privacy">Память выключена по умолчанию. Ты сам решаешь, включать ли её. Мы сохраняем краткие полезные заметки, а не полную копию переписки. Не добавляй сюда пароли, платёжные данные или другую секретную информацию.</p>
       </section>
@@ -83,10 +85,10 @@ export default function MemoryPage() {
           <div><span>СОХРАНЁННЫЙ КОНТЕКСТ</span><h2>Что психолог помнит</h2></div>
           <small>{updatedLabel}</small>
         </div>
-        <label className="memory-field"><b>Общая картина</b><textarea value={memory.summary} onChange={(event) => setData((current) => ({ ...current, summary: event.target.value.slice(0, 3000) }))} placeholder="Здесь появится краткое описание важных обстоятельств…" maxLength={3000} /></label>
-        <label className="memory-field"><b>Важные события и обстоятельства</b><textarea value={memory.importantDetails.join("\n")} onChange={(event) => setData((current) => ({ ...current, importantDetails: lines(event.target.value) }))} placeholder="Каждый пункт — с новой строки" rows={4} /></label>
-        <label className="memory-field"><b>К чему стоит вернуться</b><textarea value={memory.openLoops.join("\n")} onChange={(event) => setData((current) => ({ ...current, openLoops: lines(event.target.value) }))} placeholder="Незавершённые темы и обещанные себе шаги" rows={3} /></label>
-        <label className="memory-field"><b>Как тебе удобнее общаться</b><textarea value={memory.preferences.join("\n")} onChange={(event) => setData((current) => ({ ...current, preferences: lines(event.target.value) }))} placeholder="Например: говорить прямо, не торопиться с советами" rows={3} /></label>
+        <label className="memory-field"><b>Общая картина</b><textarea value={memory.summary} onChange={(event) => updateMemory({ summary: event.target.value.slice(0, 3000) })} placeholder="Здесь появится краткое описание важных обстоятельств…" maxLength={3000} /></label>
+        <label className="memory-field"><b>Важные события и обстоятельства</b><textarea value={memory.importantDetails.join("\n")} onChange={(event) => updateMemory({ importantDetails: lines(event.target.value) })} placeholder="Каждый пункт — с новой строки" rows={4} /></label>
+        <label className="memory-field"><b>К чему стоит вернуться</b><textarea value={memory.openLoops.join("\n")} onChange={(event) => updateMemory({ openLoops: lines(event.target.value) })} placeholder="Незавершённые темы и обещанные себе шаги" rows={3} /></label>
+        <label className="memory-field"><b>Как тебе удобнее общаться</b><textarea value={memory.preferences.join("\n")} onChange={(event) => updateMemory({ preferences: lines(event.target.value) })} placeholder="Например: говорить прямо, не торопиться с советами" rows={3} /></label>
         <div className="memory-actions"><span>Изменения сохраняются автоматически</span><button type="button" onClick={clearMemory}>Удалить всю память</button></div>
       </section>
       <p className="memory-footnote">Важно: память может ошибаться или устаревать. Исправляй записи здесь — актуальные уточнения всегда важнее старых заметок.</p>
