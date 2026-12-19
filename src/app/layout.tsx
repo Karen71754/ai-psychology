@@ -4,6 +4,7 @@ import "./globals.css";
 import "./landing-visuals.css";
 import "./privacy-gate.css";
 import "./apheya-design-system.css";
+import "./apheya-mobile-experience.css";
 import { Providers } from "./providers";
 import { PrivacyGate } from "@/components/privacy-gate";
 
