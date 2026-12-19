@@ -10,14 +10,24 @@ export default function ProgressPage(){
  const {data:session}=authClient.useSession();
  const [text,setText]=useState("");
  const [category,setCategory]=useState("self");
- const [stepDrafts,setStepDrafts]=useState<Record<string,string>>({});\n const [letterText,setLetterText]=useState("");
+ const [stepDrafts,setStepDrafts]=useState<Record<string,string>>({});
+ const [letterText,setLetterText]=useState("");
  const account=(session?.user.email||"account").toLowerCase();
  const {data:goals,setData:setGoals,status:goalsStatus}=useCloudStorage<Goal[]>({key:"goals",localKey:"ap-goals-v1:"+account,initialValue:[],enabled:!!session});
  const {data:moods,status:moodsStatus}=useCloudStorage<Mood[]>({key:"moods",localKey:"ap-moods-v1:"+account,initialValue:[],enabled:!!session});
  const {data:journalEntries,status:journalStatus}=useCloudStorage<Entry[]>({key:"journal",localKey:"ap-journal-v1:"+account,initialValue:[],enabled:!!session});
- const {data:practiceLogs,status:practiceStatus}=useCloudStorage<Log[]>({key:"practices",localKey:"ap-practice-v1:"+account,initialValue:[],enabled:!!session});\n const {data:futureLetters,setData:setFutureLetters,status:lettersStatus}=useCloudStorage<FutureLetter[]>({key:"future-letters",localKey:"ap-future-letters-v1:"+account,initialValue:[],enabled:!!session});
+ const {data:practiceLogs,status:practiceStatus}=useCloudStorage<Log[]>({key:"practices",localKey:"ap-practice-v1:"+account,initialValue:[],enabled:!!session});
+ const {data:futureLetters,setData:setFutureLetters,status:lettersStatus}=useCloudStorage<FutureLetter[]>({key:"future-letters",localKey:"ap-future-letters-v1:"+account,initialValue:[],enabled:!!session});
  const journalCount=journalEntries.length;
- const status=[goalsStatus,moodsStatus,journalStatus,practiceStatus,lettersStatus].includes("local")?"local":[goalsStatus,moodsStatus,journalStatus,practiceStatus,lettersStatus].includes("loading")?"loading":"synced";\n const weekStart=new Date();weekStart.setHours(0,0,0,0);weekStart.setDate(weekStart.getDate()-6);\n const inLastWeek=(value:string)=>{const d=new Date(value);return !Number.isNaN(d.getTime())&&d>=weekStart&&d<=new Date()};\n const weeklyMoods=moods.filter(x=>inLastWeek(x.date));\n const weeklyJournal=journalEntries.filter(x=>inLastWeek(x.date));\n const weeklyPractices=practiceLogs.filter(x=>inLastWeek(x.date));\n const moodScore=(value:string)=>["😔","😕","😐","🙂","😊"].indexOf(value)+1;\n const weeklyAverage=weeklyMoods.length?weeklyMoods.reduce((sum,x)=>sum+moodScore(x.value),0)/weeklyMoods.length:0;\n const savedLetters=[...futureLetters].sort((a,b)=>b.createdAt.localeCompare(a.createdAt));\n function createFutureLetter(){const value=letterText.trim();if(!value)return;const now=new Date();const open=new Date(now);open.setMonth(open.getMonth()+1);setFutureLetters(p=>[{id:Date.now().toString(),text:value,createdAt:now.toISOString(),openAt:open.toISOString()},...p]);setLetterText("");}
+ const status=[goalsStatus,moodsStatus,journalStatus,practiceStatus,lettersStatus].includes("local")?"local":[goalsStatus,moodsStatus,journalStatus,practiceStatus,lettersStatus].includes("loading")?"loading":"synced";
+ const weekStart=new Date();weekStart.setHours(0,0,0,0);weekStart.setDate(weekStart.getDate()-6);
+ const inLastWeek=(value:string)=>{const d=new Date(value);return !Number.isNaN(d.getTime())&&d>=weekStart&&d<=new Date()};
+ const weeklyMoods=moods.filter(x=>inLastWeek(x.date));
+ const weeklyJournal=journalEntries.filter(x=>inLastWeek(x.date));
+ const weeklyPractices=practiceLogs.filter(x=>inLastWeek(x.date));
+ const moodScore=(value:string)=>["😔","😕","😐","🙂","😊"].indexOf(value)+1;
+ const weeklyAverage=weeklyMoods.length?weeklyMoods.reduce((sum,x)=>sum+moodScore(x.value),0)/weeklyMoods.length:0;
+ const savedLetters=[...futureLetters].sort((a,b)=>b.createdAt.localeCompare(a.createdAt));\n function createFutureLetter(){const value=letterText.trim();if(!value)return;const now=new Date();const open=new Date(now);open.setMonth(open.getMonth()+1);setFutureLetters(p=>[{id:Date.now().toString(),text:value,createdAt:now.toISOString(),openAt:open.toISOString()},...p]);setLetterText("");}
  function add(){if(!text.trim())return;setGoals(p=>[{id:Date.now().toString(),text:text.trim(),done:false,category,steps:[]},...p]);setText("")}
  function addStep(goalId:string){const value=(stepDrafts[goalId]||"").trim();if(!value)return;setGoals(p=>p.map(g=>g.id===goalId?{...g,steps:[...(g.steps||[]),{id:Date.now().toString(),text:value,done:false}]}:g));setStepDrafts(p=>({...p,[goalId]:""}))}
  const focusNames:Record<string,string>={self:"Самопознание",calm:"Эмоциональное равновесие",confidence:"Уверенность",relationships:"Отношения",habits:"Привычки и забота о себе",other:"Моё направление"};
