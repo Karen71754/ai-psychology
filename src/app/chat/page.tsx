@@ -2,6 +2,7 @@
 
 import { FormEvent, startTransition, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import Image from "next/image";
 import { authClient } from "@/lib/auth/client";
 import { useCloudStorage } from "@/lib/use-cloud-storage";
@@ -17,7 +18,7 @@ const day = (value: number) => new Date(value).toLocaleDateString("ru-RU");
 const TODAY_LABEL = day(Date.now());
 const YESTERDAY_LABEL = day(Date.now() - 86400000);
 
-function Icon({name}: {name: "plus"|"search"|"archive"|"message"|"more"|"menu"|"close"|"logout"}) {
+function Icon({name}: {name: "plus"|"search"|"archive"|"message"|"more"|"menu"|"close"|"logout"|"home"|"spark"|"grid"}) {
   const paths: Record<string, string> = {
     plus: "M12 5v14M5 12h14",
     search: "m20 20-4.4-4.4M10.8 17a6.2 6.2 0 1 0 0-12.4 6.2 6.2 0 0 0 0 12.4Z",
@@ -26,7 +27,10 @@ function Icon({name}: {name: "plus"|"search"|"archive"|"message"|"more"|"menu"|"
     more: "M5 12h.01M12 12h.01M19 12h.01",
     menu: "M4 6h16M4 12h16M4 18h16",
     close: "M6 6l12 12M18 6 6 18",
-    logout: "M10 17l5-5-5-5M15 12H3M21 19V5"
+    logout: "M10 17l5-5-5-5M15 12H3M21 19V5",
+    home: "M3 10.8 12 3l9 7.8M5.5 9.5V21h13V9.5M9.5 21v-7h5v7",
+    spark: "m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z",
+    grid: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"
   };
   return <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={paths[name]}/></svg>;
 }
@@ -150,5 +154,11 @@ export default function Home() {
         <div className="composer-area"><form className="composer" onSubmit={send}><textarea value={input} onChange={e=>setInput(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();e.currentTarget.form?.requestSubmit();}}} placeholder="Расскажи, что у тебя на душе…" rows={1} maxLength={6000} aria-label="Сообщение"/>{loading?<button type="button" className="stop-btn" onClick={stop} aria-label="Остановить ответ">■</button>:<button type="submit" disabled={!input.trim()} aria-label="Отправить">↑</button>}</form><div className="composer-bottom"><span>Enter — отправить · Shift + Enter — новая строка</span><span>{input.length}/6000</span></div><p className="disclaimer">АФЕЯ — ИИ-помощник для эмоциональной поддержки и саморефлексии, не замена профессиональной помощи.</p></div>
       </div>
     </section>
+    <nav className="chat-mobile-nav" aria-label="Основная навигация">
+      <Link href="/space"><Icon name="home"/><span>Главная</span></Link>
+      <Link href="/chat" className="active" aria-current="page"><Icon name="message"/><span>Чат</span></Link>
+      <Link href="/space/practices"><Icon name="spark"/><span>Практики</span></Link>
+      <Link href="/space"><Icon name="grid"/><span>Все</span></Link>
+    </nav>
   </main>;
 }
