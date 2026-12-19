@@ -70,16 +70,6 @@ export function NeuralSphere() {
     canvas.addEventListener("pointermove", onPointerMove);
     canvas.addEventListener("pointerleave", onPointerLeave);
 
-    const visibilityObserver = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      if (visible && !reducedMotion && !frame) frame = requestAnimationFrame(draw);
-      if (!visible && frame) {
-        cancelAnimationFrame(frame);
-        frame = 0;
-      }
-    }, { threshold: 0.05 });
-    visibilityObserver.observe(canvas);
-
     const draw = () => {
       frame = 0;
       if (!visible) return;
@@ -174,6 +164,16 @@ export function NeuralSphere() {
         frame = requestAnimationFrame(draw);
       }
     };
+
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible && !reducedMotion && !frame) frame = requestAnimationFrame(draw);
+      if (!visible && frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+    }, { threshold: 0.05 });
+    visibilityObserver.observe(canvas);
 
     draw();
     return () => {
