@@ -25,3 +25,30 @@
 .quiet-banner-copy h2{margin:16px 0 0;color:#f1f0e9;font-size:clamp(34px,5.5vw,64px);line-height:1.06;letter-spacing:-.045em}
 @media(max-width:760px){.photo-stories-grid{grid-template-columns:1fr 1fr}.story-photo-wide{grid-column:1/-1}.story-photo{height:250px;min-height:220px}.quiet-banner{margin:0 16px 64px;min-height:330px;height:380px}.quiet-banner-shade{background:linear-gradient(90deg,rgba(7,12,8,.82),rgba(7,12,8,.35))}}
 @media(max-width:480px){.photo-stories-grid{grid-template-columns:1fr}.story-photo-wide{grid-column:auto}.story-photo{height:250px}.photo-stories{padding-left:18px;padding-right:18px}.quiet-banner{border-radius:18px}}
+
+
+/* APHEYA — living neural sphere */
+.hero-art-neural{
+  overflow:hidden;
+  isolation:isolate;
+  border:1px solid rgba(105,166,255,.2);
+  background:
+    radial-gradient(ellipse at 50% 46%,rgba(22,79,165,.25),transparent 43%),
+    radial-gradient(ellipse at 50% 100%,rgba(14,39,86,.32),transparent 58%),
+    linear-gradient(145deg,#070e1c 0%,#091326 52%,#050a14 100%);
+  box-shadow:0 30px 100px rgba(0,0,0,.48),inset 0 0 80px rgba(34,103,206,.08);
+}
+.hero-art-neural::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.28;
+  background-image:linear-gradient(rgba(107,158,226,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(107,158,226,.055) 1px,transparent 1px);
+  background-size:42px 42px;mask-image:radial-gradient(ellipse at center,#000 5%,transparent 78%);
+}
+.neural-sphere-stage{position:absolute;inset:0;z-index:2;display:grid;place-items:center;overflow:hidden}
+.neural-sphere-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.neural-sphere-aura{position:absolute;width:min(76%,390px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(35,119,255,.2),rgba(22,74,164,.08) 48%,transparent 72%);filter:blur(22px);animation:apheya-aura 7s ease-in-out infinite alternate}
+.neural-sphere-caption{position:absolute;left:50%;bottom:25px;transform:translateX(-50%);display:flex;align-items:center;gap:9px;white-space:nowrap;color:rgba(174,204,245,.62);font:600 8px/1.2 Sora,sans-serif;letter-spacing:2px}
+.neural-sphere-caption span{width:5px;height:5px;border-radius:50%;background:#65b5ff;box-shadow:0 0 12px #3998ff;animation:apheya-live 2s ease-in-out infinite}
+@keyframes apheya-aura{from{transform:scale(.92);opacity:.65}to{transform:scale(1.08);opacity:1}}
+@keyframes apheya-live{0%,100%{opacity:.55}50%{opacity:1}}
+@media(max-width:700px){.hero-art-neural{min-height:330px}.neural-sphere-caption{bottom:17px;font-size:7px;letter-spacing:1.5px}}
+@media(prefers-reduced-motion:reduce){.neural-sphere-aura,.neural-sphere-caption span{animation:none}}
