@@ -367,3 +367,26 @@
 .growth-step-form button{padding:9px 11px;border:1px solid rgba(164,201,227,.16);border-radius:9px;background:rgba(130,177,212,.1);color:#bad4e6;font-size:8px;cursor:pointer}
 .growth-step-form button:disabled{opacity:.35;cursor:not-allowed}
 @media(max-width:720px){.growth-goal-form{grid-template-columns:1fr}.growth-goal-form select{width:100%}.growth-goal-meta{align-items:flex-start;flex-direction:column}.growth-step-form{flex-direction:column}.growth-step-form button{align-self:flex-end}}
+
+
+/* APHEYA Stage 14 — interactive practice library */
+.practice-library-tools{display:grid;gap:13px;margin:18px 0 17px}
+.practice-search{display:flex;align-items:center;gap:11px;padding:0 15px;border:1px solid rgba(169,204,229,.13);border-radius:12px;background:rgba(7,12,18,.48);color:#9dbbd1}
+.practice-search>span{font-size:21px}.practice-search input{width:100%;min-width:0;padding:14px 0;border:0;outline:0;background:transparent;color:#e5eff6;font-size:10px}.practice-search input::placeholder{color:#718494}
+.practice-filter-row{display:flex;gap:7px;flex-wrap:wrap}
+.practice-filter-row button{padding:9px 12px;border:1px solid rgba(171,204,229,.1);border-radius:20px;background:rgba(255,255,255,.025);color:#8fa4b4;font-size:8px;cursor:pointer;transition:.2s}
+.practice-filter-row button:hover,.practice-filter-row button.active{border-color:rgba(159,202,234,.36);background:rgba(117,166,203,.13);color:#d7eaf7}
+.practice-tile-head{position:relative}
+.practice-favorite{margin-left:auto;border:0;background:transparent;color:#7e94a5;font-size:21px;cursor:pointer;line-height:1}
+.practice-favorite.saved{color:#c6a9d8;text-shadow:0 0 15px rgba(190,148,220,.3)}
+.practice-step-focus{margin-top:14px;padding:16px;border:1px solid rgba(165,204,231,.12);border-radius:11px;background:linear-gradient(145deg,rgba(37,54,69,.45),rgba(8,14,20,.55))}
+.practice-step-focus>span{font-size:7px;letter-spacing:1.3px;color:#90b3cc}
+.practice-step-focus p{min-height:50px;margin:12px 0;color:#d0e0eb;font-size:11px;line-height:1.8}
+.practice-step-actions{display:flex;justify-content:space-between;gap:9px}
+.practice-step-actions button{padding:8px 11px;border:1px solid rgba(165,204,231,.15);border-radius:8px;background:rgba(134,180,213,.08);color:#b9d5e7;font-size:8px;cursor:pointer}
+.practice-step-actions button:disabled{opacity:.3;cursor:not-allowed}
+.practice-all-steps{margin-top:12px;color:#8298a9;font-size:9px}
+.practice-all-steps summary{cursor:pointer}
+.practice-all-steps ol{padding-left:17px;color:#9eafbc;line-height:1.8}
+.practice-no-results{margin-top:18px}
+@media(max-width:650px){.practice-filter-row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px}.practice-filter-row button{white-space:nowrap;flex:none}.practice-step-focus{padding:13px}}
