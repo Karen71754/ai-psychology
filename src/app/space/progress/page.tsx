@@ -8,7 +8,9 @@ type Step={id:string;text:string;done:boolean};type Goal={id:string;text:string;
 const dateKey=(d:Date)=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
 export default function ProgressPage(){
  const {data:session}=authClient.useSession();
- const [text,setText]=useState("");\n const [category,setCategory]=useState("self");\n const [stepDrafts,setStepDrafts]=useState<Record<string,string>>({});
+ const [text,setText]=useState("");
+ const [category,setCategory]=useState("self");
+ const [stepDrafts,setStepDrafts]=useState<Record<string,string>>({});
  const account=(session?.user.email||"account").toLowerCase();
  const {data:goals,setData:setGoals,status:goalsStatus}=useCloudStorage<Goal[]>({key:"goals",localKey:"ap-goals-v1:"+account,initialValue:[],enabled:!!session});
  const {data:moods,status:moodsStatus}=useCloudStorage<Mood[]>({key:"moods",localKey:"ap-moods-v1:"+account,initialValue:[],enabled:!!session});
@@ -16,7 +18,9 @@ export default function ProgressPage(){
  const {data:practiceLogs,status:practiceStatus}=useCloudStorage<Log[]>({key:"practices",localKey:"ap-practice-v1:"+account,initialValue:[],enabled:!!session});
  const journalCount=journalEntries.length;
  const status=[goalsStatus,moodsStatus,journalStatus,practiceStatus].includes("local")?"local":[goalsStatus,moodsStatus,journalStatus,practiceStatus].includes("loading")?"loading":"synced";
- function add(){if(!text.trim())return;setGoals(p=>[{id:Date.now().toString(),text:text.trim(),done:false,category,steps:[]},...p]);setText("")}\n function addStep(goalId:string){const value=(stepDrafts[goalId]||"").trim();if(!value)return;setGoals(p=>p.map(g=>g.id===goalId?{...g,steps:[...(g.steps||[]),{id:Date.now().toString(),text:value,done:false}]}:g));setStepDrafts(p=>({...p,[goalId]:""}))}\n const focusNames:Record<string,string>={self:"Самопознание",calm:"Эмоциональное равновесие",confidence:"Уверенность",relationships:"Отношения",habits:"Привычки и забота о себе",other:"Моё направление"};
+ function add(){if(!text.trim())return;setGoals(p=>[{id:Date.now().toString(),text:text.trim(),done:false,category,steps:[]},...p]);setText("")}
+ function addStep(goalId:string){const value=(stepDrafts[goalId]||"").trim();if(!value)return;setGoals(p=>p.map(g=>g.id===goalId?{...g,steps:[...(g.steps||[]),{id:Date.now().toString(),text:value,done:false}]}:g));setStepDrafts(p=>({...p,[goalId]:""}))}
+ const focusNames:Record<string,string>={self:"Самопознание",calm:"Эмоциональное равновесие",confidence:"Уверенность",relationships:"Отношения",habits:"Привычки и забота о себе",other:"Моё направление"};
  const done=goals.filter(g=>g.done).length;const practiceNames:Record<string,string>={ground:"Вернуться в настоящий момент",breath:"Немного снизить напряжение",thought:"Разобраться с тревожной мыслью",kind:"Поговорить с собой бережнее",confidence:"Вспомнить, на что я способен",sleep:"Завершить день мягче"};
  const week=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-(6-i));const item=moods.find(x=>x.date===dateKey(d));return {label:d.toLocaleDateString("ru-RU",{weekday:"short"}),day:d.getDate(),value:item?["😔","😕","😐","🙂","😊"].indexOf(item.value)+1:0,emoji:item?.value}});
  return <SpaceShell active="progress" eyebrow="ЗАМЕЧАЙ СВОИ МАЛЕНЬКИЕ ШАГИ" title="Твой прогресс." description="Это не соревнование и не оценка. Только твои ориентиры и то, что ты сам хочешь замечать." storageStatus={status}>
