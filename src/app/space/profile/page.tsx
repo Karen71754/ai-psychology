@@ -11,7 +11,7 @@ export default function ProfilePage(){
  const email=session?.user.email||"";
  const initial=(name||email||"А").slice(0,1).toUpperCase();
  async function signOut(){await authClient.signOut();router.replace("/auth/sign-in");}
- return <SpaceShell active="profile" eyebrow="ТВОЙ ЛИЧНЫЙ ЦЕНТР" title="Профиль." description="Здесь собраны твой аккаунт и важные настройки пространства.">
+ return <SpaceShell active="profile" eyebrow="ТВОЙ ЛИЧНЫЙ ЦЕНТР" title="Профиль." description="Здесь собраны твой аккаунт и важные настройки пространства." storageStatus="synced">
   <section className="apheya-profile-card">
    <div className="apheya-profile-avatar">{initial}</div>
    <div className="apheya-profile-identity"><span>АККАУНТ APHEYA</span><h2>{name}</h2><p>{email}</p></div>
