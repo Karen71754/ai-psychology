@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { authClient } from "@/lib/auth/client";
+import { NeuralSphere } from "@/components/neural-sphere";
 
 const features = [
   { n: "01", title: "Разобраться в чувствах", text: "Когда внутри слишком много всего, поможем разложить мысли по полочкам и понять, что именно ты переживаешь." },
@@ -54,7 +55,7 @@ export default function LandingPage() {
           <div className="hero-note"><span className="note-icon">✳</span><span>Твой темп. Твои темы. Без необходимости казаться сильнее, чем ты есть.</span></div>
           <div className="hello-note"><span className="hello-note-mark">✦</span><span><b>Можно начать с простого «привет».</b><small>Не нужно искать правильные слова — начни так, как удобно тебе.</small></span></div>
         </div>
-        <div className="hero-art" aria-label="Иллюстрация спокойного пространства для саморефлексии"><Image className="hero-photo" src="/hero-mental-wellness.svg" alt="Человек в спокойном вечернем пейзаже и светящаяся сеть нейронных связей" width={1400} height={1000} />
+        <div className="hero-art hero-art-neural" aria-label="Живая трёхмерная нейросфера АФЕИ"><NeuralSphere />
           <div className="art-orbit orbit-one"/><div className="art-orbit orbit-two"/><div className="art-glow"/>
           <div className="art-card art-card-back"><span className="mini-label">СЕЙЧАС</span><span className="back-line line-long"/><span className="back-line line-short"/><span className="back-line line-mid"/></div>
           <div className="art-card art-card-front"><span className="art-star">✳</span><span className="art-quote">«Не обязательно<br/>иметь все ответы<br/>прямо сейчас».</span><span className="art-caption">Дай себе немного времени</span></div>
