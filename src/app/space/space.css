@@ -313,3 +313,26 @@
 .today-world-reflection{background:linear-gradient(130deg,rgba(69,89,129,.12),rgba(255,255,255,.02))}
 @media(max-width:650px){.today-world{padding:18px 15px;margin-top:0;border-radius:16px}.today-world-head{gap:8px}.today-world-head p{max-width:250px}.today-world-orbit{flex-basis:54px;width:54px;height:54px}.today-world-orbit b{font-size:18px}.today-world-grid{grid-template-columns:1fr;gap:8px;margin-top:16px}.today-world-card{min-height:118px;padding:14px}.today-world-card strong{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.today-world-card{transition:none}}
+
+
+/* APHEYA Stage 12 — 30-day emotional state map */
+.mood-map-panel{margin:22px 0;padding:25px;border:1px solid rgba(135,184,222,.17);border-radius:19px;background:radial-gradient(ellipse at 92% 0%,rgba(73,139,199,.14),transparent 40%),linear-gradient(145deg,rgba(20,35,49,.92),rgba(11,18,26,.96));box-shadow:0 20px 55px rgba(0,0,0,.14)}
+.mood-map-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+.mood-map-heading h2{margin:10px 0 7px;font:500 22px Manrope,sans-serif;letter-spacing:-.7px;color:#eaf3fa}
+.mood-map-heading p{margin:0;color:#879baa;font-size:10px;line-height:1.7}
+.mood-map-symbol{width:42px;height:42px;display:grid;place-items:center;flex:none;border:1px solid rgba(149,197,231,.2);border-radius:14px;background:rgba(95,154,204,.1);color:#b9ddf6;font-size:19px}
+.mood-map-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.mood-map-stats article{padding:14px;border:1px solid rgba(169,203,229,.1);border-radius:12px;background:rgba(255,255,255,.025)}
+.mood-map-stats article>small{display:block;color:#8097a9;font-size:8px;letter-spacing:1px}
+.mood-map-stats strong{display:block;margin-top:9px;color:#e4f2fc;font:500 27px Manrope,sans-serif}
+.mood-map-stats strong i{margin-left:4px;color:#7e9ab0;font:400 11px 'DM Sans',sans-serif;font-style:normal}
+.mood-map-dots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px;margin-top:19px}
+.mood-map-dots>div{min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1px solid rgba(171,203,226,.07);border-radius:9px;background:rgba(255,255,255,.02);color:#586c7c}
+.mood-map-dots>div.has-entry{border-color:rgba(142,191,226,.2);background:rgba(103,159,204,.1);color:#dbeaf5}
+.mood-map-dots>div span{font-size:16px;line-height:1.1}.mood-map-dots>div small{font-size:7px;color:#7890a2}
+.mood-map-legend{display:flex;flex-wrap:wrap;gap:8px 13px;margin-top:14px;color:#7d91a1;font-size:8px}
+.mood-map-insight{margin-top:19px;padding:14px 16px;border-left:2px solid rgba(144,193,229,.65);border-radius:0 10px 10px 0;background:rgba(104,158,203,.07)}
+.mood-map-insight b{display:block;color:#c5ddec;font-size:10px;font-weight:600}
+.mood-map-insight p{margin:6px 0 0;color:#8fa4b4;font-size:9px;line-height:1.75}
+@media(max-width:650px){.mood-map-panel{padding:17px}.mood-map-heading h2{font-size:18px}.mood-map-stats{gap:6px}.mood-map-stats article{padding:10px}.mood-map-stats article>small{font-size:7px;letter-spacing:.5px}.mood-map-stats strong{font-size:22px}.mood-map-dots{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.mood-map-dots>div{min-height:43px}.mood-map-legend{gap:7px 10px}}
+@media(prefers-reduced-motion:reduce){.mood-map-panel *{scroll-behavior:auto}}
