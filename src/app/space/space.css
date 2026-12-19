@@ -336,3 +336,34 @@
 .mood-map-insight p{margin:6px 0 0;color:#8fa4b4;font-size:9px;line-height:1.75}
 @media(max-width:650px){.mood-map-panel{padding:17px}.mood-map-heading h2{font-size:18px}.mood-map-stats{gap:6px}.mood-map-stats article{padding:10px}.mood-map-stats article>small{font-size:7px;letter-spacing:.5px}.mood-map-stats strong{font-size:22px}.mood-map-dots{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.mood-map-dots>div{min-height:43px}.mood-map-legend{gap:7px 10px}}
 @media(prefers-reduced-motion:reduce){.mood-map-panel *{scroll-behavior:auto}}
+
+
+/* APHEYA Stage 13 — personal growth path */
+.growth-path-intro{display:flex;align-items:flex-start;gap:13px;margin:20px 0;padding:15px 17px;border:1px solid rgba(157,198,229,.1);border-radius:12px;background:rgba(106,159,202,.055)}
+.growth-path-intro>span{color:#b8d8ef;font-size:19px;line-height:1}
+.growth-path-intro p{margin:0;color:#91a5b5;font-size:10px;line-height:1.8}
+.growth-goal-form{display:grid;grid-template-columns:minmax(0,1fr) 190px auto;gap:9px}
+.growth-goal-form select{min-width:0;padding:12px;border:1px solid rgba(173,205,228,.12);border-radius:10px;background:#111b25;color:#c5d8e6;font-size:10px;outline:0}
+.growth-goal-list{display:grid;gap:12px;margin-top:17px}
+.growth-goal-card{padding:19px 20px;border:1px solid rgba(174,207,230,.1);border-radius:15px;background:linear-gradient(145deg,rgba(23,34,45,.8),rgba(12,18,25,.94))}
+.growth-goal-card.completed{border-color:rgba(135,191,164,.2)}
+.growth-goal-top{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}
+.growth-goal-top>div>span{color:#8eabc0;font-size:8px;letter-spacing:1px;text-transform:uppercase}
+.growth-goal-top h3{margin:7px 0 0;color:#e3edf4;font:500 15px/1.5 Manrope,sans-serif}
+.growth-goal-top>button,.growth-step-list label>button{border:0;background:transparent;color:#7e91a1;font-size:17px;cursor:pointer}
+.growth-goal-progress{height:5px;margin-top:17px;overflow:hidden;border-radius:10px;background:rgba(255,255,255,.06)}
+.growth-goal-progress i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#719dc0,#b4d7ed);transition:width .25s}
+.growth-goal-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:9px}
+.growth-goal-meta small{color:#7f93a2;font-size:8px}
+.growth-goal-meta button{padding:6px 9px;border:1px solid rgba(162,199,225,.13);border-radius:8px;background:rgba(133,179,213,.06);color:#a9c5d9;font-size:8px;cursor:pointer}
+.growth-step-list{display:grid;gap:5px;margin-top:14px}
+.growth-step-list label{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid rgba(174,207,230,.07);border-radius:9px;background:rgba(255,255,255,.018);color:#bdcbd5;font-size:10px}
+.growth-step-list label input{accent-color:#9fc6e3}
+.growth-step-list label span{flex:1}
+.growth-step-list label.done span{color:#748b9a;text-decoration:line-through}
+.growth-step-form{display:flex;gap:8px;margin-top:12px}
+.growth-step-form input{flex:1;min-width:0;padding:10px 12px;border:1px solid rgba(173,205,228,.1);border-radius:9px;background:rgba(3,8,13,.3);color:#e6f0f6;outline:0;font-size:9px}
+.growth-step-form input:focus{border-color:rgba(161,202,233,.38)}
+.growth-step-form button{padding:9px 11px;border:1px solid rgba(164,201,227,.16);border-radius:9px;background:rgba(130,177,212,.1);color:#bad4e6;font-size:8px;cursor:pointer}
+.growth-step-form button:disabled{opacity:.35;cursor:not-allowed}
+@media(max-width:720px){.growth-goal-form{grid-template-columns:1fr}.growth-goal-form select{width:100%}.growth-goal-meta{align-items:flex-start;flex-direction:column}.growth-step-form{flex-direction:column}.growth-step-form button{align-self:flex-end}}
