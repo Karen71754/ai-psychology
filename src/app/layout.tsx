@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import "@neondatabase/auth-ui/css";
 import "./globals.css";
 import "./landing-visuals.css";
+import "./privacy-gate.css";
 import { Providers } from "./providers";
+import { PrivacyGate } from "@/components/privacy-gate";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -18,5 +20,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="ru"><body><Providers>{children}</Providers></body></html>;
+  return <html lang="ru"><body><Providers><PrivacyGate />{children}</Providers></body></html>;
 }
