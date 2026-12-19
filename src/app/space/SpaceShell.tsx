@@ -21,6 +21,7 @@ const items = [
 function Icon({name}:{name:string}) {
   const paths:Record<string,string> = {
     home:"M3 10.8 12 3l9 7.8 M5.5 9.5V21h13V9.5 M9.5 21v-7h5v7",
+    message:"M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5H5l-2 2v-9.5A8.5 8.5 0 0 1 11.5 4h.5a8.5 8.5 0 0 1 8.5 7.5Z",
     grid:"M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z",
     heart:"M20.8 8.8c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z",
     book:"M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z M4 5.5v16.5",
@@ -41,16 +42,16 @@ export function SpaceShell({active,eyebrow,title,description,children,storageSta
   if(isPending||!session) return <main className="auth-loading"><Image src="/ai-orb.svg" width={52} height={52} alt=""/><p>{isPending?"Открываем твоё пространство…":"Перенаправляем на страницу входа…"}</p></main>;
   return <main className="space-app">
     <aside className="space-rail">
-      <Link href="/space" className="space-logo"><Image src="/ai-orb.svg" width={36} height={36} alt=""/><span>AI <b>Psychology</b></span></Link>
+      <Link href="/space" className="space-logo"><Image src="/ai-orb.svg" width={36} height={36} alt=""/><span>АФЕЯ <b>APHEYA</b></span></Link>
       <div className="space-rail-label">ТВОЁ ПРОСТРАНСТВО</div>
       <nav className="space-nav">{items.map(item=><Link key={item.key} href={item.href} className={active===item.key?"active":""}><Icon name={item.icon}/><span>{item.label}</span>{active===item.key&&<i/>}</Link>)}</nav>
       <div className="space-rail-bottom"><div className="space-user-avatar">{(session.user.name||session.user.email||"A").slice(0,1).toUpperCase()}</div><div className="space-user-data"><b>{session.user.name||"Мой аккаунт"}</b><small>{session.user.email}</small></div><button title="Выйти" onClick={()=>authClient.signOut().then(()=>router.replace("/auth/sign-in"))}>↗</button></div>
     </aside>
     <section className="space-main">
-      <header className="space-header"><div className="space-mobile-brand"><Image src="/ai-orb.svg" width={28} height={28} alt=""/> AI Psychology</div><span className="space-header-note">ТВОЁ ЛИЧНОЕ ПРОСТРАНСТВО</span><Link href="/" className="space-home-link"><Icon name="home"/> <span>На главную</span></Link><span className={"space-sync-status "+storageStatus}>{storageStatus==="synced"?"Сохранено в облаке":storageStatus==="local"?"Локально · нет связи":"Синхронизация…"}</span><Link href="/chat" className="space-open-chat">Открыть чат <span>↗</span></Link></header>
+      <header className="space-header"><div className="space-mobile-brand"><Image src="/ai-orb.svg" width={28} height={28} alt=""/> <span>АФЕЯ <small>APHEYA</small></span></div><span className="space-header-note">ТВОЁ ЛИЧНОЕ ПРОСТРАНСТВО</span><Link href="/" className="space-home-link"><Icon name="home"/> <span>На главную</span></Link><span className={"space-sync-status "+storageStatus}>{storageStatus==="synced"?"Сохранено в облаке":storageStatus==="local"?"Локально · нет связи":"Синхронизация…"}</span><Link href="/chat" className="space-open-chat">Открыть чат <span>↗</span></Link></header>
       <div className="space-page-content"><div className="space-page-heading"><div className="space-page-eyebrow">{eyebrow}</div><h1>{title}</h1><p>{description}</p></div>{storageStatus==="loading"?<div className="space-cloud-loading">Синхронизируем твоё пространство…</div>:children}</div>
     </section>
-    <nav className="space-mobile-nav" aria-label="Основные разделы"><Link href="/" className="space-mobile-home"><Icon name="home"/><span>Главная</span></Link>{items.slice(1,5).map(item=><Link key={item.key} href={item.href} className={active===item.key?"active":""}><Icon name={item.icon}/><span>{item.label}</span></Link>)}<Link href="/space" className={active==="overview"?"active":""}><Icon name="grid"/><span>Все</span></Link></nav>
+    <nav className="space-mobile-nav" aria-label="Основная навигация"><Link href="/space" className={active==="overview"?"active":""} aria-current={active==="overview"?"page":undefined}><Icon name="home"/><span>Главная</span></Link><Link href="/space/mood" className={active==="mood"?"active":""} aria-current={active==="mood"?"page":undefined}><Icon name="heart"/><span>Настроение</span></Link><Link href="/chat" className="space-mobile-chat"><Icon name="message"/><span>Чат</span></Link><Link href="/space/practices" className={active==="practices"?"active":""} aria-current={active==="practices"?"page":undefined}><Icon name="spark"/><span>Практики</span></Link><Link href="/space" className="space-mobile-all"><Icon name="grid"/><span>Все</span></Link></nav>
   </main>;
 }
 export function SpaceIcon({name}:{name:string}) { return <Icon name={name}/>; }
