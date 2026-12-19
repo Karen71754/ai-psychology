@@ -90,9 +90,11 @@ async function refreshMemory(userId: string, apiKey: string, model: string, curr
               "Ты — модуль аккуратного обновления долгосрочной памяти психологического собеседника.",
               "Сохраняй только полезный для будущих разговоров устойчивый контекст, важные события, незавершённые темы и явные предпочтения пользователя.",
               "Не сохраняй дословные переписки, догадки, диагнозы, пароли, адреса, платёжные данные, номера документов, интимные подробности, сведения о самоповреждении или кризисные детали.",
-              "Не придумывай факты и не делай выводов о людях. Если информации нет — оставь массив пустым. Удаляй устаревшие сведения, если пользователь явно их исправил.",
-              "Сохраняй кратко: summary до 900 символов; importantDetails, openLoops, preferences — массивы до 8 коротких пунктов каждый.",
-              "Верни только валидный JSON с полями summary, importantDetails, openLoops, preferences. Без Markdown и пояснений."
+              "Не придумывай факты и не делай выводов о людях. Сохраняй только то, что пользователь прямо сообщил и что действительно поможет продолжить будущий разговор.",
+              "Считай текущую память накопленным контекстом. Не стирай и не сокращай существующие сведения только потому, что они не упоминались в последних сообщениях. Обновляй или заменяй пункт, если пользователь явно сообщил, что обстоятельства изменились или прежняя запись неверна.",
+              "Если новое сообщение не содержит полезного устойчивого контекста, сохрани прежнюю память без изменений. Не превращай разовое настроение в постоянную характеристику.",
+              "Сохраняй кратко: summary до 900 символов; importantDetails, openLoops, preferences — массивы до 8 коротких пунктов каждый. Не дублируй близкие по смыслу пункты.",
+              "Верни только валидный JSON с полями summary, importantDetails, openLoops, preferences. Если поле не требует изменений, повтори его текущее значение. Без Markdown и пояснений."
             ].join("\n")
           }]
         },
@@ -121,10 +123,18 @@ async function refreshMemory(userId: string, apiKey: string, model: string, curr
   const parsed = JSON.parse(raw) as Record<string, unknown>;
   const next: PersonalMemory = {
     enabled: true,
-    summary: typeof parsed.summary === "string" ? parsed.summary.trim().slice(0, 3000) : current.summary,
-    importantDetails: cleanList(parsed.importantDetails),
-    openLoops: cleanList(parsed.openLoops),
-    preferences: cleanList(parsed.preferences),
+    summary: typeof parsed.summary === "string" && parsed.summary.trim()
+      ? parsed.summary.trim().slice(0, 3000)
+      : current.summary,
+    importantDetails: Array.isArray(parsed.importantDetails) && parsed.importantDetails.length
+      ? cleanList(parsed.importantDetails)
+      : current.importantDetails,
+    openLoops: Array.isArray(parsed.openLoops) && parsed.openLoops.length
+      ? cleanList(parsed.openLoops)
+      : current.openLoops,
+    preferences: Array.isArray(parsed.preferences) && parsed.preferences.length
+      ? cleanList(parsed.preferences)
+      : current.preferences,
     updatedAt: new Date().toISOString(),
   };
   await sql`
