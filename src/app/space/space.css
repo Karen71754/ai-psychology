@@ -239,3 +239,17 @@
  .space-quick-head{margin-top:34px}
 }
 @media(prefers-reduced-motion:reduce){.space-welcome-art img,.space-feature-card{animation:none!important}}
+
+
+/* APHEYA Stage 4 — mood intensity and journal editing */
+.mood-intensity{margin-top:22px;padding:17px 18px;border:1px solid rgba(93,157,218,.17);border-radius:13px;background:linear-gradient(110deg,rgba(32,86,139,.12),rgba(255,255,255,.018))}
+.mood-intensity>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mood-intensity>div:first-child b{color:#c4e1fa;font:500 16px Sora,sans-serif}
+.mood-intensity input{display:block;width:100%;margin:16px 0 8px;accent-color:#79b9f1;cursor:pointer}
+.mood-intensity-labels{display:flex;justify-content:space-between;color:#7e94a8;font-size:9px}
+.journal-edit-actions{display:flex;align-items:center;gap:10px}
+.journal-cancel-edit{padding:11px 13px;border:1px solid rgba(174,207,230,.14);border-radius:9px;background:transparent;color:#9eb2c3;font-size:10px;cursor:pointer}
+.journal-card-top>div button{padding:6px 9px;border:1px solid rgba(174,207,230,.12);border-radius:7px;background:rgba(255,255,255,.025);color:#b4c9d9;cursor:pointer}
+.journal-card-top>div button:hover{border-color:rgba(126,185,235,.4);background:rgba(89,151,207,.1)}
+@media(max-width:650px){.mood-intensity{padding:14px}.mood-intensity>div:first-child .space-mini-label{font-size:8px}.journal-edit-actions{width:100%;justify-content:flex-end}}
+@media(prefers-reduced-motion:reduce){.mood-week-track i{transition:none}}
