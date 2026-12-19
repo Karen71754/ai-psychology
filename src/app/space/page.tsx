@@ -31,7 +31,7 @@ export default function SpacePage(){
   {href:"/space/materials",icon:"bookmark",label:"Мои материалы",desc:"Собирай полезные подсказки и упражнения в одном месте",meta:"Твоя библиотека",tone:"amber",tag:"КОЛЛЕКЦИЯ"},
   {href:"/space/memory",icon:"brain",label:"Живая память",desc:"Помогает психологу помнить важные истории и возвращаться к ним в новых чатах",meta:"Настройки и сохранённый контекст",tone:"blue",tag:"ПАМЯТЬ"},
  ];
- const displayName=session?.user.name?.trim().split(/\\s+/)[0];
+ const displayName=session?.user.name?.trim().split(/\s+/)[0];
  return <SpaceShell active="overview" eyebrow="РАДЫ ТЕБЯ ВИДЕТЬ" title="Твоё пространство." description="Место, где можно остановиться, прислушаться к себе и выбрать то, что сейчас нужно." storageStatus={status}>
   <section className="today-world">
    <div className="today-world-head"><div><span>ТВОЙ СЕГОДНЯШНИЙ МИР</span><h2>{new Date().toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"})}</h2><p>{todayMood?"Ты уже уделил время своему состоянию. Это важно.":"Не нужно начинать с больших решений. Выбери то, что сейчас ближе."}</p></div><div className="today-world-orbit" aria-hidden="true"><i/><i/><b>✦</b></div></div>
