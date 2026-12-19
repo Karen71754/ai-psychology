@@ -24,3 +24,10 @@
 .memory-actions button{border:1px solid rgba(205,131,131,.2);border-radius:9px;background:rgba(155,76,76,.08);color:#d9a8a8;padding:10px 13px;font-size:9px;cursor:pointer}
 .memory-footnote{margin:16px 3px;color:#718595;font-size:9px;line-height:1.8}
 @media(max-width:650px){.memory-intro{align-items:flex-start;gap:14px;padding:20px}.memory-orb{width:48px;height:48px;border-radius:16px;font-size:24px}.memory-intro h2{font-size:18px}.memory-panel{padding:18px}.memory-panel-head{align-items:flex-start}.memory-toggle{align-items:flex-start}.memory-actions{align-items:flex-start;flex-direction:column}.memory-actions button{align-self:flex-end}}
+
+
+/* APHEYA Stage 11 — memory overview */
+.memory-counts{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.memory-counts span{padding:5px 8px;border:1px solid rgba(174,207,230,.1);border-radius:20px;background:rgba(255,255,255,.025);color:#8fa7b8;font-size:8px}
+.memory-panel-head>div{min-width:0}
+@media(max-width:650px){.memory-counts{gap:5px}.memory-counts span{font-size:7px;padding:5px 7px}}
