@@ -3,6 +3,7 @@ import "@neondatabase/auth-ui/css";
 import "./globals.css";
 import "./landing-visuals.css";
 import "./privacy-gate.css";
+import "./apheya-design-system.css";
 import { Providers } from "./providers";
 import { PrivacyGate } from "@/components/privacy-gate";
 
