@@ -290,3 +290,26 @@
 .library-controls button.active{border-color:rgba(126,185,235,.36);background:rgba(89,151,207,.12);color:#d8eafa}
 @media(max-width:650px){.day-progress{padding:14px}.library-controls{align-items:stretch;flex-direction:column}.library-controls>div{display:grid;grid-template-columns:1fr 1fr}.library-controls button{padding:11px 8px}}
 @media(prefers-reduced-motion:reduce){.day-progress-track i{transition:none}}
+
+
+/* APHEYA Stage 9 — Today's World personal dashboard */
+.today-world{position:relative;margin:4px 0 30px;padding:25px;border:1px solid rgba(126,180,224,.18);border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 92% 4%,rgba(61,137,205,.17),transparent 36%),linear-gradient(145deg,rgba(17,31,47,.94),rgba(9,16,26,.96));box-shadow:0 20px 55px rgba(0,0,0,.16)}
+.today-world:after{content:"";position:absolute;inset:auto -12% -70% 38%;height:230px;border-radius:50%;background:rgba(48,117,181,.09);filter:blur(55px);pointer-events:none}
+.today-world-head{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;z-index:1}
+.today-world-head>div:first-child>span{font-size:8px;letter-spacing:1.7px;color:#8dc5f2;font-weight:700}
+.today-world-head h2{margin:9px 0 5px;color:#eef7ff;font:500 clamp(23px,3vw,31px) Sora,Manrope,sans-serif;letter-spacing:-.8px;text-transform:capitalize}
+.today-world-head p{margin:0;color:#91a7ba;font-size:10px;line-height:1.7}
+.today-world-orbit{position:relative;flex:0 0 82px;width:82px;height:82px;display:grid;place-items:center}
+.today-world-orbit i{position:absolute;inset:8px;border:1px solid rgba(133,194,238,.3);border-radius:50%;transform:rotateX(65deg) rotate(25deg)}
+.today-world-orbit i:nth-child(2){inset:1px;border-style:dashed;transform:rotateY(65deg) rotate(-25deg);opacity:.65}
+.today-world-orbit b{color:#c3e5ff;font-size:25px;text-shadow:0 0 24px rgba(91,177,243,.8)}
+.today-world-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
+.today-world-card{min-width:0;min-height:136px;padding:16px;border:1px solid rgba(153,190,220,.12);border-radius:13px;background:rgba(255,255,255,.027);text-decoration:none;display:flex;flex-direction:column;align-items:flex-start;transition:transform .2s,border-color .2s,background .2s}
+.today-world-card:hover{transform:translateY(-2px);border-color:rgba(129,190,238,.34);background:rgba(86,144,195,.07)}
+.today-world-card>span{font-size:7px;letter-spacing:1.25px;color:#83a8c6}
+.today-world-card strong{display:block;max-width:100%;margin-top:11px;color:#e6f2fc;font:500 15px/1.4 Sora,Manrope,sans-serif;overflow-wrap:anywhere}
+.today-world-card small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:30px;margin-top:6px;color:#8298aa;font-size:9px;line-height:1.65}
+.today-world-card em{margin-top:auto;padding-top:12px;color:#a8d2f3;font-size:8px;font-style:normal}
+.today-world-reflection{background:linear-gradient(130deg,rgba(69,89,129,.12),rgba(255,255,255,.02))}
+@media(max-width:650px){.today-world{padding:18px 15px;margin-top:0;border-radius:16px}.today-world-head{gap:8px}.today-world-head p{max-width:250px}.today-world-orbit{flex-basis:54px;width:54px;height:54px}.today-world-orbit b{font-size:18px}.today-world-grid{grid-template-columns:1fr;gap:8px;margin-top:16px}.today-world-card{min-height:118px;padding:14px}.today-world-card strong{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.today-world-card{transition:none}}
