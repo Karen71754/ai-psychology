@@ -17,6 +17,7 @@ const items = [
   { href:"/space/day", key:"day", label:"Мой день", icon:"sun" },
   { href:"/space/materials", key:"materials", label:"Мои материалы", icon:"bookmark" },
   { href:"/space/memory", key:"memory", label:"Живая память", icon:"brain" },
+  { href:"/space/profile", key:"profile", label:"Профиль", icon:"user" },
 ];
 function Icon({name}:{name:string}) {
   const paths:Record<string,string> = {
@@ -32,6 +33,7 @@ function Icon({name}:{name:string}) {
     sun:"M12 3v2 M12 19v2 M3 12h2 M19 12h2 M5.64 5.64l1.42 1.42 M16.94 16.94l1.42 1.42 M18.36 5.64l-1.42 1.42 M7.06 16.94l-1.42 1.42 M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z",
     bookmark:"M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4V4.5Z",
     brain:"M12 4a3 3 0 0 0-5.8 1.1A3.5 3.5 0 0 0 4 11a3.5 3.5 0 0 0 2.2 5.9A3 3 0 0 0 12 18 M12 4a3 3 0 0 1 5.8 1.1A3.5 3.5 0 0 1 20 11a3.5 3.5 0 0 1-2.2 5.9A3 3 0 0 1 12 18 M12 4v16 M8 9h2 M14 13h2",
+    user:"M20 21a8 8 0 0 0-16 0 M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z",
   };
   return <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]||paths.grid}/></svg>;
 }
@@ -45,13 +47,13 @@ export function SpaceShell({active,eyebrow,title,description,children,storageSta
       <Link href="/space" className="space-logo"><Image src="/ai-orb.svg" width={36} height={36} alt=""/><span>АФЕЯ <b>APHEYA</b></span></Link>
       <div className="space-rail-label">ТВОЁ ПРОСТРАНСТВО</div>
       <nav className="space-nav">{items.map(item=><Link key={item.key} href={item.href} className={active===item.key?"active":""}><Icon name={item.icon}/><span>{item.label}</span>{active===item.key&&<i/>}</Link>)}</nav>
-      <div className="space-rail-bottom"><div className="space-user-avatar">{(session.user.name||session.user.email||"A").slice(0,1).toUpperCase()}</div><div className="space-user-data"><b>{session.user.name||"Мой аккаунт"}</b><small>{session.user.email}</small></div><button title="Выйти" onClick={()=>authClient.signOut().then(()=>router.replace("/auth/sign-in"))}>↗</button></div>
+      <div className="space-rail-bottom"><Link href="/space/profile" className="space-user-profile" aria-label="Открыть профиль"><div className="space-user-avatar">{(session.user.name||session.user.email||"A").slice(0,1).toUpperCase()}</div><div className="space-user-data"><b>{session.user.name||"Мой аккаунт"}</b><small>{session.user.email}</small></div></Link><button title="Выйти" onClick={()=>authClient.signOut().then(()=>router.replace("/auth/sign-in"))}>↗</button></div>
     </aside>
     <section className="space-main">
       <header className="space-header"><div className="space-mobile-brand"><Image src="/ai-orb.svg" width={28} height={28} alt=""/> <span>АФЕЯ <small>APHEYA</small></span></div><span className="space-header-note">ТВОЁ ЛИЧНОЕ ПРОСТРАНСТВО</span><Link href="/" className="space-home-link"><Icon name="home"/> <span>На главную</span></Link><span className={"space-sync-status "+storageStatus}>{storageStatus==="synced"?"Сохранено в облаке":storageStatus==="local"?"Локально · нет связи":"Синхронизация…"}</span><Link href="/chat" className="space-open-chat">Открыть чат <span>↗</span></Link></header>
       <div className="space-page-content"><div className="space-page-heading"><div className="space-page-eyebrow">{eyebrow}</div><h1>{title}</h1><p>{description}</p></div>{storageStatus==="loading"?<div className="space-cloud-loading">Синхронизируем твоё пространство…</div>:children}</div>
     </section>
-    <nav className="space-mobile-nav" aria-label="Основная навигация"><Link href="/space" className={active==="overview"?"active":""} aria-current={active==="overview"?"page":undefined}><Icon name="home"/><span>Главная</span></Link><Link href="/space/mood" className={active==="mood"?"active":""} aria-current={active==="mood"?"page":undefined}><Icon name="heart"/><span>Настроение</span></Link><Link href="/chat" className="space-mobile-chat"><Icon name="message"/><span>Чат</span></Link><Link href="/space/practices" className={active==="practices"?"active":""} aria-current={active==="practices"?"page":undefined}><Icon name="spark"/><span>Практики</span></Link><Link href="/space" className="space-mobile-all"><Icon name="grid"/><span>Все</span></Link></nav>
+    <nav className="space-mobile-nav" aria-label="Основная навигация"><Link href="/space" className={active==="overview"?"active":""} aria-current={active==="overview"?"page":undefined}><Icon name="home"/><span>Главная</span></Link><Link href="/space/mood" className={active==="mood"?"active":""} aria-current={active==="mood"?"page":undefined}><Icon name="heart"/><span>Настроение</span></Link><Link href="/chat" className="space-mobile-chat"><Icon name="message"/><span>Чат</span></Link><Link href="/space/practices" className={active==="practices"?"active":""} aria-current={active==="practices"?"page":undefined}><Icon name="spark"/><span>Практики</span></Link><Link href="/space/profile" className={active==="profile"?"active space-mobile-all":"space-mobile-all"} aria-current={active==="profile"?"page":undefined}><Icon name="user"/><span>Профиль</span></Link></nav>
   </main>;
 }
 export function SpaceIcon({name}:{name:string}) { return <Icon name={name}/>; }
