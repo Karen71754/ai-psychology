@@ -158,7 +158,7 @@ export default function Home() {
       <Link href="/space"><Icon name="home"/><span>Главная</span></Link>
       <Link href="/chat" className="active" aria-current="page"><Icon name="message"/><span>Чат</span></Link>
       <Link href="/space/practices"><Icon name="spark"/><span>Практики</span></Link>
-      <Link href="/space"><Icon name="grid"/><span>Все</span></Link>
+      <Link href="/space/profile"><Icon name="grid"/><span>Профиль</span></Link>
     </nav>
   </main>;
 }
