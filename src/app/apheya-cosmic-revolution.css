@@ -319,7 +319,7 @@ button,input,textarea,select{font-family:inherit}
   background-size:46px 46px,100% 100%!important;
 }
 .sidebar{background:rgba(4,10,24,.87)!important;border-right-color:rgba(133,190,255,.16)!important;backdrop-filter:blur(28px) saturate(145%)!important}
-.brand img,.top-brand img,.assistant-mark img,.message-avatar img{filter:none!important;drop-shadow:0 0 14px rgba(84,165,255,.35)}
+.brand img,.top-brand img,.assistant-mark img,.message-avatar img{filter:drop-shadow(0 0 14px rgba(84,165,255,.35))!important}
 .brand-lockup b{font-size:16px!important}.brand-lockup small{font-size:9px!important;letter-spacing:2px!important;color:#84bfff!important}
 .new-chat{min-height:49px!important;border-radius:15px!important;font-size:13px!important;border-color:rgba(136,194,255,.25)!important;background:linear-gradient(115deg,rgba(66,139,237,.19),rgba(100,88,216,.09))!important}
 .search-box{min-height:45px!important;border-radius:14px!important}
@@ -442,3 +442,6 @@ button,input,textarea,select{font-family:inherit}
   .apheya-profile-card:before,.apheya-profile-section:before{animation:none!important}
   *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
+
+/* User-controlled reduced-motion preference from the profile page */
+html.apheya-reduced-motion *,html.apheya-reduced-motion *::before,html.apheya-reduced-motion *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
