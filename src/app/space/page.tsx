@@ -10,9 +10,16 @@ export default function SpacePage(){
  const account=(session?.user.email||"account").toLowerCase();
  const {data:moods,status:moodStatus}=useCloudStorage<unknown[]>({key:"moods",localKey:"ap-moods-v1:"+account,initialValue:[],enabled:!!session});
  const {data:journal,status:journalStatus}=useCloudStorage<unknown[]>({key:"journal",localKey:"ap-journal-v1:"+account,initialValue:[],enabled:!!session});
- const {data:goals,status:goalsStatus}=useCloudStorage<unknown[]>({key:"goals",localKey:"ap-goals-v1:"+account,initialValue:[],enabled:!!session});
+ const {data:goals,status:goalsStatus}=useCloudStorage<Array<{id?:string;text?:string;done?:boolean}>>({key:"goals",localKey:"ap-goals-v1:"+account,initialValue:[],enabled:!!session});
+ const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")};
+ const {data:todayPlan,status:dayStatus}=useCloudStorage<{tasks:Array<{id:string;text:string;done:boolean}>;note:string}>({key:"day:"+today(),localKey:"ap-day-v1:"+account+":"+today(),initialValue:{tasks:[],note:""},enabled:!!session});
  const counts={moods:moods.length,journal:journal.length,goals:goals.length};
- const status=[moodStatus,journalStatus,goalsStatus].includes("local")?"local":[moodStatus,journalStatus,goalsStatus].includes("loading")?"loading":"synced";
+ const status=[moodStatus,journalStatus,goalsStatus,dayStatus].includes("local")?"local":[moodStatus,journalStatus,goalsStatus,dayStatus].includes("loading")?"loading":"synced";
+ const todayMood=(moods as Array<{date?:string;value?:string;label?:string;note?:string}>).find(x=>x.date===today());
+ const latestJournal=(journal as Array<{text?:string;date?:string}>).slice().sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")))[0];
+ const completedToday=todayPlan.tasks.filter(task=>task.done).length;
+ const todayPercent=todayPlan.tasks.length?Math.round(completedToday/todayPlan.tasks.length*100):0;
+ const firstGoal=goals.find(goal=>!goal.done);
  const cards=[
   {href:"/space/mood",icon:"heart",label:"Настроение",desc:"Отметь, как ты себя чувствуешь, и наблюдай за изменениями",meta:counts.moods+" отметок",tone:"blue",tag:"СОСТОЯНИЕ"},
   {href:"/space/journal",icon:"book",label:"Личный дневник",desc:"Записывай мысли, сохраняй важные моменты и возвращайся к ним",meta:counts.journal+" записей",tone:"violet",tag:"МЫСЛИ"},
@@ -26,6 +33,15 @@ export default function SpacePage(){
  ];
  const displayName=session?.user.name?.trim().split(/\\s+/)[0];
  return <SpaceShell active="overview" eyebrow="РАДЫ ТЕБЯ ВИДЕТЬ" title="Твоё пространство." description="Место, где можно остановиться, прислушаться к себе и выбрать то, что сейчас нужно." storageStatus={status}>
+  <section className="today-world">
+   <div className="today-world-head"><div><span>ТВОЙ СЕГОДНЯШНИЙ МИР</span><h2>{new Date().toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"})}</h2><p>{todayMood?"Ты уже уделил время своему состоянию. Это важно.":"Не нужно начинать с больших решений. Выбери то, что сейчас ближе."}</p></div><div className="today-world-orbit" aria-hidden="true"><i/><i/><b>✦</b></div></div>
+   <div className="today-world-grid">
+    <Link href="/space/mood" className="today-world-card today-world-mood"><span>ТВОЁ СОСТОЯНИЕ</span><strong>{todayMood?todayMood.value+" "+(todayMood.label||""): "♡ Пока не отмечено"}</strong><small>{todayMood?.note||"Можно уделить себе минуту и отметить настроение."}</small><em>{todayMood?"Посмотреть наблюдения":"Отметить настроение"} ↗</em></Link>
+    <Link href="/space/day" className="today-world-card"><span>ПЛАН НА СЕГОДНЯ</span><strong>{todayPlan.tasks.length?completedToday+" из "+todayPlan.tasks.length+" шагов":"Твой день свободен"}</strong><small>{todayPlan.tasks.length?todayPercent+"% небольших дел отмечено":"Добавь один посильный шаг или оставь всё как есть."}</small><em>Открыть мой день ↗</em></Link>
+    <Link href="/space/progress" className="today-world-card"><span>ТВОЙ ОРИЕНТИР</span><strong>{firstGoal?.text||"Без спешки"}</strong><small>{firstGoal?"Один небольшой шаг к тому, что для тебя важно.":goals.length?"Все текущие цели отмечены. Можно передохнуть.":"Если захочешь, выбери цель, которая сейчас действительно важна."}</small><em>Посмотреть цели ↗</em></Link>
+    <Link href={latestJournal?"/space/journal":"/chat"} className="today-world-card today-world-reflection"><span>{latestJournal?"ПОСЛЕДНЯЯ МЫСЛЬ":"МОЖНО НАЧАТЬ С РАЗГОВОРА"}</span><strong>{latestJournal?"Вернуться к своей записи":"Что сейчас занимает твои мысли?"}</strong><small>{latestJournal?String(latestJournal.text||"").slice(0,105):"АФЕЯ поможет спокойно разобрать то, что хочется обсудить."}</small><em>{latestJournal?"Открыть дневник":"Поговорить с АФЕЕЙ"} ↗</em></Link>
+   </div>
+  </section>
   <section className="space-welcome-card space-welcome-card-v2">
    <div className="space-welcome-copy"><div><span className="space-live-dot"/> ТВОЁ ЛИЧНОЕ ПРОСТРАНСТВО</div>
     <h2>{displayName ? displayName+", добро пожаловать." : "Рады видеть тебя."}<br/><em>С чего начнём сегодня?</em></h2>
