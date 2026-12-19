@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const CONSENT_VERSION = "2026-12-19-v1";
 const STORAGE_KEY = "apheya_privacy_acknowledgement";
@@ -9,6 +10,7 @@ const STORAGE_KEY = "apheya_privacy_acknowledgement";
 type SavedConsent = { version: string; acceptedAt: string; analytics: boolean };
 
 export function PrivacyGate() {
+  const pathname = usePathname();
   const [visible, setVisible] = useState(false);
   const [ready, setReady] = useState(false);
   const [documentsAccepted, setDocumentsAccepted] = useState(false);
@@ -38,12 +40,12 @@ export function PrivacyGate() {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
       setVisible(false);
     } catch {
-      // If storage is unavailable, keep the notice visible rather than pretending consent was saved.
       setVisible(true);
     }
   }
 
-  if (!ready || !visible) return null;
+  // Legal pages must remain readable before the visitor makes a choice.
+  if (!ready || !visible || pathname === "/privacy" || pathname === "/terms") return null;
 
   return (
     <div className="privacy-gate" role="presentation">
