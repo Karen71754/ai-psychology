@@ -181,3 +181,61 @@
  .space-open-chat { padding:8px 9px;font-size:10px; }
  .space-mobile-nav a { font-size:8px; }
 }
+
+/* APHEYA Stage 3 — personal-space overview */
+.space-welcome-card-v2{min-height:278px;display:flex;align-items:center;padding:35px 38px;background:
+ radial-gradient(ellipse at 78% 48%,rgba(51,133,218,.22),transparent 37%),
+ linear-gradient(112deg,rgba(15,35,57,.98),rgba(8,19,34,.97) 68%,rgba(10,26,45,.96))!important}
+.space-welcome-copy{position:relative;z-index:3;max-width:660px}
+.space-welcome-card-v2 h2{margin:21px 0 11px;font-size:clamp(25px,3vw,36px);line-height:1.24;letter-spacing:-1.1px}
+.space-welcome-card-v2 h2 em{font-style:normal;color:#9bcfff}
+.space-welcome-card-v2 p{max-width:510px;font-size:12px;line-height:1.85}
+.space-welcome-actions{display:flex;align-items:center;gap:21px;flex-wrap:wrap}
+.space-welcome-secondary{display:inline-flex;align-items:center;gap:13px;margin-top:22px;color:#b9d8f2;text-decoration:none;font-size:10px;transition:color .2s,gap .2s}
+.space-welcome-secondary:hover{color:#fff;gap:17px}
+.space-welcome-art{position:absolute;right:5%;top:50%;width:270px;height:250px;transform:translateY(-50%);display:grid;place-items:center;z-index:1}
+.space-welcome-art img{position:relative;z-index:2;width:175px;height:175px;filter:drop-shadow(0 0 35px rgba(67,158,255,.42));animation:apheya-overview-float 7s ease-in-out infinite}
+.space-welcome-ring{position:absolute;border:1px solid rgba(112,183,247,.22);border-radius:50%;box-shadow:0 0 45px rgba(47,131,216,.08),inset 0 0 30px rgba(47,131,216,.06)}
+.space-welcome-ring.ring-a{width:205px;height:205px;transform:rotateX(66deg) rotate(-25deg)}
+.space-welcome-ring.ring-b{width:235px;height:235px;transform:rotateY(66deg) rotate(25deg);border-style:dashed;opacity:.65}
+.space-welcome-art>span{position:absolute;bottom:2px;color:rgba(151,198,239,.58);font:600 7px Sora,sans-serif;letter-spacing:2px}
+.space-activity-block{margin-top:37px}
+.space-activity-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:16px}
+.space-activity-heading>div>span{font-size:8px;letter-spacing:1.5px;color:#83bff0}
+.space-activity-heading h2{margin:8px 0 0;color:#eaf4fc;font:500 19px Sora,'Plus Jakarta Sans',sans-serif;letter-spacing:-.55px}
+.space-activity-heading>small{padding-bottom:2px;color:#748ba0;font-size:9px}
+.space-activity-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.space-activity-card{position:relative;min-height:154px;display:flex;flex-direction:column;align-items:flex-start;padding:18px 19px;border:1px solid rgba(144,190,231,.14);border-radius:16px;background:linear-gradient(145deg,rgba(17,34,53,.86),rgba(9,17,29,.96));text-decoration:none;overflow:hidden;transition:transform .23s,border-color .23s,box-shadow .23s}
+.space-activity-card:after{content:"";position:absolute;width:115px;height:115px;right:-40px;top:-50px;border-radius:50%;background:var(--activity-glow);filter:blur(8px);opacity:.7}
+.space-activity-card:hover{transform:translateY(-3px);border-color:rgba(135,194,246,.35);box-shadow:0 16px 38px rgba(0,0,0,.2)}
+.activity-blue{--activity-glow:rgba(54,143,232,.28)}
+.activity-violet{--activity-glow:rgba(145,112,222,.24)}
+.activity-mint{--activity-glow:rgba(69,181,157,.22)}
+.activity-symbol{position:absolute;right:18px;top:15px;color:#9acfff;font-size:19px}
+.activity-violet .activity-symbol{color:#c1afff}.activity-mint .activity-symbol{color:#9ce4d0}
+.activity-label{position:relative;z-index:1;color:#819bb2;font-size:7px;letter-spacing:1.25px}
+.space-activity-card strong{position:relative;z-index:1;margin-top:13px;color:#f0f7ff;font:500 31px/1 Sora,sans-serif;letter-spacing:-1px}
+.space-activity-card small{position:relative;z-index:1;margin-top:9px;color:#8399ad;font-size:8px;line-height:1.5}
+.space-quick-head{margin-top:43px}
+.space-feature-card{animation:apheya-overview-enter .48s cubic-bezier(.2,.7,.2,1) both}
+@keyframes apheya-overview-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes apheya-overview-float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+@media(max-width:900px){.space-welcome-art{right:-2%;opacity:.72}.space-welcome-copy{max-width:72%}}
+@media(max-width:650px){
+ .space-welcome-card-v2{min-height:265px;padding:24px 21px;align-items:flex-start}
+ .space-welcome-copy{max-width:100%}
+ .space-welcome-card-v2 h2{max-width:88%;font-size:24px}
+ .space-welcome-card-v2 p{max-width:85%;font-size:9px}
+ .space-welcome-art{width:145px;height:145px;right:-22px;top:19%;transform:none;opacity:.35}
+ .space-welcome-art img{width:105px;height:105px}
+ .space-welcome-ring.ring-a{width:120px;height:120px}.space-welcome-ring.ring-b{width:140px;height:140px}
+ .space-welcome-art>span{display:none}
+ .space-activity-block{margin-top:29px}
+ .space-activity-heading{align-items:flex-start;flex-direction:column;gap:7px}
+ .space-activity-heading h2{font-size:17px}
+ .space-activity-grid{grid-template-columns:1fr;gap:9px}
+ .space-activity-card{min-height:119px;padding:15px 17px}
+ .space-activity-card strong{font-size:27px;margin-top:9px}
+ .space-quick-head{margin-top:34px}
+}
+@media(prefers-reduced-motion:reduce){.space-welcome-art img,.space-feature-card{animation:none!important}}
