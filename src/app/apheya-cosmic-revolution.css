@@ -1,0 +1,444 @@
+/* APHEYA — COSMIC PREMIUM / VISUAL REVOLUTION
+   Presentation-only layer: preserves existing React state, routes, forms and storage.
+   Atmospheric motion is CSS-based, responsive and reduced-motion aware. */
+:root{
+  --cosmic-void:#050916;
+  --cosmic-deep:#081329;
+  --cosmic-panel:rgba(10,22,43,.76);
+  --cosmic-panel-hi:rgba(14,30,57,.9);
+  --cosmic-line:rgba(133,190,255,.2);
+  --cosmic-line-hi:rgba(151,207,255,.42);
+  --cosmic-blue:#79baff;
+  --cosmic-cyan:#9cecff;
+  --cosmic-violet:#a99aff;
+  --cosmic-white:#f4f8ff;
+  --cosmic-muted:#a8bad2;
+  --cosmic-shadow:0 28px 90px rgba(0,0,0,.42);
+}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(ellipse at 18% 0%,rgba(38,105,205,.2),transparent 36%),
+    radial-gradient(ellipse at 86% 16%,rgba(83,74,191,.13),transparent 32%),
+    linear-gradient(145deg,#050916,#071329 54%,#050a18)!important;
+  color:var(--cosmic-white);
+}
+body:before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.24;
+  background-image:radial-gradient(1px 1px at 12% 18%,#b8ddff 99%,transparent),radial-gradient(1px 1px at 76% 32%,#8bcaff 99%,transparent),radial-gradient(1.5px 1.5px at 48% 78%,#c8dfff 99%,transparent),radial-gradient(1px 1px at 91% 86%,#a7cfff 99%,transparent);
+  background-size:260px 230px,330px 290px,410px 360px,290px 310px;
+  animation:cosmic-star-drift 70s linear infinite alternate;
+}
+button,input,textarea,select{font-family:inherit}
+::selection{background:rgba(102,177,255,.38);color:white}
+
+/* Shared app shell: deep-space atmosphere */
+.space-app{
+  position:relative;isolation:isolate;overflow:clip;
+  background:
+    radial-gradient(ellipse at 74% 8%,rgba(40,117,225,.2),transparent 35%),
+    radial-gradient(ellipse at 38% 82%,rgba(65,76,190,.09),transparent 42%),
+    linear-gradient(135deg,#050a17,#08152b 54%,#060d1d)!important;
+}
+.space-app:before,.space-app:after{
+  content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(2px);
+}
+.space-app:before{
+  width:44vw;height:44vw;min-width:360px;min-height:360px;right:-18vw;top:8vh;
+  border:1px solid rgba(104,177,255,.1);
+  box-shadow:0 0 90px rgba(45,126,255,.09),inset 0 0 90px rgba(69,118,255,.06);
+  animation:cosmic-orbit 48s linear infinite;
+}
+.space-app:after{
+  width:26vw;height:26vw;min-width:250px;min-height:250px;left:18vw;bottom:-16vw;
+  background:radial-gradient(circle,rgba(42,123,238,.1),rgba(92,75,205,.035) 48%,transparent 72%);
+  animation:cosmic-breathe 12s ease-in-out infinite;
+}
+.space-rail{
+  background:rgba(4,10,23,.84)!important;border-right:1px solid rgba(137,190,255,.16)!important;
+  box-shadow:18px 0 60px rgba(0,0,0,.24),inset -1px 0 rgba(255,255,255,.025);
+  backdrop-filter:blur(28px) saturate(145%);
+}
+.space-logo{font-size:16px!important;letter-spacing:-.7px!important}
+.space-logo img{filter:drop-shadow(0 0 16px rgba(90,168,255,.55))}
+.space-logo b{color:#8bc9ff!important}
+.space-rail-label{font-size:9px!important;letter-spacing:2px!important;color:#769fc9!important}
+.space-nav{gap:7px!important}
+.space-nav a{
+  min-height:49px!important;padding:0 13px!important;border-radius:14px!important;
+  font-size:13px!important;color:#9eb3cd!important;border:1px solid transparent!important;
+  transition:all .28s cubic-bezier(.2,.8,.2,1)!important;
+}
+.space-nav a svg{width:19px!important;height:19px!important;opacity:.82}
+.space-nav a:hover{transform:translateX(4px)!important;background:rgba(84,150,240,.11)!important;color:#eff8ff!important;border-color:rgba(133,190,255,.16)!important}
+.space-nav a.active{
+  background:linear-gradient(110deg,rgba(61,139,255,.23),rgba(107,93,222,.12))!important;
+  border-color:rgba(133,193,255,.28)!important;box-shadow:inset 3px 0 #83c6ff,0 8px 34px rgba(25,92,190,.15),inset 0 1px rgba(255,255,255,.06)!important;
+  color:#f5faff!important;
+}
+.space-nav a.active svg{color:#a6d9ff;filter:drop-shadow(0 0 8px rgba(108,186,255,.55))}
+.space-rail-bottom{border-top-color:rgba(133,190,255,.14)!important}
+.space-user-avatar{background:linear-gradient(145deg,#9bdcff,#4167d6 58%,#242d74)!important;box-shadow:0 0 25px rgba(67,145,255,.3)!important}
+.space-user-data b{font-size:12px!important}.space-user-data small{font-size:10px!important}
+.space-header{
+  min-height:70px!important;background:rgba(5,12,26,.66)!important;
+  border-bottom:1px solid rgba(136,190,255,.14)!important;backdrop-filter:blur(26px) saturate(150%)!important;
+}
+.space-header-note{font-size:10px!important;letter-spacing:2px!important;color:#769cc6!important}
+.space-home-link{font-size:12px!important;padding:11px 15px!important;border-radius:14px!important}
+.space-open-chat{
+  font-size:13px!important;padding:13px 19px!important;border-radius:14px!important;
+  background:linear-gradient(115deg,#c7e9ff,#7cbaff 52%,#9c9bff)!important;
+  box-shadow:0 10px 32px rgba(57,134,245,.25),inset 0 1px rgba(255,255,255,.7)!important;
+}
+.space-open-chat:hover{transform:translateY(-3px) scale(1.02)!important;box-shadow:0 16px 42px rgba(65,140,255,.34)!important}
+.space-page-content{position:relative;z-index:1;max-width:1580px!important;padding-top:clamp(34px,4.2vw,66px)!important;padding-bottom:100px!important}
+.space-page-heading{margin-bottom:clamp(30px,4vw,58px)!important;position:relative}
+.space-page-eyebrow{font-size:10px!important;letter-spacing:2.6px!important;color:#8dcaff!important;text-shadow:0 0 22px rgba(83,168,255,.4)}
+.space-page-heading h1{
+  font-size:clamp(48px,5.8vw,78px)!important;line-height:1.02!important;letter-spacing:-3.7px!important;
+  margin:16px 0 17px!important;font-weight:650!important;
+  background:linear-gradient(105deg,#fff 4%,#c8e8ff 38%,#8fc2ff 68%,#b6adff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent!important;
+  background-size:180% 100%;animation:cosmic-title-flow 10s ease-in-out infinite alternate,cosmic-enter .8s cubic-bezier(.2,.8,.2,1) both;
+  filter:drop-shadow(0 7px 28px rgba(70,142,255,.13));
+}
+.space-page-heading p{font-size:17px!important;line-height:1.85!important;color:#a9bdd5!important;max-width:820px!important}
+.space-cloud-loading{font-size:15px!important;color:#a7c8ee!important;padding:28px 0}
+
+/* Universal panels: sculpted glass, not generic flat cards */
+.space-panel,.practice-tile,.reflection-card,.relationship-card,.library-card,
+.progress-stats article,.space-history-item,.day-task,.goal-items>label,
+.space-reflection-hero,.space-day-hero,.space-library-hero,.practice-intro,
+.progress-welcome,.library-note,.mood-panel,.mood-map-panel,.journal-editor,
+.journal-prompt,.memory-intro,.memory-panel,.apheya-profile-card,.apheya-profile-section{
+  position:relative;isolation:isolate;overflow:hidden;
+  border:1px solid rgba(134,190,255,.2)!important;border-radius:24px!important;
+  background:
+    radial-gradient(ellipse at 92% 0%,rgba(69,139,244,.14),transparent 42%),
+    linear-gradient(145deg,rgba(15,31,58,.88),rgba(7,16,34,.93) 68%,rgba(9,17,38,.96))!important;
+  box-shadow:0 22px 65px rgba(0,0,0,.26),inset 0 1px rgba(255,255,255,.065),inset 0 -1px rgba(102,165,255,.045)!important;
+  backdrop-filter:blur(20px) saturate(135%);
+}
+.space-panel:before,.practice-tile:before,.reflection-card:before,.relationship-card:before,
+.library-card:before,.space-reflection-hero:before,.space-day-hero:before,.space-library-hero:before,
+.practice-intro:before,.progress-welcome:before,.mood-panel:before,.mood-map-panel:before,
+.journal-editor:before,.journal-prompt:before,.memory-intro:before,.memory-panel:before,
+.apheya-profile-card:before,.apheya-profile-section:before{
+  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.75;
+  background:linear-gradient(115deg,transparent 0%,rgba(157,211,255,.055) 38%,transparent 58%);
+  transform:translateX(-115%);animation:cosmic-sheen 12s ease-in-out infinite;
+}
+.space-panel:hover,.practice-tile:hover,.reflection-card:hover,.relationship-card:hover,.library-card:hover{
+  border-color:rgba(137,201,255,.42)!important;transform:translateY(-5px);
+  box-shadow:0 30px 85px rgba(0,0,0,.34),0 0 42px rgba(53,131,244,.11),inset 0 1px rgba(255,255,255,.08)!important;
+}
+.space-panel-top h2,.space-section-title h2{font-size:clamp(25px,2.4vw,34px)!important;line-height:1.2!important;letter-spacing:-1.1px!important;color:#f2f8ff!important}
+.space-panel-top p,.reflection-card p,.relationship-card p,.library-card p{font-size:15px!important;line-height:1.85!important;color:#a8bdd5!important}
+.space-mini-label,.space-section-title>div>span{font-size:10px!important;letter-spacing:2.1px!important;color:#8dc9ff!important}
+.space-section-title{margin:46px 0 22px!important}
+.space-section-title h2{font-size:clamp(27px,3vw,39px)!important}
+.space-feature-card{
+  min-height:190px!important;padding:25px!important;border-radius:23px!important;
+  border:1px solid rgba(131,190,255,.2)!important;
+  background:radial-gradient(ellipse at 100% 0%,rgba(80,145,255,.16),transparent 48%),linear-gradient(145deg,rgba(14,31,59,.9),rgba(7,16,33,.96))!important;
+  box-shadow:0 20px 60px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.055)!important;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s!important;
+}
+.space-feature-card:hover{transform:translateY(-7px) scale(1.012)!important;border-color:rgba(144,206,255,.48)!important;box-shadow:0 28px 76px rgba(0,0,0,.35),0 0 48px rgba(53,126,241,.13)!important}
+.space-feature-icon{
+  width:54px!important;height:54px!important;border-radius:18px!important;font-size:23px!important;
+  background:linear-gradient(145deg,rgba(82,163,255,.24),rgba(100,91,224,.13))!important;
+  border:1px solid rgba(144,204,255,.28)!important;box-shadow:0 10px 28px rgba(39,112,222,.17),inset 0 1px rgba(255,255,255,.1)!important;
+}
+.space-feature-card h3{font-size:21px!important;letter-spacing:-.55px!important}
+.space-feature-card p{font-size:14px!important;line-height:1.75!important;color:#a6bad2!important}
+.space-feature-open{font-size:14px!important;color:#a7d8ff!important}
+.space-feature-open:hover{color:white!important;text-shadow:0 0 20px rgba(114,190,255,.55)}
+
+/* Input surfaces */
+.space-panel input:not([type=checkbox]),.space-panel textarea,.reflection-card textarea,.relationship-card textarea,
+.day-add-form input,.day-reflection textarea,.goal-entry-form input,.journal-tools input,
+.journal-editor textarea,.memory-panel textarea,.library-controls input{
+  min-height:50px!important;padding:14px 16px!important;border:1px solid rgba(139,192,255,.2)!important;
+  border-radius:15px!important;background:rgba(3,10,25,.68)!important;color:#f2f8ff!important;
+  font-size:15px!important;line-height:1.7!important;box-shadow:inset 0 1px 12px rgba(0,0,0,.15)!important;
+}
+.space-panel textarea,.reflection-card textarea,.relationship-card textarea,.day-reflection textarea,.journal-editor textarea{min-height:140px!important}
+.space-panel input:focus,.space-panel textarea:focus,.reflection-card textarea:focus,.relationship-card textarea:focus,
+.day-add-form input:focus,.day-reflection textarea:focus,.goal-entry-form input:focus,.journal-tools input:focus,
+.journal-editor textarea:focus,.memory-panel textarea:focus,.library-controls input:focus{
+  border-color:rgba(131,199,255,.72)!important;box-shadow:0 0 0 4px rgba(72,145,244,.15),0 0 32px rgba(55,132,238,.12)!important;
+}
+.space-panel button,.practice-tile button,.reflection-card button,.relationship-card button,.library-card button,
+.day-add-form button,.goal-entry-form button,.goal-entry-form>button{
+  min-height:43px;border-radius:13px;transition:all .25s cubic-bezier(.2,.8,.2,1)!important;
+}
+
+/* Home — portal into the APHEYA universe */
+.apheya-home-hero{
+  position:relative;isolation:isolate;overflow:hidden;min-height:420px!important;
+  padding:clamp(32px,5vw,70px)!important;border-radius:32px!important;
+  border:1px solid rgba(139,201,255,.28)!important;
+  background:radial-gradient(ellipse at 82% 50%,rgba(55,137,255,.27),transparent 39%),radial-gradient(ellipse at 90% 15%,rgba(137,102,255,.18),transparent 32%),linear-gradient(120deg,rgba(13,30,61,.98),rgba(6,14,32,.98) 66%)!important;
+  box-shadow:0 35px 100px rgba(0,0,0,.4),0 0 80px rgba(39,115,231,.12),inset 0 1px rgba(255,255,255,.1)!important;
+}
+.apheya-home-hero:before{
+  content:"";position:absolute;z-index:-1;width:min(42vw,520px);aspect-ratio:1;right:-5%;top:50%;transform:translateY(-50%);
+  border-radius:50%;border:1px solid rgba(139,200,255,.22);
+  background:repeating-radial-gradient(circle,transparent 0 33px,rgba(127,190,255,.07) 34px 35px),radial-gradient(circle,rgba(84,155,255,.23),rgba(83,78,214,.12) 36%,transparent 68%);
+  box-shadow:0 0 90px rgba(55,133,255,.18),inset 0 0 75px rgba(92,135,255,.14);
+  animation:cosmic-orbit 50s linear infinite;
+}
+.apheya-home-hero:after{
+  content:"";position:absolute;z-index:-1;width:min(23vw,280px);aspect-ratio:1;right:5%;top:50%;transform:translateY(-50%);
+  border-radius:50%;background:radial-gradient(circle at 34% 30%,#e0f6ff 0,#91cfff 8%,#477ef2 28%,#3433a4 54%,rgba(15,26,76,.25) 70%,transparent 73%);
+  filter:drop-shadow(0 0 42px rgba(93,169,255,.55));animation:cosmic-core 9s ease-in-out infinite;
+}
+.apheya-home-copy h2,.apheya-home-hero h1{
+  font-size:clamp(42px,5vw,68px)!important;line-height:1.02!important;letter-spacing:-3px!important;
+  background:linear-gradient(100deg,#fff,#c8e8ff 46%,#9fa9ff);-webkit-background-clip:text;background-clip:text;color:transparent!important;
+}
+.apheya-home-copy p,.apheya-home-hero p{font-size:17px!important;line-height:1.9!important;max-width:580px;color:#b8cce4!important}
+.apheya-primary-action{min-height:56px!important;padding:0 23px!important;border-radius:17px!important;font-size:15px!important;background:linear-gradient(115deg,#d7f0ff,#84c4ff 58%,#aaa5ff)!important;box-shadow:0 12px 35px rgba(68,143,255,.27)!important}
+.apheya-orb-halo{border-color:rgba(130,192,255,.24)!important;box-shadow:0 0 75px rgba(68,143,255,.14),inset 0 0 70px rgba(84,133,255,.09)!important}
+.apheya-today-strip{gap:14px!important}
+.apheya-today-item{min-height:112px!important;padding:20px!important;border:1px solid rgba(134,190,255,.18)!important;border-radius:20px!important;background:linear-gradient(145deg,rgba(13,29,55,.82),rgba(7,15,32,.92))!important}
+.apheya-today-item strong{font-size:24px!important}
+
+/* Mood — emotional constellation */
+.mood-panel,.mood-map-panel{padding:clamp(23px,3vw,38px)!important}
+.mood-choice-grid{gap:13px!important}
+.mood-choice-grid button{
+  min-height:112px!important;border:1px solid rgba(133,189,255,.18)!important;border-radius:19px!important;
+  background:linear-gradient(145deg,rgba(16,35,67,.88),rgba(7,17,37,.96))!important;
+  font-size:15px!important;transition:all .28s cubic-bezier(.2,.8,.2,1)!important;
+}
+.mood-choice-grid button:hover{transform:translateY(-5px) scale(1.025)!important;border-color:rgba(154,212,255,.5)!important;box-shadow:0 14px 35px rgba(48,124,238,.18)!important}
+.mood-choice-grid button.selected{border-color:#8ecaff!important;background:radial-gradient(circle at 50% 0%,rgba(87,158,255,.27),transparent 70%),rgba(21,46,87,.9)!important;box-shadow:0 0 0 2px rgba(100,174,255,.13),0 12px 40px rgba(52,127,245,.2)!important}
+.mood-choice-grid button span:first-child{font-size:35px!important}
+.mood-intensity input{accent-color:#7ebdff}
+.mood-reasons button,.relationship-scale button,.practice-filter-row button,.library-controls button{
+  min-height:43px!important;padding:10px 16px!important;border:1px solid rgba(136,193,255,.18)!important;border-radius:14px!important;
+  background:rgba(13,29,55,.68)!important;color:#b8cde6!important;font-size:13px!important;
+}
+.mood-reasons button.selected,.relationship-scale button.selected,.practice-filter-row button.active,.library-controls button.active{
+  border-color:rgba(145,207,255,.52)!important;background:linear-gradient(110deg,rgba(58,133,239,.27),rgba(106,91,220,.16))!important;color:white!important;
+}
+.mood-map-stats article{border:1px solid rgba(130,190,255,.15)!important;border-radius:17px!important;background:rgba(5,15,34,.48)!important;padding:17px!important}
+.mood-map-stats strong{font-size:clamp(27px,3vw,39px)!important}
+.mood-map-dots>div{border-radius:12px!important;transition:transform .2s,background .2s!important}
+.mood-map-dots>div:hover{transform:translateY(-4px);background:rgba(91,157,245,.14)}
+.mood-week-track{background:rgba(117,169,232,.12)!important;border-radius:20px!important;overflow:hidden}
+.mood-week-track i{background:linear-gradient(180deg,#b2e8ff,#6a9fff 58%,#9d8dff)!important;border-radius:20px!important;box-shadow:0 0 18px rgba(93,161,255,.35)}
+.mood-save-row button{min-height:52px!important;padding:0 22px!important;border-radius:15px!important;background:linear-gradient(115deg,#d3edff,#83c3ff)!important;color:#07152a!important;font-size:14px!important}
+
+/* Journal — editorial writing studio */
+.journal-page-grid{gap:24px!important}
+.journal-editor{padding:clamp(23px,3vw,38px)!important}
+.journal-editor textarea{min-height:260px!important;font-size:18px!important;line-height:1.95!important;letter-spacing:.01em!important;background:rgba(3,11,26,.42)!important}
+.journal-editor textarea::placeholder{color:#718bab!important}
+.journal-prompt{padding:26px!important;border-radius:22px!important}
+.journal-prompt h3{font-size:24px!important;letter-spacing:-.8px!important}
+.journal-prompt p{font-size:17px!important;line-height:1.8!important}
+.journal-tools{gap:13px!important}
+.journal-tools input{min-height:54px!important;font-size:15px!important}
+.journal-card{padding:24px!important;border:1px solid rgba(136,191,255,.18)!important;border-radius:20px!important;background:linear-gradient(145deg,rgba(14,30,58,.82),rgba(7,15,32,.95))!important}
+.journal-card p{font-size:16px!important;line-height:1.9!important;color:#d0def0!important}
+.journal-card-top time{font-size:12px!important;color:#91b6de!important}
+.journal-card-top button{font-size:12px!important;padding:9px 12px!important;border-radius:11px!important}
+
+/* Practices — interactive cosmic observatory */
+.practice-intro{min-height:260px!important;padding:clamp(25px,4vw,46px)!important;border-radius:28px!important}
+.practice-intro h2{font-size:clamp(31px,3.8vw,48px)!important;letter-spacing:-1.8px!important;line-height:1.1!important}
+.practice-intro p{font-size:16px!important;line-height:1.85!important}
+.practice-intro-art{filter:drop-shadow(0 0 35px rgba(87,157,255,.35))}
+.practice-page-grid{gap:18px!important}
+.practice-tile{padding:25px!important;border-radius:23px!important;min-height:235px}
+.practice-tile h3{font-size:24px!important;letter-spacing:-.8px!important}
+.practice-tile p{font-size:15px!important;line-height:1.8!important}
+.practice-tile-icon{width:64px!important;height:64px!important;border-radius:21px!important;font-size:27px!important;background:radial-gradient(circle at 30% 25%,rgba(168,222,255,.35),rgba(65,120,222,.18) 48%,rgba(76,67,171,.12))!important;border:1px solid rgba(150,207,255,.28)!important;box-shadow:0 12px 32px rgba(49,121,230,.2)!important}
+.breathing-orb{filter:drop-shadow(0 0 38px rgba(87,165,255,.42));}
+.practice-step-focus{border-radius:26px!important;background:radial-gradient(circle at 50% 0%,rgba(70,141,255,.19),transparent 60%),rgba(8,19,43,.9)!important;border:1px solid rgba(140,198,255,.25)!important;box-shadow:0 22px 80px rgba(0,0,0,.35),0 0 70px rgba(62,125,236,.12)!important}
+.practice-step-focus h2{font-size:clamp(30px,4vw,48px)!important;line-height:1.15!important}
+.practice-step-focus p{font-size:17px!important;line-height:1.9!important}
+.practice-step-actions button,.practice-tile button{min-height:49px!important;padding:0 18px!important;border-radius:15px!important;font-size:14px!important}
+
+/* Day, goals and progress — constellation paths */
+.space-day-hero,.space-reflection-hero,.space-library-hero,.progress-welcome{
+  padding:clamp(27px,4vw,48px)!important;border-radius:28px!important;
+}
+.space-day-hero h2,.space-reflection-hero h2,.space-library-hero h2,.progress-welcome h2{
+  font-size:clamp(31px,4vw,49px)!important;line-height:1.12!important;letter-spacing:-1.8px!important;
+  background:linear-gradient(100deg,#fff,#bfe2ff 60%,#a8a6ff);-webkit-background-clip:text;background-clip:text;color:transparent!important;
+}
+.space-day-hero p,.space-reflection-hero p,.space-library-hero p{font-size:16px!important;line-height:1.9!important;color:#adbfda!important}
+.day-summary article,.growth-map-stats article,.progress-stats article{
+  border:1px solid rgba(134,190,255,.18)!important;border-radius:19px!important;
+  background:linear-gradient(145deg,rgba(16,35,67,.78),rgba(6,16,36,.94))!important;padding:21px!important;
+}
+.day-summary strong,.growth-map-stats strong{font-size:clamp(30px,3.5vw,44px)!important;color:#eaf6ff!important}
+.day-progress,.growth-map,.goals-panel,.weekly-reflection-panel,.future-letter-panel,.progress-chart-panel{border-radius:24px!important}
+.day-progress-track,.growth-goal-progress{height:10px!important;border-radius:20px!important;background:rgba(128,176,232,.13)!important;overflow:hidden}
+.day-progress-track i,.growth-goal-progress i{border-radius:20px!important;background:linear-gradient(90deg,#4c8fff,#79d6ff,#9d91ff)!important;box-shadow:0 0 20px rgba(91,166,255,.4)!important}
+.day-task{padding:17px 19px!important;border-radius:16px!important;background:rgba(10,24,49,.78)!important}
+.day-task span{font-size:15px!important}
+.growth-goal-top h3{font-size:22px!important}
+.growth-step-list label,.goal-items>label{font-size:14px!important;line-height:1.7!important}
+.future-letter-panel{background:radial-gradient(ellipse at 95% 0%,rgba(127,105,255,.16),transparent 48%),linear-gradient(145deg,rgba(14,27,57,.94),rgba(7,14,32,.98))!important}
+.future-letter-panel h2{font-size:clamp(27px,3vw,38px)!important}
+.weekly-reflection-panel,.future-letter-panel{padding:clamp(24px,3vw,38px)!important}
+
+/* Relationships, self, library and memory */
+.relationship-grid,.space-reflection-grid,.library-grid{gap:17px!important}
+.relationship-card,.reflection-card,.library-card{padding:25px!important;border-radius:22px!important}
+.relationship-card h3,.reflection-card h3,.library-card h3{font-size:23px!important;line-height:1.25!important;letter-spacing:-.7px!important}
+.relationship-card textarea,.reflection-card textarea{min-height:155px!important;font-size:15px!important;line-height:1.8!important}
+.library-card>div>b{font-size:36px!important;color:#a6d8ff!important;text-shadow:0 0 24px rgba(89,164,255,.35)}
+.library-card button{min-height:46px!important;font-size:13px!important}
+.library-controls input{min-height:54px!important}
+.memory-intro,.memory-panel{padding:clamp(24px,3vw,38px)!important}
+.memory-intro h2,.memory-panel h2{font-size:clamp(27px,3vw,38px)!important;line-height:1.2!important}
+.memory-orb{filter:drop-shadow(0 0 36px rgba(94,169,255,.5))}
+.memory-field{border-color:rgba(137,194,255,.2)!important;background:rgba(4,13,31,.6)!important;border-radius:17px!important;padding:19px!important}
+.apheya-profile-card,.apheya-profile-section{padding:clamp(23px,3vw,36px)!important;border-radius:25px!important}
+.apheya-profile-avatar{box-shadow:0 0 38px rgba(76,151,255,.28)!important}
+.apheya-settings-grid{gap:15px!important}
+.apheya-profile-link-icon,.apheya-settings-icon{border-radius:16px!important;background:linear-gradient(145deg,rgba(74,146,255,.25),rgba(106,88,215,.15))!important;border:1px solid rgba(144,202,255,.22)!important}
+
+/* Chat — immersive conversation room */
+.app-shell{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 68% 12%,rgba(48,112,224,.18),transparent 36%),
+    radial-gradient(ellipse at 95% 80%,rgba(87,76,196,.1),transparent 32%),
+    linear-gradient(145deg,#050916,#07152d 58%,#050b1b)!important;
+}
+.app-shell:before{
+  opacity:.22!important;background-image:radial-gradient(circle at 1px 1px,rgba(139,197,255,.24) .8px,transparent 0),radial-gradient(ellipse at 80% 20%,rgba(74,142,255,.16),transparent 46%)!important;
+  background-size:46px 46px,100% 100%!important;
+}
+.sidebar{background:rgba(4,10,24,.87)!important;border-right-color:rgba(133,190,255,.16)!important;backdrop-filter:blur(28px) saturate(145%)!important}
+.brand img,.top-brand img,.assistant-mark img,.message-avatar img{filter:none!important;drop-shadow:0 0 14px rgba(84,165,255,.35)}
+.brand-lockup b{font-size:16px!important}.brand-lockup small{font-size:9px!important;letter-spacing:2px!important;color:#84bfff!important}
+.new-chat{min-height:49px!important;border-radius:15px!important;font-size:13px!important;border-color:rgba(136,194,255,.25)!important;background:linear-gradient(115deg,rgba(66,139,237,.19),rgba(100,88,216,.09))!important}
+.search-box{min-height:45px!important;border-radius:14px!important}
+.search-box input{font-size:13px!important}
+.archive-toggle,.chat-name{font-size:13px!important}
+.group-title{font-size:10px!important;letter-spacing:1.8px!important;color:#82a8d4!important}
+.chat-entry{border-radius:12px!important}
+.chat-entry.active{background:linear-gradient(100deg,rgba(55,126,228,.2),rgba(100,86,203,.1))!important;border:1px solid rgba(130,190,255,.17)!important}
+.topbar{height:76px!important;background:rgba(5,12,27,.64)!important;border-bottom-color:rgba(132,189,255,.15)!important}
+.top-brand{font-size:13px!important;color:#adc6e3!important}
+.online-dot{background:#80d9ff!important;box-shadow:0 0 14px #66cfff!important}
+.top-new{font-size:13px!important;padding:11px 16px!important;border-radius:13px!important}
+.conversation{width:min(1060px,100%)!important;padding-top:42px!important}
+.conversation-title{padding-bottom:26px!important;border-bottom-color:rgba(133,190,255,.15)!important}
+.assistant-mark{width:58px!important;height:58px!important;border-radius:19px!important;background:radial-gradient(circle at 40% 35%,rgba(91,166,255,.35),rgba(11,24,48,.94) 70%)!important;box-shadow:0 0 45px rgba(65,137,246,.2)!important}
+.conversation-title h1{font-size:22px!important;letter-spacing:-.8px!important}
+.conversation-title p{font-size:12px!important;color:#94b1d3!important}
+.chat-mode-picker{border:1px solid rgba(130,188,255,.18)!important;border-radius:14px!important;padding:8px 12px!important;background:rgba(7,19,41,.7)!important}
+.chat-mode-picker select{font-size:13px!important}
+.conversation-starters{margin:30px 0!important}
+.conversation-starters-heading>span{font-size:10px!important;letter-spacing:2px!important;color:#8bcaff!important}
+.conversation-starters-heading p{font-size:15px!important;color:#a8bed9!important}
+.conversation-starter{min-height:115px!important;padding:20px!important;border:1px solid rgba(133,190,255,.2)!important;border-radius:20px!important;background:linear-gradient(145deg,rgba(15,34,65,.82),rgba(7,16,35,.96))!important}
+.conversation-starter span{font-size:17px!important}
+.conversation-starter small{font-size:13px!important;line-height:1.6!important;color:#9db6d5!important}
+.conversation-starter:hover{transform:translateY(-5px)!important;border-color:rgba(144,203,255,.48)!important;box-shadow:0 18px 42px rgba(39,110,220,.15)!important}
+.messages{gap:31px!important;padding-top:36px!important}
+.message-line{gap:15px!important;max-width:96%!important}
+.message-avatar{width:38px!important;height:38px!important;flex-basis:38px!important;border-radius:14px!important;background:linear-gradient(145deg,rgba(67,139,235,.2),rgba(100,82,201,.12))!important;border-color:rgba(137,196,255,.2)!important}
+.message-author{font-size:12px!important;color:#9ec3e8!important;letter-spacing:.4px!important}
+.message-text{font-size:16px!important;line-height:1.95!important;color:#e3edfa!important}
+.user .message-text{padding:16px 20px!important;border-radius:20px 7px 20px 20px!important;background:linear-gradient(135deg,rgba(42,89,145,.9),rgba(32,48,105,.92))!important;border-color:rgba(130,190,255,.23)!important}
+.composer-area{max-width:900px!important}
+.composer{padding:13px 14px 13px 20px!important;border-radius:22px!important;border-color:rgba(138,196,255,.26)!important;background:linear-gradient(145deg,rgba(13,29,56,.97),rgba(6,15,32,.99))!important;box-shadow:0 24px 70px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.06)!important}
+.composer textarea{font-size:16px!important;line-height:1.8!important;min-height:48px!important}
+.composer textarea::placeholder{color:#819ab8!important}
+.composer button{width:48px!important;height:48px!important;border-radius:16px!important;background:linear-gradient(145deg,#d7f1ff,#83c1ff 65%,#aaa2ff)!important;box-shadow:0 8px 26px rgba(65,137,239,.25)!important}
+.composer-bottom{font-size:11px!important;color:#829bb9!important}
+.disclaimer{font-size:11px!important;color:#758aa6!important}
+
+/* Micro-interactions, page entrance and responsive scale */
+@keyframes cosmic-enter{from{opacity:0;transform:translateY(18px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes cosmic-title-flow{from{background-position:0% 50%}to{background-position:100% 50%}}
+@keyframes cosmic-core{0%,100%{filter:drop-shadow(0 0 34px rgba(93,169,255,.48));transform:translateY(-50%) scale(.97)}50%{filter:drop-shadow(0 0 58px rgba(128,159,255,.72));transform:translateY(-50%) scale(1.04)}}
+@keyframes cosmic-orbit{from{rotate:0deg}to{rotate:360deg}}
+@keyframes cosmic-breathe{0%,100%{transform:scale(.92);opacity:.55}50%{transform:scale(1.08);opacity:1}}
+@keyframes cosmic-sheen{0%,68%,100%{transform:translateX(-115%)}82%{transform:translateX(115%)}}
+@keyframes cosmic-star-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-18px,12px,0)}}
+.space-page-heading,.apheya-home-hero,.mood-panel,.journal-editor,.practice-intro,.space-day-hero,.space-reflection-hero,.space-library-hero,.progress-welcome{animation:cosmic-enter .72s cubic-bezier(.2,.8,.2,1) both}
+.space-feature-card:nth-child(2),.practice-tile:nth-child(2),.library-card:nth-child(2){animation-delay:.06s}
+.space-feature-card:nth-child(3),.practice-tile:nth-child(3),.library-card:nth-child(3){animation-delay:.12s}
+.space-feature-card:nth-child(4),.practice-tile:nth-child(4),.library-card:nth-child(4){animation-delay:.18s}
+@media(max-width:1100px){
+  .space-page-heading h1{font-size:clamp(43px,6.4vw,64px)!important}
+  .space-feature-card{min-height:170px!important}
+}
+@media(max-width:760px){
+  .space-app{background:radial-gradient(ellipse at 80% 0%,rgba(47,123,239,.19),transparent 42%),linear-gradient(160deg,#050b19,#08152b 60%,#050b19)!important}
+  .space-page-content{padding:28px 17px calc(105px + env(safe-area-inset-bottom))!important}
+  .space-page-heading{margin-bottom:29px!important}
+  .space-page-heading h1{font-size:clamp(39px,10vw,54px)!important;letter-spacing:-2.2px!important;line-height:1.04!important;margin:13px 0!important}
+  .space-page-heading p{font-size:15px!important;line-height:1.8!important}
+  .space-page-eyebrow{font-size:9px!important;letter-spacing:2px!important}
+  .space-header{height:66px!important;min-height:66px!important;background:rgba(5,12,27,.84)!important}
+  .space-mobile-brand{font-size:15px!important}
+  .space-mobile-brand small{font-size:8px!important;letter-spacing:2px!important;color:#87c5ff!important}
+  .space-mobile-nav,.chat-mobile-nav{background:rgba(5,13,29,.91)!important;border-color:rgba(135,194,255,.22)!important;box-shadow:0 16px 55px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.06)!important}
+  .space-mobile-nav a,.chat-mobile-nav a{font-size:10px!important}
+  .space-mobile-nav a.active,.chat-mobile-nav a.active{background:linear-gradient(145deg,rgba(65,139,244,.2),rgba(112,91,220,.12))!important;color:#c5e8ff!important}
+  .apheya-home-hero{min-height:470px!important;padding:28px 23px!important;border-radius:25px!important}
+  .apheya-home-hero:before{width:330px;right:-105px;top:76%;opacity:.85}
+  .apheya-home-hero:after{width:170px;right:0;top:76%}
+  .apheya-home-copy h2,.apheya-home-hero h1{font-size:clamp(38px,10vw,53px)!important;letter-spacing:-2px!important}
+  .apheya-home-copy p,.apheya-home-hero p{font-size:15px!important;line-height:1.8!important}
+  .apheya-primary-action{min-height:52px!important;font-size:14px!important}
+  .space-panel,.practice-tile,.reflection-card,.relationship-card,.library-card,.mood-panel,.mood-map-panel,.journal-editor,.journal-prompt,.memory-intro,.memory-panel,.apheya-profile-card,.apheya-profile-section{border-radius:20px!important}
+  .space-panel{padding:22px!important}
+  .space-panel-top h2,.space-section-title h2{font-size:26px!important}
+  .space-panel-top p,.relationship-card p,.reflection-card p,.library-card p{font-size:14px!important}
+  .space-feature-card{min-height:148px!important;padding:18px!important;border-radius:19px!important}
+  .space-feature-card h3{font-size:18px!important}
+  .space-feature-card p{font-size:13px!important}
+  .space-feature-icon{width:46px!important;height:46px!important;border-radius:15px!important}
+  .mood-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .mood-choice-grid button{min-height:100px!important;font-size:13px!important}
+  .mood-choice-grid button span:first-child{font-size:30px!important}
+  .journal-editor textarea{min-height:220px!important;font-size:16px!important}
+  .practice-intro{min-height:220px!important}
+  .practice-intro h2,.space-day-hero h2,.space-reflection-hero h2,.space-library-hero h2,.progress-welcome h2{font-size:30px!important;letter-spacing:-1.1px!important}
+  .practice-tile{padding:20px!important;min-height:205px!important}
+  .practice-tile h3{font-size:20px!important}
+  .day-summary strong,.growth-map-stats strong{font-size:30px!important}
+  .relationship-card h3,.reflection-card h3,.library-card h3{font-size:20px!important}
+  .message-text{font-size:15px!important;line-height:1.85!important}
+  .conversation{padding:22px 14px 15px!important}
+  .conversation-title h1{font-size:19px!important}
+  .conversation-starter{min-height:98px!important;padding:15px!important}
+  .conversation-starter span{font-size:15px!important}
+  .conversation-starter small{font-size:12px!important}
+  .composer textarea{font-size:15px!important}
+}
+@media(max-width:390px){
+  .space-page-content{padding-left:14px!important;padding-right:14px!important}
+  .space-page-heading h1{font-size:37px!important}
+  .apheya-home-hero{min-height:450px!important;padding:24px 19px!important}
+  .space-feature-card{padding:15px!important}
+  .space-feature-card h3{font-size:16px!important}
+  .space-panel{padding:18px!important}
+  .mood-choice-grid button{min-height:88px!important}
+  .message-text{font-size:14px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body:before,.space-app:before,.space-app:after,.apheya-home-hero:before,.apheya-home-hero:after,
+  .space-page-heading h1,.space-page-heading,.apheya-home-hero,.mood-panel,.journal-editor,
+  .practice-intro,.space-day-hero,.space-reflection-hero,.space-library-hero,.progress-welcome,
+  .space-panel:before,.practice-tile:before,.reflection-card:before,.relationship-card:before,
+  .library-card:before,.space-reflection-hero:before,.space-day-hero:before,.space-library-hero:before,
+  .practice-intro:before,.progress-welcome:before,.mood-panel:before,.mood-map-panel:before,
+  .journal-editor:before,.journal-prompt:before,.memory-intro:before,.memory-panel:before,
+  .apheya-profile-card:before,.apheya-profile-section:before{animation:none!important}
+  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
