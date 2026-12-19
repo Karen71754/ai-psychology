@@ -4,23 +4,24 @@ import {useState} from "react";
 import {SpaceShell} from "../SpaceShell";
 import {authClient} from "@/lib/auth/client";
 import {useCloudStorage} from "@/lib/use-cloud-storage";
-type Mood={value:string;label:string;note:string;date:string;reason?:string};
+type Mood={value:string;label:string;note:string;date:string;reason?:string;intensity?:number};
 const options=[{value:"😔",label:"Тяжело",hint:"Сегодня непросто"},{value:"😕",label:"Не очень",hint:"Есть о чём подумать"},{value:"😐",label:"Нормально",hint:"День как день"},{value:"🙂",label:"Хорошо",hint:"Есть спокойствие"},{value:"😊",label:"Отлично",hint:"Чувствую себя хорошо"}];
 const reasons=["Отношения","Работа или учёба","Усталость","Здоровье","Неопределённость","Хорошие события","Без явной причины"];
 const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")};
 const dateKey=(d:Date)=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
 export default function MoodPage(){
  const {data:session}=authClient.useSession();
- const [note,setNote]=useState("");const [reason,setReason]=useState("");
+ const [note,setNote]=useState("");const [reason,setReason]=useState("");const [intensity,setIntensity]=useState(3);
  const account=(session?.user.email||"account").toLowerCase();
  const {data:items,setData:setItems,status}=useCloudStorage<Mood[]>({key:"moods",localKey:"ap-moods-v1:"+account,initialValue:[],enabled:!!session});
  const current=items.find(x=>x.date===today());
- function save(value:string){setItems(prev=>[{value,label:options.find(x=>x.value===value)?.label||"",note:note.trim(),date:today(),reason},...prev.filter(x=>x.date!==today())]);setNote("");}
+ function save(value:string){setItems(prev=>[{value,label:options.find(x=>x.value===value)?.label||"",note:note.trim()||current?.note||"",date:today(),reason:reason||current?.reason||"",intensity},...prev.filter(x=>x.date!==today())]);setNote("");}
  const week=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-(6-i));const key=dateKey(d);const item=items.find(x=>x.date===key);const score=item?options.findIndex(o=>o.value===item.value)+1:0;return {key,label:d.toLocaleDateString("ru-RU",{weekday:"short"}),day:d.getDate(),item,score}});
  const monthDays=Array.from({length:new Date().getDate()},(_,i)=>{const d=new Date();d.setDate(i+1);const key=dateKey(d);return {day:i+1,item:items.find(x=>x.date===key)}});
  return <SpaceShell active="mood" eyebrow="ЗАМЕТЬ, ЧТО ПРОИСХОДИТ ВНУТРИ" title="Настроение." description="Не оценивай себя — просто отметь, как ты чувствуешь себя сегодня. Со временем ты сможешь увидеть, что влияет на твоё состояние." storageStatus={status}>
   <div className="space-panel mood-panel"><div className="space-panel-top"><div><span className="space-mini-label">СЕГОДНЯ · {new Date().toLocaleDateString("ru-RU",{day:"numeric",month:"long"})}</span><h2>{current?"Ты уже отметил своё состояние":"Как ты сейчас?"}</h2><p>Любое чувство имеет право быть. Выбери то, что ближе.</p></div><div className="mood-panel-symbol">♡</div></div>
    <div className="mood-choice-grid">{options.map(o=><button key={o.value} onClick={()=>save(o.value)} className={current?.value===o.value?"selected":""}><span>{o.value}</span><b>{o.label}</b><small>{o.hint}</small></button>)}</div>
+   <div className="mood-intensity"><div><span className="space-mini-label">НАСколько СИЛЬНО ТЫ ЭТО ЧУВСТВУЕШЬ?</span><b>{current?.intensity??intensity} / 5</b></div><input aria-label="Интенсивность эмоции от 1 до 5" type="range" min="1" max="5" step="1" value={current?.intensity??intensity} onChange={e=>setIntensity(Number(e.target.value))}/><div className="mood-intensity-labels"><span>Слегка</span><span>Очень сильно</span></div></div>
    <div className="mood-reasons"><span className="space-mini-label">ЧТО МОГЛО ПОВЛИЯТЬ? · НЕОБЯЗАТЕЛЬНО</span><div>{reasons.map(r=><button type="button" className={reason===r?"selected":""} onClick={()=>setReason(reason===r?"":r)} key={r}>{r}</button>)}</div></div>
    <div className="space-input-row"><input value={note} onChange={e=>setNote(e.target.value)} placeholder="Хочешь добавить пару слов? (необязательно)" maxLength={240}/><span>Можно оставить это только для себя</span></div>
    {current?.note&&<div className="space-saved-note">«{current.note}»</div>}
