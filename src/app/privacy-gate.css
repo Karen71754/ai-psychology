@@ -35,3 +35,12 @@
 @keyframes privacy-fade-in{from{opacity:0}to{opacity:1}}
 @media(max-width:600px){.privacy-gate{padding:10px}.privacy-gate-panel{max-height:calc(100dvh - 20px);padding:24px 19px;border-radius:21px}.privacy-gate-documents{grid-template-columns:1fr;margin:19px 0}.privacy-gate-documents a{min-height:42px}.privacy-gate-panel h1{font-size:31px}.privacy-gate-lead{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.privacy-gate{animation:none}.privacy-gate *{transition:none!important}}
+
+.privacy-gate-compact{width:min(100%,610px);padding:clamp(23px,4vw,38px)}
+.privacy-gate-compact .privacy-gate-orb{width:42px;height:42px;margin-bottom:18px}
+.privacy-gate-compact h1{font-size:clamp(27px,4.5vw,38px);margin-top:14px}
+.privacy-gate-compact .privacy-gate-documents{margin:19px 0}
+.privacy-gate-compact .privacy-gate-note{margin-top:17px}
+.privacy-gate-compact .privacy-gate-continue{justify-content:center;gap:12px;margin-top:18px}
+.privacy-gate-compact .privacy-gate-footnote{font-size:10px;line-height:1.65}
+.privacy-gate-compact .privacy-gate-footnote a{color:#9ac9ff;text-decoration:underline;text-underline-offset:3px}
