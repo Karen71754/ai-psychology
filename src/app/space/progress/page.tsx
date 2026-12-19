@@ -27,7 +27,8 @@ export default function ProgressPage(){
  const weeklyPractices=practiceLogs.filter(x=>inLastWeek(x.date));
  const moodScore=(value:string)=>["😔","😕","😐","🙂","😊"].indexOf(value)+1;
  const weeklyAverage=weeklyMoods.length?weeklyMoods.reduce((sum,x)=>sum+moodScore(x.value),0)/weeklyMoods.length:0;
- const savedLetters=[...futureLetters].sort((a,b)=>b.createdAt.localeCompare(a.createdAt));\n function createFutureLetter(){const value=letterText.trim();if(!value)return;const now=new Date();const open=new Date(now);open.setMonth(open.getMonth()+1);setFutureLetters(p=>[{id:Date.now().toString(),text:value,createdAt:now.toISOString(),openAt:open.toISOString()},...p]);setLetterText("");}
+ const savedLetters=[...futureLetters].sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
+ function createFutureLetter(){const value=letterText.trim();if(!value)return;const now=new Date();const open=new Date(now);open.setMonth(open.getMonth()+1);setFutureLetters(p=>[{id:Date.now().toString(),text:value,createdAt:now.toISOString(),openAt:open.toISOString()},...p]);setLetterText("");}
  function add(){if(!text.trim())return;setGoals(p=>[{id:Date.now().toString(),text:text.trim(),done:false,category,steps:[]},...p]);setText("")}
  function addStep(goalId:string){const value=(stepDrafts[goalId]||"").trim();if(!value)return;setGoals(p=>p.map(g=>g.id===goalId?{...g,steps:[...(g.steps||[]),{id:Date.now().toString(),text:value,done:false}]}:g));setStepDrafts(p=>({...p,[goalId]:""}))}
  const focusNames:Record<string,string>={self:"Самопознание",calm:"Эмоциональное равновесие",confidence:"Уверенность",relationships:"Отношения",habits:"Привычки и забота о себе",other:"Моё направление"};
