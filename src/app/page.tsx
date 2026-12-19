@@ -25,6 +25,25 @@ export default function LandingPage() {
         <Link className="nav-login" href={destination}>{session ? "Открыть чат" : "Войти"} <span>↗</span></Link>
       </header>
 
+      <section className="welcome-offer" aria-labelledby="welcome-offer-title">
+        <div className="offer-ambient offer-ambient-one" aria-hidden="true" />
+        <div className="offer-ambient offer-ambient-two" aria-hidden="true" />
+        <div className="offer-orbit offer-orbit-one" aria-hidden="true" />
+        <div className="offer-orbit offer-orbit-two" aria-hidden="true" />
+        <div className="offer-copy">
+          <span className="offer-kicker"><span className="offer-live-dot" /> ОСОБЕННОЕ ПРЕДЛОЖЕНИЕ ДЛЯ НОВЫХ ПОЛЬЗОВАТЕЛЕЙ</span>
+          <h2 id="welcome-offer-title">Добро пожаловать<br /><em>в АФЕЮ.</em></h2>
+          <p>Начни знакомство с пространством, где можно быть собой. Получи скидку <strong>35%</strong> на первую платную подписку.</p>
+          <Link className="offer-cta" href={destination}>Получить скидку <span aria-hidden="true">↗</span></Link>
+          <small className="offer-terms">Скидка предоставляется один раз на аккаунт при первой платной покупке. Последующие платежи — по полной стоимости выбранного тарифа.</small>
+        </div>
+        <div className="offer-visual" aria-hidden="true">
+          <div className="offer-neural-core"><span>A</span><i /><b /><s /></div>
+          <div className="offer-discount"><small>ТВОЙ СТАРТ</small><strong>−35<span>%</span></strong><i>НА ПЕРВУЮ ПОДПИСКУ</i></div>
+          <span className="offer-spark spark-one">✦</span><span className="offer-spark spark-two">✧</span><span className="offer-spark spark-three">·</span>
+        </div>
+      </section>
+
       <section className="hero-section">
         <div className="hero-copy">
           <div className="eyebrow"><span className="eyebrow-dot"/> APHEYA · ПРОСТРАНСТВО ДЛЯ ТЕБЯ</div>
