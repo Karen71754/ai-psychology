@@ -24,10 +24,26 @@ export default function SpacePage(){
   {href:"/space/materials",icon:"bookmark",label:"Мои материалы",desc:"Собирай полезные подсказки и упражнения в одном месте",meta:"Твоя библиотека",tone:"amber",tag:"КОЛЛЕКЦИЯ"},
   {href:"/space/memory",icon:"brain",label:"Живая память",desc:"Помогает психологу помнить важные истории и возвращаться к ним в новых чатах",meta:"Настройки и сохранённый контекст",tone:"blue",tag:"ПАМЯТЬ"},
  ];
+ const displayName=session?.user.name?.trim().split(/\\s+/)[0];
  return <SpaceShell active="overview" eyebrow="РАДЫ ТЕБЯ ВИДЕТЬ" title="Твоё пространство." description="Место, где можно остановиться, прислушаться к себе и выбрать то, что сейчас нужно." storageStatus={status}>
-  <div className="space-welcome-card"><div><span className="space-live-dot"/> ТВОЙ ЛИЧНЫЙ УГОЛОК</div><h2>С чего начнём сегодня?</h2><p>Не обязательно делать всё сразу. Выбери то, что подходит именно сейчас.</p><Link href="/chat" className="space-welcome-cta">Поговорить с ИИ <span>↗</span></Link><Image src="/ai-orb.svg" alt="" width={120} height={120} /></div>
+  <section className="space-welcome-card space-welcome-card-v2">
+   <div className="space-welcome-copy"><div><span className="space-live-dot"/> ТВОЁ ЛИЧНОЕ ПРОСТРАНСТВО</div>
+    <h2>{displayName ? displayName+", добро пожаловать." : "Рады видеть тебя."}<br/><em>С чего начнём сегодня?</em></h2>
+    <p>Не нужно успевать всё. Выбери один небольшой шаг — поговорить, прислушаться к себе или записать мысли.</p>
+    <div className="space-welcome-actions"><Link href="/chat" className="space-welcome-cta">Начать разговор <span>↗</span></Link><Link href="/space/mood" className="space-welcome-secondary">Отметить настроение <span>→</span></Link></div>
+   </div>
+   <div className="space-welcome-art" aria-hidden="true"><div className="space-welcome-ring ring-a"/><div className="space-welcome-ring ring-b"/><Image src="/ai-orb.svg" alt="" width={190} height={190}/><span>APHEYA · INNER SPACE</span></div>
+  </section>
+  <section className="space-activity-block" aria-label="Твоя активность">
+   <div className="space-activity-heading"><div><span>ТВОЙ ПУТЬ</span><h2>Маленькие шаги имеют значение</h2></div><small>Твои данные и записи</small></div>
+   <div className="space-activity-grid">
+    <Link href="/space/mood" className="space-activity-card activity-blue"><span className="activity-symbol">◌</span><span className="activity-label">ОТМЕТКИ НАСТРОЕНИЯ</span><strong>{counts.moods}</strong><small>{counts.moods===1?"раз отмечено":counts.moods>1?"отметок сохранено":"Начни наблюдать за своим состоянием"}</small></Link>
+    <Link href="/space/journal" className="space-activity-card activity-violet"><span className="activity-symbol">✎</span><span className="activity-label">ЗАПИСИ В ДНЕВНИКЕ</span><strong>{counts.journal}</strong><small>{counts.journal===1?"запись сохранена":counts.journal>1?"записей сохранено":"Здесь могут появиться твои мысли"}</small></Link>
+    <Link href="/space/progress" className="space-activity-card activity-mint"><span className="activity-symbol">↗</span><span className="activity-label">ТВОИ ЦЕЛИ</span><strong>{counts.goals}</strong><small>{counts.goals===1?"цель добавлена":counts.goals>1?"целей добавлено":"Выбери небольшой ориентир"}</small></Link>
+   </div>
+  </section>
   <div className="space-quick-head"><div><span>ТВОИ ИНСТРУМЕНТЫ</span><h2>Выбери, что тебе сейчас нужно</h2></div><small>9 разделов · в своём темпе</small></div>
-  <div className="space-feature-grid">{cards.map(c=><Link href={c.href} className={"space-feature-card "+c.tone} key={c.href}><div className="space-feature-icon"><SpaceIcon name={c.icon}/></div><div className="space-feature-meta">{c.tag}<span>↗</span></div><h3>{c.label}</h3><p>{c.desc}</p><div className="space-feature-open"><span>{c.meta}</span><span>Открыть →</span></div></Link>)}</div>
+  <div className="space-feature-grid">{cards.map((c,i)=><Link href={c.href} className={"space-feature-card "+c.tone} key={c.href} style={{animationDelay:(i*45)+"ms"}}><div className="space-feature-icon"><SpaceIcon name={c.icon}/></div><div className="space-feature-meta">{c.tag}<span>↗</span></div><h3>{c.label}</h3><p>{c.desc}</p><div className="space-feature-open"><span>{c.meta}</span><span>Открыть →</span></div></Link>)}</div>
   <div className="space-bottom-note"><span>✦</span><p>Не нужно торопиться или сравнивать себя с другими. Даже маленький шаг — уже движение.</p></div>
  </SpaceShell>;
 }
