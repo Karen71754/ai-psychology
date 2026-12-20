@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { PSYCHOLOGY_SYSTEM_PROMPT } from "@/lib/prompts";
 import { auth } from "@/lib/auth/server";
 import { checkRateLimit, ensureDatabase } from "@/lib/db";
+import { getSubscriptionStatus } from "@/lib/subscriptions";
 
 export const runtime = "nodejs";
 const MAX_MESSAGES = 24;
@@ -152,9 +153,10 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Войди в аккаунт, чтобы продолжить разговор." }, { status: 401 });
     }
     const userId = String(session.user.id);
+    await getSubscriptionStatus(userId);
 
     try {
-      const allowed = await checkRateLimit(userId, "ai-chat", { perMinute: 8, perDay: 120 });
+      const allowed = await checkRateLimit(userId, "ai-chat", { perMinute: 8, perDay: 200 });
       if (!allowed) {
         return NextResponse.json(
           { error: "Ты отправляешь сообщения слишком часто. Сделай небольшую паузу и попробуй снова." },
