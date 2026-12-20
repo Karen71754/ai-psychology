@@ -1,0 +1,126 @@
+/* Independent feature worlds — one focused destination at a time. */
+.apheya-feature-world{
+  --world-accent:#91a7b8;
+  position:relative;isolation:isolate;display:flex;flex-direction:column;
+  width:100%;min-height:100vh;min-height:100svh;overflow-x:clip;
+  color:#edf1f4;background:
+    radial-gradient(ellipse at 82% 8%,rgba(145,167,184,.10),transparent 34%),
+    radial-gradient(ellipse at 12% 92%,rgba(145,167,184,.045),transparent 35%),#090c0e;
+}
+.apheya-feature-world:before{
+  content:"";position:fixed;z-index:-1;pointer-events:none;inset:0;
+  background-image:linear-gradient(rgba(185,204,218,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(185,204,218,.025) 1px,transparent 1px);
+  background-size:76px 76px;mask-image:linear-gradient(180deg,rgba(0,0,0,.7),transparent 90%);
+}
+.apheya-feature-topbar{
+  position:sticky;top:0;z-index:20;flex:0 0 68px;height:68px;
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;
+  padding:0 clamp(16px,4vw,56px);border-bottom:1px solid rgba(174,195,210,.13);
+  background:rgba(8,11,13,.82);backdrop-filter:blur(24px);
+}
+.apheya-feature-back,.apheya-feature-brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none}
+.apheya-feature-back{justify-self:start;color:#c0cbd3;font:500 12px "Onest",sans-serif;transition:color .2s,transform .2s}
+.apheya-feature-back:hover{color:#fff;transform:translateX(-3px)}
+.apheya-feature-back svg,.chat-exit-link svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.apheya-feature-brand{justify-self:center;color:#e8edf1;font:650 12px "Onest",sans-serif;letter-spacing:.13em}
+.apheya-feature-brand img{filter:grayscale(1);opacity:.88}
+.apheya-feature-brand small{display:block;margin-top:2px;color:#82909b;font:500 8px "Onest",sans-serif;letter-spacing:.24em}
+.apheya-feature-sync{justify-self:end;color:#8f9ba4;font:500 10px "Onest",sans-serif;letter-spacing:.04em}
+.apheya-feature-content{position:relative;z-index:1;width:min(1440px,100%);margin:0 auto;padding:clamp(22px,4vw,54px) clamp(16px,4vw,56px) 80px}
+.apheya-feature-content .space-page-heading{
+  position:relative;isolation:isolate;overflow:hidden;min-height:clamp(180px,23vw,280px);
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  padding:clamp(26px,5vw,64px);margin:0 0 clamp(22px,3vw,38px);
+  border:1px solid rgba(166,190,207,.17);border-radius:26px;
+  background:linear-gradient(115deg,rgba(145,167,184,.105),rgba(145,167,184,.018) 58%,transparent),rgba(12,16,19,.78);
+  box-shadow:0 24px 80px rgba(0,0,0,.15);
+}
+.apheya-feature-content .space-page-heading:before{
+  content:"";position:absolute;z-index:-1;right:5%;top:50%;width:clamp(130px,19vw,240px);aspect-ratio:1;
+  transform:translateY(-50%);border:1px solid rgba(169,194,211,.23);border-radius:50%;
+  box-shadow:0 0 0 20px rgba(145,167,184,.025),0 0 0 42px rgba(145,167,184,.018),inset 0 0 50px rgba(145,167,184,.08);
+  animation:apheya-world-orbit 22s linear infinite;
+}
+.apheya-feature-content .space-page-heading:after{
+  content:"";position:absolute;z-index:-1;right:calc(5% + clamp(30px,5vw,62px));top:50%;
+  width:clamp(65px,9vw,112px);aspect-ratio:1;transform:translateY(-50%);
+  border:1px solid rgba(196,214,226,.25);border-radius:50%;
+  background:radial-gradient(circle at 38% 34%,rgba(204,221,233,.2),rgba(145,167,184,.035) 62%,transparent 70%);
+  box-shadow:0 0 50px rgba(145,167,184,.11);
+}
+.apheya-feature-content .space-page-eyebrow{color:#a7bac8;font:600 10px "Onest",sans-serif;letter-spacing:.19em}
+.apheya-feature-content .space-page-heading h1{max-width:75%;margin:16px 0 10px;color:#f1f4f6;font:500 clamp(38px,6vw,72px)/1.02 "IBM Plex Serif",serif;letter-spacing:-.045em}
+.apheya-feature-content .space-page-heading p{max-width:640px;margin:0;color:#aab4bc;font:400 clamp(13px,1.3vw,15px)/1.75 "Onest",sans-serif}
+.apheya-feature-content .space-panel,.apheya-feature-content .mood-map-panel,.apheya-feature-content .memory-section{
+  border-color:rgba(170,192,207,.15);background:linear-gradient(145deg,rgba(145,167,184,.055),transparent 55%),rgba(12,16,19,.82);
+  box-shadow:0 22px 65px rgba(0,0,0,.13);
+}
+.apheya-feature-content button,.apheya-feature-content input,.apheya-feature-content textarea,.apheya-feature-content select{max-width:100%;font-family:"Onest",sans-serif}
+.apheya-feature-content :is(input,textarea,select,button,a){min-width:0}
+.apheya-feature-content img,.apheya-feature-content video,.apheya-feature-content svg{max-width:100%}
+.apheya-feature-world[data-feature-world="mood"]{--world-accent:#a9bdcb}
+.apheya-feature-world[data-feature-world="mood"] .space-page-heading:before{width:clamp(180px,26vw,320px);border-style:dashed;animation-duration:36s}
+.apheya-feature-world[data-feature-world="mood"] .mood-panel{border-radius:25px}
+.apheya-feature-world[data-feature-world="journal"] .space-page-heading:before{border-radius:28%;transform:translateY(-50%) rotate(35deg);animation:apheya-world-float 9s ease-in-out infinite}
+.apheya-feature-world[data-feature-world="practices"] .space-page-heading:before{border-radius:32%;transform:translateY(-50%) rotate(45deg);animation:apheya-world-orbit 28s linear infinite}
+.apheya-feature-world[data-feature-world="memory"] .space-page-heading:after{box-shadow:0 0 0 12px rgba(145,167,184,.04),0 0 65px rgba(145,167,184,.2)}
+.apheya-feature-world[data-feature-world="relationships"] .space-page-heading:before{width:clamp(155px,22vw,270px);border-radius:42% 58% 55% 45%}
+.apheya-feature-world[data-feature-world="day"] .space-page-heading:after{background:radial-gradient(circle,rgba(211,224,234,.18),rgba(145,167,184,.02) 68%,transparent 70%)}
+@keyframes apheya-world-orbit{to{rotate:360deg}}
+@keyframes apheya-world-float{0%,100%{translate:0 -48%}50%{translate:0 -55%}}
+@media(max-width:760px){
+  .apheya-feature-topbar{height:60px;flex-basis:60px;grid-template-columns:1fr auto;padding:0 15px}
+  .apheya-feature-brand{display:none}
+  .apheya-feature-sync{font-size:9px}
+  .apheya-feature-back{font-size:11px}
+  .apheya-feature-content{padding:18px 14px 54px}
+  .apheya-feature-content .space-page-heading{min-height:190px;padding:24px 21px;margin-bottom:17px;border-radius:20px}
+  .apheya-feature-content .space-page-heading h1{max-width:86%;font-size:clamp(36px,10vw,50px)}
+  .apheya-feature-content .space-page-heading p{max-width:94%;font-size:12px}
+  .apheya-feature-content .space-page-heading:before{right:-34px;width:150px;opacity:.7}
+  .apheya-feature-content .space-page-heading:after{right:12px;width:95px;opacity:.7}
+}
+@media(max-width:420px){
+  .apheya-feature-back span{font-size:10px}
+  .apheya-feature-sync{font-size:8px}
+  .apheya-feature-content{padding-inline:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  .apheya-feature-world *, .apheya-feature-world *:before, .apheya-feature-world *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* Chat remains its own full-screen world; history is chat-only, not app navigation. */
+.app-shell[data-chat-world="true"]{width:100%;max-width:100vw;min-width:0;min-height:100vh;min-height:100svh;overflow:hidden}
+.app-shell[data-chat-world="true"] .main{width:0;min-width:0;max-width:100%;overflow:hidden}
+.app-shell[data-chat-world="true"] .conversation{width:100%;max-width:980px;min-width:0;overflow:hidden}
+.app-shell[data-chat-world="true"] .conversation-title,.app-shell[data-chat-world="true"] .conversation-starters,.app-shell[data-chat-world="true"] .messages,.app-shell[data-chat-world="true"] .error-banner,.app-shell[data-chat-world="true"] .chat-mode-flow,.app-shell[data-chat-world="true"] .composer-area{min-width:0;max-width:100%}
+.app-shell[data-chat-world="true"] .messages{width:100%;overflow-x:hidden;overscroll-behavior:contain}
+.app-shell[data-chat-world="true"] .message-line{width:fit-content;max-width:min(94%,820px);min-width:0}
+.app-shell[data-chat-world="true"] .message-line.user{max-width:min(94%,820px)}
+.app-shell[data-chat-world="true"] .message-content{flex:1 1 auto;width:0;min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:break-word}
+.app-shell[data-chat-world="true"] .message-text{max-width:100%;min-width:0;overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap}
+.app-shell[data-chat-world="true"] .message-text :is(pre,code,table,iframe,video,img,svg){max-width:100%}
+.app-shell[data-chat-world="true"] .message-text pre{overflow-x:auto;white-space:pre;overscroll-behavior-x:contain}
+.app-shell[data-chat-world="true"] .message-text :is(a,p,li,blockquote){overflow-wrap:anywhere;word-break:break-word}
+.app-shell[data-chat-world="true"] .composer-area{width:100%;flex:0 1 auto}
+.app-shell[data-chat-world="true"] .composer{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+.app-shell[data-chat-world="true"] .composer textarea{width:0;min-width:0;max-width:100%;box-sizing:border-box}
+.chat-exit-link{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid rgba(180,201,216,.25);border-radius:10px;color:#d4dfe6;text-decoration:none;font:600 10px "Onest",sans-serif;transition:background .2s,border-color .2s}
+.chat-exit-link:hover{background:rgba(145,167,184,.12);border-color:rgba(180,201,216,.55)}
+.chat-exit-link svg{width:16px;height:16px}
+@media(max-width:760px){
+  .app-shell[data-chat-world="true"] .topbar{min-width:0;gap:8px}
+  .app-shell[data-chat-world="true"] .top-actions{gap:7px}
+  .app-shell[data-chat-world="true"] .top-actions .online-dot{display:none}
+  .app-shell[data-chat-world="true"] .chat-exit-link{padding:7px 8px;font-size:9px}
+  .app-shell[data-chat-world="true"] .chat-exit-link svg{width:14px;height:14px}
+  .app-shell[data-chat-world="true"] .conversation{width:100%;max-width:100%;padding-left:12px;padding-right:12px}
+  .app-shell[data-chat-world="true"] .message-line,.app-shell[data-chat-world="true"] .message-line.user{max-width:100%}
+  .app-shell[data-chat-world="true"] .message-avatar{flex:0 0 27px;width:27px;height:27px}
+}
+@media(max-width:420px){
+  .app-shell[data-chat-world="true"] .top-actions{gap:5px}
+  .app-shell[data-chat-world="true"] .top-new{padding:6px 7px;font-size:9px}
+  .app-shell[data-chat-world="true"] .chat-exit-link span{display:none}
+  .app-shell[data-chat-world="true"] .chat-exit-link{width:32px;height:32px;justify-content:center;padding:0}
+}
