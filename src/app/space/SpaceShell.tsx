@@ -53,6 +53,22 @@ export function SpaceShell({active,eyebrow,title,description,children,storageSta
   const required=pageFeature[active]||"";
   const allowed=active==="profile"||subscription?.effectivePlan==="ultimatum"||(subscription?.effectivePlan==="pro"&&["overview","moods","journal","practices","day"].includes(required));
   if(isPending||!session) return <main className="auth-loading"><Image src="/ai-orb.svg" width={52} height={52} alt=""/><p>{isPending?"Открываем твоё пространство…":"Перенаправляем на страницу входа…"}</p></main>;
+  if(active!=="overview") return (
+    <main className="apheya-feature-world" data-feature-world={active}>
+      <header className="apheya-feature-topbar">
+        <Link href="/space" className="apheya-feature-back" aria-label="Выйти из раздела и вернуться к выбору функций">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg>
+          <span>Выйти из раздела</span>
+        </Link>
+        <Link href="/space" className="apheya-feature-brand"><Image src="/ai-orb.svg" width={28} height={28} alt=""/><span>АФЕЯ <small>APHEYA</small></span></Link>
+        <span className={"apheya-feature-sync "+storageStatus}>{storageStatus==="synced"?"Сохранено":storageStatus==="local"?"Локально":"Синхронизация…"}</span>
+      </header>
+      <div className="space-page-content apheya-feature-content">
+        <div className="space-page-heading"><div className="space-page-eyebrow">{eyebrow}</div><h1>{title}</h1><p>{description}</p></div>
+        {subscriptionLoading?<div className="space-cloud-loading">Проверяем доступ к твоему пространству…</div>:allowed?(storageStatus==="loading"?<div className="space-cloud-loading">Синхронизируем твоё пространство…</div>:children):<section className="subscription-lock"><span className="subscription-lock-kicker">ДОПОЛНИТЕЛЬНЫЕ ВОЗМОЖНОСТИ АФЕИ</span><h2>Эта функция пока закрыта.</h2><p>{subscription?.trialActive?"Пробный доступ ко всем возможностям завершится через 24 часа после регистрации.":"Открой эту функцию с подпиской Pro или Ultimatum."}</p><div className="subscription-lock-meta"><span>Текущий тариф</span><b>{subscription?.trialActive?"Пробный доступ":subscription?.effectivePlan==="pro"?"Pro":subscription?.effectivePlan==="ultimatum"?"Ultimatum":"Free"}</b></div><Link href="/space/subscription" className="subscription-lock-button">Посмотреть тарифы <span>↗</span></Link></section>}
+      </div>
+    </main>
+  );
   return <main className="space-app" data-space-active={active}>
     <aside className="space-rail">
       <Link href="/space" className="space-logo"><Image src="/ai-orb.svg" width={36} height={36} alt=""/><span>АФЕЯ <b>APHEYA</b></span></Link>
