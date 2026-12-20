@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { PSYCHOLOGY_SYSTEM_PROMPT } from "@/lib/prompts";
 import { auth } from "@/lib/auth/server";
 import { checkRateLimit, ensureDatabase } from "@/lib/db";
-import { getSubscriptionStatus } from "@/lib/subscriptions";
+import { canAccessFeature, getSubscriptionStatus } from "@/lib/subscriptions";
 
 export const runtime = "nodejs";
 const MAX_MESSAGES = 24;
@@ -153,7 +153,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Войди в аккаунт, чтобы продолжить разговор." }, { status: 401 });
     }
     const userId = String(session.user.id);
-    await getSubscriptionStatus(userId);
+    const subscription = await getSubscriptionStatus(userId);
 
     try {
       const allowed = await checkRateLimit(userId, "ai-chat", { perMinute: 8, perDay: 200 });
@@ -193,7 +193,7 @@ export async function POST(request: NextRequest) {
     const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
     let memory = EMPTY_MEMORY;
     try {
-      memory = await readMemory(userId);
+      if (canAccessFeature(subscription, "memory")) memory = await readMemory(userId);
     } catch (memoryError) {
       console.error("Long-term memory read failed", memoryError instanceof Error ? memoryError.message : "Unknown error");
     }
