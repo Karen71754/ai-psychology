@@ -7,6 +7,7 @@ import "./apheya-design-system.css";
 import "./apheya-mobile-experience.css";
 import "./apheya-cosmic-revolution.css";
 import "./apheya-monochrome.css";
+import "./apheya-quiet-architecture.css";
 import { Providers } from "./providers";
 import { PrivacyGate } from "@/components/privacy-gate";
 
