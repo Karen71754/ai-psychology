@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth/server";
 import { checkRateLimit, ensureDatabase } from "@/lib/db";
+import { canAccessFeature, getSubscriptionStatus } from "@/lib/subscriptions";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -27,6 +28,11 @@ export async function GET(request: NextRequest) {
 
     const key = request.nextUrl.searchParams.get("key") || "";
     if (!VALID_KEY.test(key)) return response({ error: "Неизвестный раздел данных." }, 400);
+
+    const subscription = await getSubscriptionStatus(userId);
+    if (!canAccessFeature(subscription, key)) {
+      return response({ error: "Эта функция доступна в платной подписке.", requiredPlan: "pro" }, 402);
+    }
 
     const sql = await ensureDatabase();
     const rows = await sql`
@@ -65,6 +71,11 @@ export async function PUT(request: NextRequest) {
     const key = typeof body.key === "string" ? body.key : "";
     if (!VALID_KEY.test(key) || !Object.prototype.hasOwnProperty.call(body, "data")) {
       return response({ error: "Некорректные данные." }, 400);
+    }
+
+    const subscription = await getSubscriptionStatus(userId);
+    if (!canAccessFeature(subscription, key)) {
+      return response({ error: "Эта функция доступна в платной подписке.", requiredPlan: "pro" }, 402);
     }
 
     if (key === "memory") {
