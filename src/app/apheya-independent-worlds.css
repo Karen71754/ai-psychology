@@ -237,7 +237,7 @@
     grid-template-columns:minmax(0,1fr);
   }
   .apheya-feature-world[data-space-active] .apheya-feature-content .space-page-heading{padding:24px 19px}
-  .apheya-feature-world[data-space-active] .apheya-feature-content .space-page-heading h1{font-size:clamp(36px,10vw,46px)}
+  .apheya-feature-world[data-space-active] .apheya-feature-content .space-page-heading h1{font-size:clamp(34px,10vw,46px)!important}
   .apheya-feature-world[data-space-active] .apheya-feature-content .space-panel{padding:19px}
 }
 @media(prefers-reduced-motion:reduce){
