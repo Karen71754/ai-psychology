@@ -775,3 +775,42 @@
   .app-shell[data-chat-world="true"] .chat-mode-current>b{font-size:11px!important}
   .app-shell[data-chat-world="true"] .message-text{font-size:14px!important}
 }
+
+
+/* Mobile navigation: four clear destinations, with a dedicated capabilities space. */
+@media(max-width:760px){
+  :root{--apheya-mobile-nav:76px}
+  .space-mobile-nav{
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    min-height:68px!important;
+    gap:2px!important;
+    padding:7px 8px!important;
+  }
+  .space-mobile-nav>a{min-width:0!important;gap:4px!important}
+  .space-mobile-nav>a span{font-size:9px!important;white-space:nowrap!important;letter-spacing:-.02em}
+  .space-mobile-nav>a svg{width:19px!important;height:19px!important}
+  .space-mobile-nav>a.active{background:rgba(145,167,184,.14)!important}
+  .apheya-home-hero-clean{min-height:min(610px,calc(100dvh - 180px));}
+  .apheya-home-hero-clean .apheya-home-copy{max-width:680px}
+}
+.apheya-capabilities-page{width:min(1120px,100%);margin:0 auto}
+.apheya-capabilities-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:0 0 24px}
+.apheya-capabilities-intro h2{margin:0;color:#f0f3f5;font:500 clamp(28px,4vw,44px)/1.08 "IBM Plex Serif",serif;letter-spacing:-.035em}
+.apheya-capabilities-intro p{max-width:420px;margin:0;color:#9daab3;font:400 13px/1.7 "Onest",sans-serif}
+.apheya-capabilities-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.apheya-capability-link{display:flex;align-items:center;gap:15px;min-width:0;min-height:104px;padding:17px 18px;border:1px solid rgba(170,192,207,.15);border-radius:17px;background:linear-gradient(125deg,rgba(145,167,184,.07),rgba(12,16,19,.78));color:#eef2f4;text-decoration:none;transition:transform .2s,border-color .2s,background .2s}
+.apheya-capability-link:hover{transform:translateY(-2px);border-color:rgba(175,199,215,.38);background:rgba(145,167,184,.1)}
+.apheya-capability-icon{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border:1px solid rgba(145,167,184,.22);border-radius:14px;background:rgba(145,167,184,.09);color:#c3d0d9}
+.apheya-capability-icon svg{width:21px;height:21px}
+.apheya-capability-copy{display:grid;gap:5px;min-width:0;flex:1}
+.apheya-capability-copy b{font:600 14px/1.3 "Onest",sans-serif}
+.apheya-capability-copy small{color:#93a0aa;font:400 11px/1.5 "Onest",sans-serif}
+.apheya-capability-arrow{color:#9eafbb;font-size:19px}
+@media(max-width:760px){
+ .apheya-capabilities-intro{display:block;margin-bottom:17px}
+ .apheya-capabilities-intro p{margin-top:8px;font-size:12px}
+ .apheya-capabilities-grid{grid-template-columns:minmax(0,1fr);gap:9px}
+ .apheya-capability-link{min-height:76px;padding:13px 14px;border-radius:14px}
+ .apheya-capability-icon{width:40px;height:40px;flex-basis:40px}
+ .apheya-capability-copy b{font-size:13px}
+}
