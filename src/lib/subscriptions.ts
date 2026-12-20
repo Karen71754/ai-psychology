@@ -70,7 +70,8 @@ export async function getSubscriptionStatus(userId: string): Promise<Subscriptio
 
 export function canAccessFeature(status: SubscriptionStatus, key: string): boolean {
   if (key === "chats" || key === "profile" || key === "subscription") return true;
+  const featureKey = key.startsWith("day:") ? "day" : key;
   if (status.effectivePlan === "ultimatum") return true;
-  if (status.effectivePlan === "pro") return PRO_FEATURES.has(key);
+  if (status.effectivePlan === "pro") return PRO_FEATURES.has(featureKey);
   return false;
 }
