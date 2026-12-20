@@ -11,6 +11,7 @@ import "./apheya-quiet-architecture.css";
 import "./subscription.css";
 import "./apheya-feature-worlds.css";
 import "./apheya-contextual-flow.css";
+import "./apheya-independent-worlds.css";
 import { Providers } from "./providers";
 import { PrivacyGate } from "@/components/privacy-gate";
 
