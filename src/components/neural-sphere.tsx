@@ -178,10 +178,10 @@ export function NeuralSphere() {
   }, []);
 
   return (
-    <div className="neural-sphere-stage" role="img" aria-label="Анимированная трёхмерная нейросфера из светящихся нейронных связей">
+    <div className="neural-sphere-stage" role="img" aria-label="Анимированная трёхмерная нейросфера из монохромных нейронных связей">
       <div className="neural-sphere-aura" />
       <canvas ref={canvasRef} className="neural-sphere-canvas" />
-      <div className="neural-sphere-caption"><span /> ЖИВОЕ ПРОСТРАНСТВО APHEYA</div>
+      <div className="neural-sphere-caption"><span /> APHEYA · INNER SPACE</div>
     </div>
   );
 }
