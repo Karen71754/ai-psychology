@@ -127,7 +127,7 @@ export default function Home() {
 
   if(isPending||!session||!chatsReady) return <main className="auth-loading"><Image src="/ai-orb.svg" width={52} height={52} alt=""/><p>Открываем твои разговоры…</p></main>;
 
-  return <main className="app-shell">
+  return <main className="app-shell" data-chat-world="true">
     {mobileOpen&&<button className="mobile-scrim" aria-label="Закрыть меню" onClick={()=>setMobileOpen(false)}/>}
     <aside className={`sidebar ${mobileOpen?"sidebar-open":""}`}>
       <div className="sidebar-head"><a className="brand" href="#top"><Image src="/ai-orb.svg" width={36} height={36} alt=""/><span className="brand-lockup"><b>АФЕЯ</b><small>APHEYA</small></span></a><button className="icon-btn mobile-close" onClick={()=>setMobileOpen(false)} aria-label="Закрыть меню"><Icon name="close"/></button></div>
