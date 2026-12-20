@@ -139,3 +139,23 @@
 @media(prefers-reduced-motion:reduce){
  .space-app[data-space-active] *, .space-app[data-space-active] *:before,.space-app[data-space-active] *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* Chat, account and plan pages are also independent destinations. */
+.app-shell[data-chat-world="true"]{background:radial-gradient(ellipse at 68% 12%,rgba(145,167,184,.09),transparent 36%),#090b0d}
+.app-shell[data-chat-world="true"] .main{position:relative;isolation:isolate}
+.app-shell[data-chat-world="true"] .main:before{content:"";position:absolute;z-index:-1;pointer-events:none;width:min(54vw,650px);height:min(54vw,650px);right:4%;top:8%;border-radius:50%;border:1px solid rgba(145,167,184,.09);background:radial-gradient(circle at 48% 45%,rgba(145,167,184,.08),transparent 58%);box-shadow:inset 0 0 80px rgba(145,167,184,.04);animation:apheya-world-float 13s ease-in-out infinite}
+.app-shell[data-chat-world="true"] .conversation-starters{border:1px solid rgba(145,167,184,.16);border-radius:24px;padding:clamp(20px,3vw,34px);background:linear-gradient(145deg,rgba(145,167,184,.08),transparent 65%),rgba(12,14,16,.76);backdrop-filter:blur(16px)}
+.app-shell[data-chat-world="true"] .conversation-starters-heading h2{font:500 clamp(24px,3vw,36px)/1.15 "IBM Plex Serif",serif;letter-spacing:-.04em}
+.app-shell[data-chat-world="true"] .conversation-starter{border:1px solid rgba(145,167,184,.16);border-radius:16px;background:rgba(255,255,255,.025);transition:transform .3s ease,border-color .3s ease,background .3s ease}
+.app-shell[data-chat-world="true"] .conversation-starter:hover{transform:translateY(-4px);border-color:rgba(184,207,224,.42);background:rgba(145,167,184,.08)}
+.app-shell[data-chat-world="true"] .assistant .message-content{border:1px solid rgba(145,167,184,.12);background:linear-gradient(145deg,rgba(145,167,184,.065),rgba(255,255,255,.018));border-radius:20px}
+.app-shell[data-chat-world="true"] .composer{border:1px solid rgba(145,167,184,.25);background:rgba(15,18,21,.94);box-shadow:0 12px 55px rgba(0,0,0,.32),0 0 34px rgba(145,167,184,.045);backdrop-filter:blur(22px)}
+.app-shell[data-chat-world="true"] .composer:focus-within{border-color:rgba(183,207,224,.55);box-shadow:0 12px 55px rgba(0,0,0,.32),0 0 35px rgba(145,167,184,.1)}
+.app-shell[data-chat-world="true"] .sidebar{background:rgba(8,10,12,.94);backdrop-filter:blur(22px);border-right:1px solid rgba(145,167,184,.14)}
+.app-shell[data-chat-world="true"] .topbar{background:rgba(9,11,13,.72);backdrop-filter:blur(18px);border-bottom-color:rgba(145,167,184,.12)}
+.space-app[data-space-active="profile"] .apheya-profile-card,.space-app[data-space-active="profile"] .apheya-profile-section{border:1px solid rgba(145,167,184,.17);background:linear-gradient(145deg,rgba(145,167,184,.07),transparent 60%),rgba(12,14,16,.9);box-shadow:0 20px 60px rgba(0,0,0,.16)}
+.space-app[data-space-active="profile"] .apheya-profile-avatar{box-shadow:0 0 0 8px rgba(145,167,184,.05),0 0 44px rgba(145,167,184,.18)}
+.space-app[data-space-active="profile"] .apheya-settings-icon,.space-app[data-space-active="profile"] .apheya-profile-link-icon{border:1px solid rgba(145,167,184,.2);background:rgba(145,167,184,.08)}
+.space-app[data-space-active="profile"] .apheya-profile-link,.space-app[data-space-active="profile"] .apheya-data-shortcut{transition:transform .25s ease,border-color .25s ease}
+.space-app[data-space-active="profile"] .apheya-profile-link:hover,.space-app[data-space-active="profile"] .apheya-data-shortcut:hover{transform:translateY(-3px);border-color:rgba(184,207,224,.4)}
+.space-app[data-space-active="profile"] .subscription-plan-card{background:linear-gradient(145deg,rgba(145,167,184,.07),transparent 65%),#0d1012}
