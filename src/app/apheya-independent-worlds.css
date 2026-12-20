@@ -155,7 +155,7 @@
   width:100%;max-width:100%;min-width:0;box-sizing:border-box;
 }
 .apheya-feature-world[data-space-active] .apheya-feature-content :is(.practice-page-grid,.library-grid,.relationship-grid,.space-reflection-grid){
-  grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:stretch;
+  grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;
 }
 .apheya-feature-world[data-space-active] .apheya-feature-content :is(.practice-tile,.library-card,.relationship-card,.reflection-card){
   height:100%;min-width:0;box-sizing:border-box;
