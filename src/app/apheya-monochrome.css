@@ -1,0 +1,178 @@
+/* APHEYA — MONOCHROME EDITION
+   Strict palette: black, white, and one muted blue-grey accent.
+   No gradients, glows, neon, or decorative light effects. */
+:root{
+  color-scheme:dark;
+  --mono-black:#080808;
+  --mono-surface:#111111;
+  --mono-raised:#171717;
+  --mono-white:#f5f5f5;
+  --mono-muted:#a1a1a1;
+  --mono-subtle:#777777;
+  --mono-line:#292929;
+  --mono-line-strong:#3a3a3a;
+  --mono-accent:#91a7b8;
+  --mono-accent-ink:#080b0e;
+}
+html,body{background:var(--mono-black)!important;color:var(--mono-white)!important}
+body{background-color:var(--mono-black)!important;background-image:none!important;font-family:'Plus Jakarta Sans',sans-serif!important}
+*,*::before,*::after{
+  box-shadow:none!important;
+  text-shadow:none!important;
+  background-image:none!important;
+  filter:none!important;
+}
+::selection{background:rgba(145,167,184,.32)!important;color:#fff!important}
+:focus-visible{outline:2px solid var(--mono-accent)!important;outline-offset:3px!important}
+h1,h2,h3,h4,strong,b{color:var(--mono-white)}
+p,small,.muted,.description{color:var(--mono-muted)}
+a{color:inherit}
+a:hover{color:var(--mono-accent)}
+button,input,textarea,select{font-family:inherit!important}
+input,textarea,select{
+  color:var(--mono-white)!important;
+  background:var(--mono-surface)!important;
+  border:1px solid var(--mono-line-strong)!important;
+  box-shadow:none!important;
+}
+input::placeholder,textarea::placeholder{color:var(--mono-subtle)!important}
+button{box-shadow:none!important;text-shadow:none!important}
+
+/* Common shells and navigation */
+.landing,.space-app,.space-page,.app-shell,.main,.auth-screen-custom{
+  background:var(--mono-black)!important;color:var(--mono-white)!important;
+}
+.sidebar,.space-rail,.space-sidebar,.space-topbar,.topbar,.landing-nav{
+  background:#0b0b0b!important;
+  border-color:var(--mono-line)!important;
+  backdrop-filter:none!important;
+}
+.brand,.landing-brand,.space-logo,.space-brand{color:var(--mono-white)!important}
+.brand img,.landing-brand img,.space-logo img,.space-brand img{filter:grayscale(1)!important}
+.brand-symbol,.auth-mark,.assistant-mark,.space-user-avatar,.space-feature-icon{
+  color:var(--mono-white)!important;
+  background:#171717!important;
+  border:1px solid var(--mono-line-strong)!important;
+}
+.space-nav a,.space-sidebar>a,.landing-links a,.archive-toggle{
+  color:var(--mono-muted)!important;
+  background:transparent!important;
+  border-color:transparent!important;
+}
+.space-nav a:hover,.space-sidebar>a:hover,.landing-links a:hover,.archive-toggle:hover{
+  color:var(--mono-white)!important;background:#171717!important;
+}
+.space-nav a.active,.space-sidebar>a.active,.archive-toggle.selected{
+  color:var(--mono-white)!important;
+  background:#1b1b1b!important;
+  border:1px solid var(--mono-line-strong)!important;
+  box-shadow:inset 2px 0 var(--mono-accent)!important;
+}
+.space-rail-label,.space-page-eyebrow,.space-mini-label,.space-rail-label,
+.space-kicker,.space-eyebrow,.eyebrow,.section-kicker,.auth-eyebrow,
+.offer-kicker,.topic-index,.feature-number,.group-title{
+  color:var(--mono-accent)!important;
+}
+
+/* Cards and content surfaces */
+[class*="card"],[class*="panel"],[class*="tile"],[class*="drawer"],
+.space-welcome-card,.space-welcome-cta,.apheya-home-hero,.apheya-today-item,
+.apheya-tools-drawer,.conversation-starter,.auth-card,.chat-menu{
+  background-color:var(--mono-surface)!important;
+  border-color:var(--mono-line)!important;
+  color:var(--mono-white)!important;
+}
+.space-panel,.space-feature-card,.feature-card,.topic-row,.practice-tile,
+.reflection-card,.relationship-card,.library-card,.space-history-item,
+.day-task,.goal-items,.journal-tools,.mood-panel,.journal-editor,
+.progress-welcome,.practice-intro,.space-day-hero,.space-reflection-hero,
+.space-library-hero,.memory-intro,.memory-panel,.apheya-profile-card,
+.apheya-profile-section{
+  background:var(--mono-surface)!important;
+  border:1px solid var(--mono-line)!important;
+}
+.space-page-heading h1,.space-quick-head h2,.space-section-title h2,
+.space-panel-top h2,.practice-tile h3,.reflection-card h3,
+.relationship-card h3,.library-card h3,.space-feature-card h3,
+.landing h1,.landing h2,.landing h3,.conversation-title h1{
+  color:var(--mono-white)!important;
+}
+.space-page-heading p,.space-feature-card p,.feature-card p,
+.landing p,.hero-lead,.conversation-title p,.auth-notice{
+  color:var(--mono-muted)!important;
+}
+
+/* One accent: muted blue-grey */
+.primary-cta,.offer-cta,.nav-login,.auth-submit,.space-open-chat,
+.space-welcome-cta,.apheya-primary-action,.space-chat-link,.space-primary,
+.new-chat,.composer button,.conversation-starter:hover{
+  background:var(--mono-accent)!important;
+  border:1px solid var(--mono-accent)!important;
+  color:var(--mono-accent-ink)!important;
+}
+.primary-cta:hover,.offer-cta:hover,.nav-login:hover,.auth-submit:hover,
+.space-open-chat:hover,.apheya-primary-action:hover,.space-chat-link:hover,
+.space-primary:hover,.new-chat:hover,.composer button:hover{
+  background:#a7bac8!important;color:#080b0e!important;
+}
+.secondary-cta,.text-link,.space-secondary,.auth-switch,.auth-forgot{
+  color:var(--mono-accent)!important;
+}
+button:not(.primary-cta):not(.offer-cta):not(.auth-submit):not(.space-primary):not(.apheya-primary-action):not(.composer button){
+  border-color:var(--mono-line-strong);
+}
+button:hover{border-color:var(--mono-accent)!important}
+.chat-entry.active,.chat-entry:hover,.space-nav a.active{
+  background:#1a1a1a!important;border-color:var(--mono-line-strong)!important;
+}
+.chat-name,.message-author,.space-user,.space-user-data small{color:var(--mono-muted)!important}
+
+/* Chat — quiet, full-screen and distraction-free */
+.app-shell:before,.space-app:before,.space-app:after,body:before,
+.offer-ambient,.offer-orbit,.offer-spark,.art-glow,.art-orbit,
+.neural-sphere-aura,.closing-orb,.auth-atmosphere{
+  display:none!important;content:none!important;
+}
+.topbar{border-bottom:1px solid var(--mono-line)!important}
+.conversation-title{border-bottom:1px solid var(--mono-line)!important}
+.assistant-mark{background:#171717!important;border:1px solid var(--mono-line-strong)!important}
+.message-text{color:#e8e8e8!important}
+.user .message-text{background:#202020!important;border:1px solid #333!important;color:#fff!important}
+.composer{background:#111!important;border:1px solid #383838!important}
+.composer textarea{background:transparent!important;border:0!important}
+.composer-bottom,.disclaimer{color:var(--mono-subtle)!important}
+
+/* Landing — editorial typography and quiet geometry */
+.landing-nav{border-bottom:1px solid var(--mono-line)!important}
+.hero-art,.story-photo,.quiet-banner{
+  background:#111!important;border:1px solid var(--mono-line)!important;
+}
+.hero-photo,.story-photo img,.quiet-banner>img,.landing img{
+  filter:grayscale(1)!important;
+}
+.story-photo:after,.quiet-banner-shade{background:rgba(0,0,0,.45)!important}
+.photo-stories,.steps-section,.closing-section{background:#0b0b0b!important}
+.photo-stories-heading h2 em,.quiet-banner-copy h2 em,
+.landing em{color:var(--mono-accent)!important}
+.offer-copy,.hero-copy,.photo-stories-heading,.quiet-banner-copy{color:var(--mono-white)!important}
+.hero-note,.hello-note,.art-card,.floating-pill{background:#151515!important;border:1px solid var(--mono-line)!important}
+.art-card,.art-leaf,.art-orbit{box-shadow:none!important}
+.landing-footer{border-top:1px solid var(--mono-line)!important;background:#090909!important}
+
+/* Auth and forms */
+.auth-card{background:#111!important;border:1px solid var(--mono-line-strong)!important}
+.auth-mode-tabs,.auth-form,.google-auth{background:#151515!important;border-color:var(--mono-line)!important}
+.auth-submit{font-weight:700!important}
+.auth-trust,.auth-notice,.landing-disclaimer{color:var(--mono-muted)!important}
+
+/* All photographic assets become monochrome; preserve layout and content. */
+img,video{filter:grayscale(1)!important}
+.neural-sphere-stage{filter:none!important}
+.neural-sphere-canvas{filter:none!important}
+@media(max-width:760px){
+  .landing-nav,.topbar,.space-topbar{background:#090909!important}
+  .space-panel,.space-feature-card,.feature-card,.topic-row{border-radius:14px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
