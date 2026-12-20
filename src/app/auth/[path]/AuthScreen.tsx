@@ -33,6 +33,7 @@ export function AuthScreen({ path }: { path: string }) {
         setError(result.error.message || "Не получилось выполнить запрос. Проверь данные и попробуй ещё раз.");
         return;
       }
+      if (mode === "sign-up") await fetch("/api/subscription", { cache: "no-store" });
       router.push("/space");
       router.refresh();
     } catch (e) {
