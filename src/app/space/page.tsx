@@ -46,7 +46,7 @@ export default function SpacePage(){
    <div className={"apheya-home-orb "+(todayMood?"has-mood":"")} aria-label="Нейросфера АФЕИ"><span className="apheya-orb-halo"/><Image src="/ai-orb.svg" alt="" width={190} height={190} priority/><small>APHEYA · INNER SPACE</small></div>
   </section>
   <section className="apheya-today-strip" aria-label="Коротко о сегодняшнем дне">
-   <Link href="/space/mood" className="apheya-today-item"><span>ТВОЁ СОСТОЯНИЕ</span><strong>{todayMood?todayMood.value+" "+(todayMood.label||""):"Пока не отмечено"}</strong><small>{todayMood?.note||"Как ты себя чувствуешь?"}</small></Link>
+   <Link href="/space/mood" className="apheya-today-item"><span>ТВОЁ СОСТОЯНИЕ</span><strong>{todayMood?(todayMood.label||"Отмечено"):"Пока не отмечено"}</strong><small>{todayMood?.note||"Как ты себя чувствуешь?"}</small></Link>
    <Link href="/space/day" className="apheya-today-item"><span>ТВОЙ ДЕНЬ</span><strong>{todayPlan.tasks.length?completed+" из "+todayPlan.tasks.length+" шагов":"Без спешки"}</strong><small>{todayPlan.tasks.length?"Ты отмечаешь свой темп":"Можно добавить один посильный шаг"}</small></Link>
    <Link href="/space/progress" className="apheya-today-item"><span>ТВОЙ ОРИЕНТИР</span><strong>{firstGoal?.text||"То, что важно тебе"}</strong><small>{firstGoal?"Один небольшой шаг уже имеет значение":"Выбери цель, когда будешь готов"}</small></Link>
   </section>
