@@ -51,14 +51,14 @@ export function SpaceShell({active,eyebrow,title,description,children,storageSta
   },[session]);
   const pageFeature:Record<string,string>={overview:"overview",mood:"moods",journal:"journal",practices:"practices",progress:"progress",self:"self",relationships:"relationships",day:"day",materials:"materials",memory:"memory"};
   const required=pageFeature[active]||"";
-  const allowed=active==="profile"||subscription?.effectivePlan==="ultimatum"||(subscription?.effectivePlan==="pro"&&["moods","journal","practices","day"].includes(required));
+  const allowed=active==="profile"||subscription?.effectivePlan==="ultimatum"||(subscription?.effectivePlan==="pro"&&["overview","moods","journal","practices","day"].includes(required));
   if(isPending||!session) return <main className="auth-loading"><Image src="/ai-orb.svg" width={52} height={52} alt=""/><p>{isPending?"Открываем твоё пространство…":"Перенаправляем на страницу входа…"}</p></main>;
   return <main className="space-app">
     <aside className="space-rail">
       <Link href="/space" className="space-logo"><Image src="/ai-orb.svg" width={36} height={36} alt=""/><span>АФЕЯ <b>APHEYA</b></span></Link>
       <div className="space-rail-label">ТВОЁ ПРОСТРАНСТВО</div>
       <nav className="space-nav">{items.map(item=><Link key={item.key} href={item.href} className={active===item.key?"active":""}><Icon name={item.icon}/><span>{item.label}</span>{active===item.key&&<i/>}</Link>)}</nav>
-      <div className="space-rail-bottom"><Link href="/space/profile" className="space-user-profile" aria-label="Открыть профиль"><div className="space-user-avatar">{(session.user.name||session.user.email||"A").slice(0,1).toUpperCase()}</div><div className="space-user-data"><b>{session.user.name||"Мой аккаунт"}</b><small>{session.user.email}</small></div></Link><button title="Выйти" onClick={()=>authClient.signOut().then(()=>router.replace("/auth/sign-in"))}>↗</button></div>
+      <div className="space-rail-bottom"><Link href="/space/subscription" className="space-plan-link">Тарифы <span>↗</span></Link><Link href="/space/profile" className="space-user-profile" aria-label="Открыть профиль"><div className="space-user-avatar">{(session.user.name||session.user.email||"A").slice(0,1).toUpperCase()}</div><div className="space-user-data"><b>{session.user.name||"Мой аккаунт"}</b><small>{session.user.email}</small></div></Link><button title="Выйти" onClick={()=>authClient.signOut().then(()=>router.replace("/auth/sign-in"))}>↗</button></div>
     </aside>
     <section className="space-main">
       <header className="space-header"><div className="space-mobile-brand"><Image src="/ai-orb.svg" width={28} height={28} alt=""/> <span>АФЕЯ <small>APHEYA</small></span></div><span className="space-header-note">ТВОЁ ЛИЧНОЕ ПРОСТРАНСТВО</span><Link href="/" className="space-home-link"><Icon name="home"/> <span>На главную</span></Link><span className={"space-sync-status "+storageStatus}>{storageStatus==="synced"?"Сохранено в облаке":storageStatus==="local"?"Локально · нет связи":"Синхронизация…"}</span><Link href="/chat" className="space-open-chat">Открыть чат <span>↗</span></Link></header>
