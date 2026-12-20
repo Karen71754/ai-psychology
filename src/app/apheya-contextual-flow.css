@@ -1,6 +1,6 @@
 /* APHEYA — Contextual Flow interaction layer
    Presentation-only: no storage keys, schemas, plan rules or feature logic are changed. */
-.space-app[data-space-active] .space-page-content{
+:is(.space-app,.apheya-feature-world)[data-space-active] .space-page-content{
   --flow-line:rgba(177,197,211,.2);
   --flow-line-strong:rgba(177,197,211,.48);
   --flow-surface:rgba(255,255,255,.025);
@@ -8,175 +8,175 @@
   --flow-ink:#edf2f5;
   --flow-muted:#9ba8b2;
 }
-.space-app[data-space-active] .space-page-content :is(button,[role="button"],input,select,textarea){
+:is(.space-app,.apheya-feature-world)[data-space-active] .space-page-content :is(button,[role="button"],input,select,textarea){
   -webkit-tap-highlight-color:transparent;
 }
-.space-app[data-space-active] .space-page-content :is(button,[role="button"]):focus-visible,
-.space-app[data-space-active] .space-page-content :is(input,select,textarea):focus-visible{
+:is(.space-app,.apheya-feature-world)[data-space-active] .space-page-content :is(button,[role="button"]):focus-visible,
+:is(.space-app,.apheya-feature-world)[data-space-active] .space-page-content :is(input,select,textarea):focus-visible{
   outline:2px solid rgba(177,201,218,.82);
   outline-offset:3px;
 }
-.space-app[data-space-active] .space-page-content :is(button,[role="button"]){
+:is(.space-app,.apheya-feature-world)[data-space-active] .space-page-content :is(button,[role="button"]){
   transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease,box-shadow .2s ease;
 }
-.space-app[data-space-active] .space-page-content :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea){
+:is(.space-app,.apheya-feature-world)[data-space-active] .space-page-content :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea){
   min-height:48px;border:1px solid var(--flow-line);border-radius:13px;
   background:rgba(255,255,255,.025);color:var(--flow-ink);
   font:500 14px/1.55 "Onest",sans-serif;
 }
-.space-app[data-space-active] .space-page-content :is(input,textarea)::placeholder{color:#7f8c96}
-.space-app[data-space-active] .space-page-content select{
+:is(.space-app,.apheya-feature-world)[data-space-active] .space-page-content :is(input,textarea)::placeholder{color:#7f8c96}
+:is(.space-app,.apheya-feature-world)[data-space-active] .space-page-content select{
   appearance:none;padding:12px 42px 12px 15px;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23b5c7d4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:right 15px center;
 }
-.space-app[data-space-active] .space-page-content :is(input,select,textarea):focus{
+:is(.space-app,.apheya-feature-world)[data-space-active] .space-page-content :is(input,select,textarea):focus{
   border-color:var(--flow-line-strong);background:rgba(145,167,184,.055);
   box-shadow:0 0 0 3px rgba(145,167,184,.08);
 }
-.space-app[data-space-active] .space-page-content input[type="checkbox"]{
+:is(.space-app,.apheya-feature-world)[data-space-active] .space-page-content input[type="checkbox"]{
   width:19px;height:19px;accent-color:#b5c7d4;cursor:pointer;
 }
-.space-app[data-space-active] .space-page-content input[type="range"]{accent-color:#b5c7d4;min-height:0}
-.space-app[data-space-active] .space-page-content :is(.space-panel,.practice-tile,.journal-card,.relationship-card,.reflection-card,.library-card,.growth-goal-card){
+:is(.space-app,.apheya-feature-world)[data-space-active] .space-page-content input[type="range"]{accent-color:#b5c7d4;min-height:0}
+:is(.space-app,.apheya-feature-world)[data-space-active] .space-page-content :is(.space-panel,.practice-tile,.journal-card,.relationship-card,.reflection-card,.library-card,.growth-goal-card){
   border-color:var(--flow-line);
 }
 
 /* One clear action at a time: forms read as a short sequence, not a control dump. */
-.space-app[data-space-active="progress"] .growth-goal-form{
+:is(.space-app,.apheya-feature-world)[data-space-active="progress"] .growth-goal-form{
   display:grid;grid-template-columns:minmax(0,1.5fr) minmax(210px,.8fr) auto;
   align-items:center;gap:12px;padding:18px;border:1px solid var(--flow-line);
   border-radius:17px;background:rgba(255,255,255,.018);
 }
-.space-app[data-space-active="progress"] .growth-goal-form :is(input,select){width:100%;min-width:0}
-.space-app[data-space-active="progress"] .growth-goal-form button,
-.space-app[data-space-active="progress"] .growth-step-form button,
-.space-app[data-space-active="day"] .day-add-form button{
+:is(.space-app,.apheya-feature-world)[data-space-active="progress"] .growth-goal-form :is(input,select){width:100%;min-width:0}
+:is(.space-app,.apheya-feature-world)[data-space-active="progress"] .growth-goal-form button,
+:is(.space-app,.apheya-feature-world)[data-space-active="progress"] .growth-step-form button,
+:is(.space-app,.apheya-feature-world)[data-space-active="day"] .day-add-form button{
   min-height:48px;padding:0 18px;border:1px solid rgba(190,211,225,.42);
   border-radius:12px;background:#d9e2e8;color:#12181d;font:650 13px "Onest",sans-serif;
 }
-.space-app[data-space-active="progress"] .growth-step-form{
+:is(.space-app,.apheya-feature-world)[data-space-active="progress"] .growth-step-form{
   display:flex;gap:10px;align-items:center;margin-top:15px;padding-top:14px;
   border-top:1px solid rgba(177,197,211,.1);
 }
-.space-app[data-space-active="progress"] .growth-step-form input{flex:1;min-width:0}
-.space-app[data-space-active="progress"] .growth-step-list label{
+:is(.space-app,.apheya-feature-world)[data-space-active="progress"] .growth-step-form input{flex:1;min-width:0}
+:is(.space-app,.apheya-feature-world)[data-space-active="progress"] .growth-step-list label{
   min-height:48px;padding:10px 12px;border:1px solid rgba(177,197,211,.12);
   border-radius:11px;background:rgba(255,255,255,.018);
 }
-.space-app[data-space-active="day"] .day-add-form{
+:is(.space-app,.apheya-feature-world)[data-space-active="day"] .day-add-form{
   display:grid;grid-template-columns:minmax(0,1fr) auto;gap:11px;
   padding:15px;border:1px solid var(--flow-line);border-radius:16px;background:rgba(255,255,255,.018);
 }
-.space-app[data-space-active="day"] .day-task{
+:is(.space-app,.apheya-feature-world)[data-space-active="day"] .day-task{
   min-height:58px;padding:12px 14px;border:1px solid rgba(177,197,211,.14);
   border-radius:13px;background:rgba(255,255,255,.018);
 }
-.space-app[data-space-active="day"] .day-task.done{opacity:.65}
-.space-app[data-space-active="day"] .day-reflection{margin-top:16px}
+:is(.space-app,.apheya-feature-world)[data-space-active="day"] .day-task.done{opacity:.65}
+:is(.space-app,.apheya-feature-world)[data-space-active="day"] .day-reflection{margin-top:16px}
 
 /* Mood: state first, optional context second, save last. Legacy stored values stay intact. */
-.space-app[data-space-active="mood"] .mood-panel{display:flex;flex-direction:column;gap:0}
-.space-app[data-space-active="mood"] .mood-choice-grid{order:1}
-.space-app[data-space-active="mood"] .mood-intensity{order:2}
-.space-app[data-space-active="mood"] .mood-reasons{order:3}
-.space-app[data-space-active="mood"] .space-input-row{order:4}
-.space-app[data-space-active="mood"] .mood-save-row{order:5}
-.space-app[data-space-active="mood"] .mood-choice-grid button{
+:is(.space-app,.apheya-feature-world)[data-space-active="mood"] .mood-panel{display:flex;flex-direction:column;gap:0}
+:is(.space-app,.apheya-feature-world)[data-space-active="mood"] .mood-choice-grid{order:1}
+:is(.space-app,.apheya-feature-world)[data-space-active="mood"] .mood-intensity{order:2}
+:is(.space-app,.apheya-feature-world)[data-space-active="mood"] .mood-reasons{order:3}
+:is(.space-app,.apheya-feature-world)[data-space-active="mood"] .space-input-row{order:4}
+:is(.space-app,.apheya-feature-world)[data-space-active="mood"] .mood-save-row{order:5}
+:is(.space-app,.apheya-feature-world)[data-space-active="mood"] .mood-choice-grid button{
   min-height:144px;border-radius:17px;align-items:flex-start;text-align:left;
 }
-.space-app[data-space-active="mood"] .mood-choice-grid button.selected{
+:is(.space-app,.apheya-feature-world)[data-space-active="mood"] .mood-choice-grid button.selected{
   border-color:rgba(190,213,228,.72);background:linear-gradient(145deg,rgba(145,167,184,.15),rgba(255,255,255,.018));
   box-shadow:inset 0 0 0 1px rgba(190,213,228,.1),0 12px 30px rgba(0,0,0,.14);
 }
-.space-app[data-space-active="mood"] .mood-intensity,
-.space-app[data-space-active="mood"] .mood-reasons,
-.space-app[data-space-active="mood"] .space-input-row{
+:is(.space-app,.apheya-feature-world)[data-space-active="mood"] .mood-intensity,
+:is(.space-app,.apheya-feature-world)[data-space-active="mood"] .mood-reasons,
+:is(.space-app,.apheya-feature-world)[data-space-active="mood"] .space-input-row{
   margin-top:14px;padding:18px;border:1px solid rgba(177,197,211,.14);
   border-radius:15px;background:rgba(255,255,255,.016);
 }
-.space-app[data-space-active="mood"] .mood-reasons button{
+:is(.space-app,.apheya-feature-world)[data-space-active="mood"] .mood-reasons button{
   min-height:42px;border-radius:999px;padding:0 15px;
 }
-.space-app[data-space-active="mood"] .mood-save-row{
+:is(.space-app,.apheya-feature-world)[data-space-active="mood"] .mood-save-row{
   margin-top:16px;padding-top:16px;border-top:1px solid rgba(177,197,211,.13);
 }
 
 /* Topic and filter choices become calm, tactile controls. */
-.space-app[data-space-active="relationships"] .relationship-scale{
+:is(.space-app,.apheya-feature-world)[data-space-active="relationships"] .relationship-scale{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
 }
-.space-app[data-space-active="relationships"] .relationship-scale button{
+:is(.space-app,.apheya-feature-world)[data-space-active="relationships"] .relationship-scale button{
   min-height:68px;padding:14px 17px;text-align:left;border:1px solid var(--flow-line);
   border-radius:14px;background:var(--flow-surface);color:#cbd5dc;font:500 14px "Onest",sans-serif;
 }
-.space-app[data-space-active="relationships"] .relationship-scale button.selected{
+:is(.space-app,.apheya-feature-world)[data-space-active="relationships"] .relationship-scale button.selected{
   border-color:var(--flow-line-strong);background:var(--flow-surface-active);color:#f0f4f7;
   box-shadow:inset 0 0 0 1px rgba(177,201,218,.1);
 }
-.space-app[data-space-active="practices"] .practice-filter-row,
-.space-app[data-space-active="materials"] .library-controls>div{
+:is(.space-app,.apheya-feature-world)[data-space-active="practices"] .practice-filter-row,
+:is(.space-app,.apheya-feature-world)[data-space-active="materials"] .library-controls>div{
   display:flex;gap:8px;flex-wrap:wrap;
 }
-.space-app[data-space-active="practices"] .practice-filter-row button,
-.space-app[data-space-active="materials"] .library-controls>div button,
-.space-app[data-space-active="journal"] .journal-tools button{
+:is(.space-app,.apheya-feature-world)[data-space-active="practices"] .practice-filter-row button,
+:is(.space-app,.apheya-feature-world)[data-space-active="materials"] .library-controls>div button,
+:is(.space-app,.apheya-feature-world)[data-space-active="journal"] .journal-tools button{
   min-height:42px;padding:0 15px;border:1px solid var(--flow-line);
   border-radius:999px;background:var(--flow-surface);color:#aebbc4;font:500 12px "Onest",sans-serif;
 }
-.space-app[data-space-active="practices"] .practice-filter-row button.active,
-.space-app[data-space-active="materials"] .library-controls>div button.active,
-.space-app[data-space-active="journal"] .journal-tools button.selected{
+:is(.space-app,.apheya-feature-world)[data-space-active="practices"] .practice-filter-row button.active,
+:is(.space-app,.apheya-feature-world)[data-space-active="materials"] .library-controls>div button.active,
+:is(.space-app,.apheya-feature-world)[data-space-active="journal"] .journal-tools button.selected{
   border-color:var(--flow-line-strong);background:var(--flow-surface-active);color:#f0f4f7;
 }
-.space-app[data-space-active="practices"] .practice-filter-row button:hover,
-.space-app[data-space-active="materials"] .library-controls>div button:hover,
-.space-app[data-space-active="journal"] .journal-tools button:hover{border-color:var(--flow-line-strong);color:#fff}
-.space-app[data-space-active="journal"] .journal-extra-row{
+:is(.space-app,.apheya-feature-world)[data-space-active="practices"] .practice-filter-row button:hover,
+:is(.space-app,.apheya-feature-world)[data-space-active="materials"] .library-controls>div button:hover,
+:is(.space-app,.apheya-feature-world)[data-space-active="journal"] .journal-tools button:hover{border-color:var(--flow-line-strong);color:#fff}
+:is(.space-app,.apheya-feature-world)[data-space-active="journal"] .journal-extra-row{
   display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px;
 }
-.space-app[data-space-active="journal"] .journal-extra-row label:first-child{
+:is(.space-app,.apheya-feature-world)[data-space-active="journal"] .journal-extra-row label:first-child{
   display:flex;align-items:center;gap:12px;color:#aebbc4;font-size:12px;
 }
-.space-app[data-space-active="journal"] .journal-extra-row select{min-width:170px}
-.space-app[data-space-active="journal"] .journal-attach{
+:is(.space-app,.apheya-feature-world)[data-space-active="journal"] .journal-extra-row select{min-width:170px}
+:is(.space-app,.apheya-feature-world)[data-space-active="journal"] .journal-attach{
   min-height:46px;display:inline-flex;align-items:center;padding:0 15px;
   border:1px solid var(--flow-line);border-radius:12px;background:var(--flow-surface);color:#c7d2da;
 }
 
 /* Self-reflection and relationship prompts feel like separate writing spaces. */
-.space-app[data-space-active="self"] .reflection-card,
-.space-app[data-space-active="relationships"] .relationship-card{
+:is(.space-app,.apheya-feature-world)[data-space-active="self"] .reflection-card,
+:is(.space-app,.apheya-feature-world)[data-space-active="relationships"] .relationship-card{
   padding:clamp(20px,2.4vw,30px);background:linear-gradient(145deg,rgba(145,167,184,.045),transparent 70%),rgba(255,255,255,.012);
 }
-.space-app[data-space-active="self"] .reflection-card textarea,
-.space-app[data-space-active="relationships"] .relationship-card textarea{min-height:170px;margin-top:14px}
-.space-app[data-space-active="memory"] .memory-field textarea{min-height:116px}
-.space-app[data-space-active="memory"] .memory-toggle{
+:is(.space-app,.apheya-feature-world)[data-space-active="self"] .reflection-card textarea,
+:is(.space-app,.apheya-feature-world)[data-space-active="relationships"] .relationship-card textarea{min-height:170px;margin-top:14px}
+:is(.space-app,.apheya-feature-world)[data-space-active="memory"] .memory-field textarea{min-height:116px}
+:is(.space-app,.apheya-feature-world)[data-space-active="memory"] .memory-toggle{
   padding:17px 19px;border:1px solid var(--flow-line);border-radius:15px;background:var(--flow-surface);
 }
 
 /* Plan selection: a clear comparison, then a focused explanation of the chosen tier. */
-.space-app[data-space-active="profile"] .subscription-plan-card{
+:is(.space-app,.apheya-feature-world)[data-space-active="profile"] .subscription-plan-card{
   position:relative;transition:border-color .22s ease,background .22s ease,transform .22s ease;
 }
-.space-app[data-space-active="profile"] .subscription-plan-card.selected{
+:is(.space-app,.apheya-feature-world)[data-space-active="profile"] .subscription-plan-card.selected{
   border-color:rgba(190,213,228,.58);
   background:linear-gradient(145deg,rgba(145,167,184,.1),transparent 65%),#101417;
   box-shadow:inset 0 0 0 1px rgba(190,213,228,.1),0 16px 38px rgba(0,0,0,.14);
 }
-.space-app[data-space-active="profile"] .subscription-plan-card button{
+:is(.space-app,.apheya-feature-world)[data-space-active="profile"] .subscription-plan-card button{
   min-height:44px;padding:0 14px;border:1px solid var(--flow-line);
   border-radius:11px;background:rgba(255,255,255,.035);color:#dce5eb;
 }
-.space-app[data-space-active="profile"] .subscription-plan-card.selected button{
+:is(.space-app,.apheya-feature-world)[data-space-active="profile"] .subscription-plan-card.selected button{
   border-color:var(--flow-line-strong);background:rgba(145,167,184,.13);
 }
-.space-app[data-space-active="profile"] .subscription-preview{
+:is(.space-app,.apheya-feature-world)[data-space-active="profile"] .subscription-preview{
   border:1px solid var(--flow-line);border-radius:20px;
   background:linear-gradient(145deg,rgba(145,167,184,.07),transparent 65%),rgba(255,255,255,.012);
 }
-.space-app[data-space-active="profile"] .apheya-motion-setting{
+:is(.space-app,.apheya-feature-world)[data-space-active="profile"] .apheya-motion-setting{
   border:1px solid var(--flow-line);border-radius:15px;background:var(--flow-surface);
 }
 
@@ -217,30 +217,30 @@
 .app-shell[data-chat-world="true"] .chat-mode-flow small{margin-top:5px;color:#96a3ad;font:400 10px/1.45 "Onest",sans-serif}
 
 @media(max-width:760px){
-  .space-app[data-space-active="progress"] .growth-goal-form{grid-template-columns:1fr;padding:13px}
-  .space-app[data-space-active="progress"] .growth-goal-form button,
-  .space-app[data-space-active="day"] .day-add-form button{width:100%}
-  .space-app[data-space-active="day"] .day-add-form{grid-template-columns:1fr;padding:12px}
-  .space-app[data-space-active="relationships"] .relationship-scale{grid-template-columns:1fr}
-  .space-app[data-space-active="mood"] .mood-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .space-app[data-space-active="mood"] .mood-choice-grid button{min-height:122px}
-  .space-app[data-space-active="mood"] .mood-choice-grid button:last-child{grid-column:1/-1}
-  .space-app[data-space-active="journal"] .journal-extra-row{align-items:stretch;flex-direction:column}
-  .space-app[data-space-active="journal"] .journal-extra-row label:first-child{justify-content:space-between}
-  .space-app[data-space-active="journal"] .journal-extra-row select{flex:1;min-width:0}
+  :is(.space-app,.apheya-feature-world)[data-space-active="progress"] .growth-goal-form{grid-template-columns:1fr;padding:13px}
+  :is(.space-app,.apheya-feature-world)[data-space-active="progress"] .growth-goal-form button,
+  :is(.space-app,.apheya-feature-world)[data-space-active="day"] .day-add-form button{width:100%}
+  :is(.space-app,.apheya-feature-world)[data-space-active="day"] .day-add-form{grid-template-columns:1fr;padding:12px}
+  :is(.space-app,.apheya-feature-world)[data-space-active="relationships"] .relationship-scale{grid-template-columns:1fr}
+  :is(.space-app,.apheya-feature-world)[data-space-active="mood"] .mood-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  :is(.space-app,.apheya-feature-world)[data-space-active="mood"] .mood-choice-grid button{min-height:122px}
+  :is(.space-app,.apheya-feature-world)[data-space-active="mood"] .mood-choice-grid button:last-child{grid-column:1/-1}
+  :is(.space-app,.apheya-feature-world)[data-space-active="journal"] .journal-extra-row{align-items:stretch;flex-direction:column}
+  :is(.space-app,.apheya-feature-world)[data-space-active="journal"] .journal-extra-row label:first-child{justify-content:space-between}
+  :is(.space-app,.apheya-feature-world)[data-space-active="journal"] .journal-extra-row select{flex:1;min-width:0}
   .app-shell[data-chat-world="true"] .conversation-title{flex-wrap:wrap}
   .app-shell[data-chat-world="true"] .chat-mode-current{width:100%;margin:12px 0 0}
   .app-shell[data-chat-world="true"] .chat-mode-flow{grid-template-columns:repeat(2,minmax(0,1fr));padding:9px}
   .app-shell[data-chat-world="true"] .chat-mode-flow button{min-height:76px}
 }
 @media(max-width:420px){
-  .space-app[data-space-active="practices"] .practice-filter-row{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
-  .space-app[data-space-active="practices"] .practice-filter-row button{flex:0 0 auto}
+  :is(.space-app,.apheya-feature-world)[data-space-active="practices"] .practice-filter-row{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
+  :is(.space-app,.apheya-feature-world)[data-space-active="practices"] .practice-filter-row button{flex:0 0 auto}
 }
 @media(prefers-reduced-motion:reduce){
-  .space-app[data-space-active] .space-page-content *,
-  .space-app[data-space-active] .space-page-content *:before,
-  .space-app[data-space-active] .space-page-content *:after,
+  :is(.space-app,.apheya-feature-world)[data-space-active] .space-page-content *,
+  :is(.space-app,.apheya-feature-world)[data-space-active] .space-page-content *:before,
+  :is(.space-app,.apheya-feature-world)[data-space-active] .space-page-content *:after,
   .app-shell[data-chat-world="true"] *{
     animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important;
   }
