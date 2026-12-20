@@ -133,7 +133,6 @@ export default function Home() {
     {mobileOpen&&<button className="mobile-scrim" aria-label="Закрыть меню" onClick={()=>setMobileOpen(false)}/>}
     <aside className={`sidebar ${mobileOpen?"sidebar-open":""}`}>
       <div className="sidebar-head"><a className="brand" href="#top"><Image src="/ai-orb.svg" width={36} height={36} alt=""/><span className="brand-lockup"><b>АФЕЯ</b><small>APHEYA</small></span></a><button className="icon-btn mobile-close" onClick={()=>setMobileOpen(false)} aria-label="Закрыть меню"><Icon name="close"/></button></div>
-      <a className="new-chat space-nav-link" href="/space"><span className="space-nav-symbol">⌂</span> Моё пространство</a>
       <button className="new-chat" onClick={newChat}><Icon name="plus"/> Новый чат <kbd>Ctrl K</kbd></button>
       <label className="search-box"><Icon name="search"/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Поиск по чатам" aria-label="Поиск по чатам"/></label>
       <button className={`archive-toggle ${archivedView?"selected":""}`} onClick={()=>setArchivedView(v=>!v)}>{archivedView?"← Все чаты":<><Icon name="archive"/> Архив</>}</button>
@@ -147,7 +146,7 @@ export default function Home() {
       <div className="sidebar-footer"><span className={"chat-cloud-status "+chatStorageStatus}>{chatStorageStatus==="synced"?"Синхронизировано":chatStorageStatus==="local"?"Локально":"Синхронизация…"}</span><div className="user-chip"><span className="user-avatar">{(session.user.name||session.user.email||"A").slice(0,1).toUpperCase()}</span><span className="user-meta"><b>{session.user.name||"Мой аккаунт"}</b><small>{session.user.email}</small></span><button className="logout" title="Выйти" aria-label="Выйти" onClick={()=>authClient.signOut().then(()=>router.replace("/auth/sign-in"))}><Icon name="logout"/></button></div></div>
     </aside>
     <section className="main" id="top">
-      <header className="topbar"><button className="icon-btn mobile-open" onClick={()=>setMobileOpen(true)} aria-label="Открыть меню"><Icon name="menu"/></button><div className="top-brand"><Image src="/ai-orb.svg" width={28} height={28} alt=""/><span>Тихое место для важных мыслей</span></div><div className="top-actions"><span className="online-dot"/> На связи <button className="top-new" onClick={newChat}>＋ Новый чат</button></div></header>
+      <header className="topbar"><button className="icon-btn mobile-open" onClick={()=>setMobileOpen(true)} aria-label="Открыть историю чатов"><Icon name="menu"/></button><div className="top-brand"><Image src="/ai-orb.svg" width={28} height={28} alt=""/><span>Тихое место для важных мыслей</span></div><div className="top-actions"><span className="online-dot"/> На связи <button className="top-new" onClick={newChat}>＋ Новый чат</button><Link href="/space" className="chat-exit-link" aria-label="Выйти из чата и вернуться к выбору функций"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg><span>Выйти</span></Link></div></header>
       <div className={`conversation ${messages.length <= 1 ? "conversation-empty" : ""}`}>
         <div className="conversation-title"><div className="assistant-mark"><Image src="/ai-orb.svg" width={32} height={32} alt="АФЕЯ"/></div><div><h1>{active?.title==="Новый чат"?"Рад, что ты здесь":active?.title}</h1><p>АФЕЯ <span>·</span> пространство без осуждения</p></div><div className="chat-mode-current"><span>ПОДХОД К РАЗГОВОРУ</span><b>{chatModes.find(mode=>mode.id===chatMode)?.label || "Разобраться"}</b><button type="button" onClick={()=>setModePickerOpen(v=>!v)} aria-expanded={modePickerOpen}>{modePickerOpen?"Скрыть":"Изменить"}</button></div></div>
         {messages.length <= 1 && <section className="conversation-starters" aria-label="С чего начать разговор"><div className="conversation-starters-heading"><span>МОЖНО НАЧАТЬ ТАК</span><p>Выбери направление — АФЕЯ подстроит разговор под тебя.</p></div><div className="conversation-starters-grid">{conversationStarters.map((item) => <button type="button" className={"conversation-starter " + (chatMode===item.mode?"selected":"")} key={item.title} aria-pressed={chatMode===item.mode} onClick={() => { setChatMode(item.mode); setInput(current => current.trim() ? current : item.prompt); }}><span>{item.title}</span><small>{item.description}</small><b aria-hidden="true">↗</b></button>)}</div></section>}
@@ -157,11 +156,5 @@ export default function Home() {
         <div className="composer-area"><form className="composer" onSubmit={send}><textarea value={input} onChange={e=>setInput(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();e.currentTarget.form?.requestSubmit();}}} placeholder="Расскажи, что у тебя на душе…" rows={1} maxLength={6000} aria-label="Сообщение"/>{loading?<button type="button" className="stop-btn" onClick={stop} aria-label="Остановить ответ">■</button>:<button type="submit" disabled={!input.trim()} aria-label="Отправить">↑</button>}</form><div className="composer-bottom"><span>Enter — отправить · Shift + Enter — новая строка</span><span>{input.length}/6000</span></div><p className="disclaimer">АФЕЯ — ИИ-помощник для эмоциональной поддержки и саморефлексии, не замена профессиональной помощи.</p></div>
       </div>
     </section>
-    <nav className="chat-mobile-nav" aria-label="Основная навигация">
-      <Link href="/space"><Icon name="home"/><span>Главная</span></Link>
-      <Link href="/chat" className="active" aria-current="page"><Icon name="message"/><span>Чат</span></Link>
-      <Link href="/space/practices"><Icon name="spark"/><span>Практики</span></Link>
-      <Link href="/space/profile"><Icon name="grid"/><span>Профиль</span></Link>
-    </nav>
   </main>;
 }
