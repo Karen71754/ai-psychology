@@ -105,25 +105,17 @@ export function NeuralSphere() {
         };
       });
 
-      const halo = ctx.createRadialGradient(centerX, centerY, radius * 0.08, centerX, centerY, radius * 1.28);
-      halo.addColorStop(0, "rgba(45,133,255,0.19)");
-      halo.addColorStop(0.52, "rgba(35,104,224,0.09)");
-      halo.addColorStop(1, "rgba(15,35,80,0)");
-      ctx.fillStyle = halo;
-      ctx.beginPath();
-      ctx.arc(centerX, centerY, radius * 1.28, 0, Math.PI * 2);
-      ctx.fill();
 
       ctx.save();
       ctx.translate(centerX, centerY);
       ctx.rotate(-0.34 + pointerX * 0.35);
-      ctx.strokeStyle = "rgba(104,174,255,0.22)";
+      ctx.strokeStyle = "rgba(143,166,184,0.28)";
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.ellipse(0, 0, radius * 1.19, radius * 0.39, 0, 0, Math.PI * 2);
       ctx.stroke();
       ctx.rotate(0.92);
-      ctx.strokeStyle = "rgba(91,156,255,0.14)";
+      ctx.strokeStyle = "rgba(143,166,184,0.18)";
       ctx.beginPath();
       ctx.ellipse(0, 0, radius * 1.12, radius * 0.34, 0, 0, Math.PI * 2);
       ctx.stroke();
@@ -134,7 +126,7 @@ export function NeuralSphere() {
         const b = projected[to];
         const depth = (a.depth + b.depth) * 0.5;
         const alpha = Math.max(0.035, (depth + 1.15) * 0.105) * (1 - distance * 1.7);
-        ctx.strokeStyle = `rgba(91,165,255,${alpha})`;
+        ctx.strokeStyle = `rgba(190,198,205,${alpha})`;
         ctx.lineWidth = 0.55 + (depth + 1) * 0.28;
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
@@ -147,22 +139,14 @@ export function NeuralSphere() {
         const front = (point.depth + 1) / 2;
         const dot = 0.85 + front * 1.35;
         ctx.beginPath();
-        ctx.fillStyle = `rgba(${Math.round(73 + front * 82)},${Math.round(145 + front * 80)},255,${0.28 + front * 0.72})`;
-        ctx.shadowColor = "rgba(60,145,255,0.9)";
-        ctx.shadowBlur = 3 + front * 11;
+        ctx.fillStyle = `rgba(${Math.round(174 + front * 81)},${Math.round(181 + front * 74)},${Math.round(188 + front * 67)},${0.32 + front * 0.68})`;
+        ctx.shadowColor = "transparent";
+        ctx.shadowBlur = 0;
         ctx.arc(point.x, point.y, dot, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.shadowBlur = 0;
 
-      const core = ctx.createRadialGradient(centerX - radius * 0.2, centerY - radius * 0.22, 1, centerX, centerY, radius * 0.78);
-      core.addColorStop(0, "rgba(118,190,255,0.12)");
-      core.addColorStop(0.62, "rgba(33,103,214,0.045)");
-      core.addColorStop(1, "rgba(8,19,43,0)");
-      ctx.fillStyle = core;
-      ctx.beginPath();
-      ctx.arc(centerX, centerY, radius * 0.78, 0, Math.PI * 2);
-      ctx.fill();
 
       if (!reducedMotion) {
         rotation += 0.0028;
