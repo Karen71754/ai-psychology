@@ -53,7 +53,7 @@ export function SpaceShell({active,eyebrow,title,description,children,storageSta
   const required=pageFeature[active]||"";
   const allowed=active==="profile"||subscription?.effectivePlan==="ultimatum"||(subscription?.effectivePlan==="pro"&&["overview","moods","journal","practices","day"].includes(required));
   if(isPending||!session) return <main className="auth-loading"><Image src="/ai-orb.svg" width={52} height={52} alt=""/><p>{isPending?"Открываем твоё пространство…":"Перенаправляем на страницу входа…"}</p></main>;
-  return <main className="space-app">
+  return <main className="space-app" data-space-active={active}>
     <aside className="space-rail">
       <Link href="/space" className="space-logo"><Image src="/ai-orb.svg" width={36} height={36} alt=""/><span>АФЕЯ <b>APHEYA</b></span></Link>
       <div className="space-rail-label">ТВОЁ ПРОСТРАНСТВО</div>
