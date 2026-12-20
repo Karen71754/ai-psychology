@@ -1,0 +1,34 @@
+
+/* APHEYA subscription access */
+.subscription-lock{max-width:760px;margin:42px auto;padding:clamp(28px,5vw,58px);border:1px solid var(--line,#30343a);background:var(--surface,#111);border-radius:24px}
+.subscription-lock-kicker,.subscription-plan-index,.subscription-discount>span{display:block;font-size:10px;letter-spacing:.18em;color:var(--muted,#9299a1);font-weight:700}
+.subscription-lock h2{font-family:"IBM Plex Serif",serif;font-size:clamp(30px,5vw,48px);font-weight:500;letter-spacing:-.04em;margin:18px 0 12px}
+.subscription-lock p,.subscription-status-panel p,.subscription-plan-card p,.subscription-preview p{color:var(--muted,#9299a1);line-height:1.7}
+.subscription-lock-meta{display:flex;justify-content:space-between;border-top:1px solid var(--line,#30343a);padding-top:18px;margin-top:26px;font-size:13px}
+.subscription-lock-button{display:inline-flex;gap:22px;align-items:center;margin-top:28px;padding:15px 20px;background:#e9edf0;color:#101214;border-radius:999px;text-decoration:none;font-weight:700;font-size:13px}
+.space-plan-link{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;margin:0 12px 12px;border:1px solid var(--line,#30343a);border-radius:12px;color:var(--text,#f2f2f2);text-decoration:none;font-size:12px}
+.subscription-status-panel{display:flex;justify-content:space-between;gap:24px;align-items:center;padding:28px;border:1px solid var(--line,#30343a);border-radius:20px;margin:26px 0}
+.subscription-status-panel h2{font-family:"IBM Plex Serif",serif;font-size:32px;font-weight:500;margin:10px 0 4px}
+.subscription-status-mark{font-size:11px;letter-spacing:.14em;padding:10px 13px;border:1px solid var(--line,#30343a);border-radius:999px;white-space:nowrap}
+.subscription-discount{display:grid;grid-template-columns:1fr auto;gap:4px 20px;align-items:center;padding:20px 24px;margin:18px 0 28px;border:1px solid #91a7b8;border-radius:16px}
+.subscription-discount strong{font-family:"IBM Plex Serif",serif;font-size:38px;font-weight:500;color:#91a7b8;grid-column:2;grid-row:1/3}
+.subscription-discount p{margin:0;color:var(--muted,#9299a1);font-size:13px;line-height:1.5}
+.subscription-plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.subscription-plan-card{display:flex;flex-direction:column;min-height:360px;padding:24px;border:1px solid var(--line,#30343a);border-radius:18px;background:var(--surface,#111)}
+.subscription-plan-card.selected{border-color:#91a7b8;box-shadow:inset 0 0 0 1px #91a7b8}
+.subscription-plan-card h3{font-family:"IBM Plex Serif",serif;font-size:34px;font-weight:500;margin:24px 0 4px}
+.subscription-plan-card ul,.subscription-preview ul{list-style:none;padding:0;margin:20px 0 24px;display:grid;gap:11px}
+.subscription-plan-card li,.subscription-preview li{font-size:13px;line-height:1.5;color:var(--text,#e8e8e8)}
+.subscription-plan-card li:before,.subscription-preview li:before{content:"—";color:#91a7b8;margin-right:9px}
+.subscription-plan-card button{margin-top:auto;padding:12px 14px;border:1px solid var(--line,#454b52);border-radius:999px;background:transparent;color:inherit;text-align:left;display:flex;justify-content:space-between;cursor:pointer}
+.subscription-current-label{margin-top:auto;font-size:11px;color:#91a7b8}
+.subscription-preview{display:grid;grid-template-columns:1fr 1fr;gap:10px 36px;margin-top:28px;padding:28px;border:1px solid var(--line,#30343a);border-radius:20px}
+.subscription-preview h2{font-family:"IBM Plex Serif",serif;font-size:clamp(26px,4vw,38px);font-weight:500;margin:10px 0}
+.subscription-preview ul{margin:4px 0}
+.subscription-preview-footer{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid var(--line,#30343a);padding-top:18px;margin-top:10px}
+.subscription-preview-footer span,.subscription-footnote{font-size:12px;color:var(--muted,#9299a1);line-height:1.6}
+.subscription-preview-footer button{padding:12px 16px;border:0;border-radius:999px;background:#30343a;color:#aab0b5;font-size:12px}
+.subscription-footnote{max-width:850px;margin:22px 0}
+.subscription-back-link{display:inline-block;color:var(--muted,#9299a1);font-size:13px;text-decoration:none;margin:8px 0 28px}
+@media(max-width:900px){.subscription-plan-grid{grid-template-columns:1fr}.subscription-plan-card{min-height:0}.subscription-preview{grid-template-columns:1fr}.subscription-preview-footer{grid-column:1;align-items:flex-start;flex-direction:column}}
+@media(max-width:600px){.subscription-status-panel{align-items:flex-start;flex-direction:column;padding:22px}.subscription-discount{padding:17px}.subscription-lock{margin:20px 0}.subscription-preview{padding:20px}.space-plan-link{margin:0 8px 10px}}
