@@ -54,7 +54,7 @@ export function SpaceShell({active,eyebrow,title,description,children,storageSta
   const allowed=active==="profile"||subscription?.effectivePlan==="ultimatum"||(subscription?.effectivePlan==="pro"&&["overview","moods","journal","practices","day"].includes(required));
   if(isPending||!session) return <main className="auth-loading"><Image src="/ai-orb.svg" width={52} height={52} alt=""/><p>{isPending?"Открываем твоё пространство…":"Перенаправляем на страницу входа…"}</p></main>;
   if(active!=="overview") return (
-    <main className="apheya-feature-world" data-feature-world={active}>
+    <main className="apheya-feature-world" data-feature-world={active} data-space-active={active}>
       <header className="apheya-feature-topbar">
         <Link href="/space" className="apheya-feature-back" aria-label="Выйти из раздела и вернуться к выбору функций">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg>
