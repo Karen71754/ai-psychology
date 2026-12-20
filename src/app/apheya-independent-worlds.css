@@ -243,3 +243,26 @@
 @media(prefers-reduced-motion:reduce){
   .apheya-feature-world[data-space-active] .apheya-feature-content *{animation:none!important;transition:none!important}
 }
+
+
+/* Overview cards share a clean rhythm instead of competing proportions. */
+.apheya-today-strip{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-template-rows:minmax(168px,1fr)!important;align-items:stretch!important;
+}
+.apheya-today-item,.apheya-today-item:first-child,.apheya-today-item:nth-child(2),.apheya-today-item:nth-child(3){
+  min-width:0!important;min-height:168px!important;height:100%!important;
+  grid-row:auto!important;grid-column:auto!important;align-self:stretch!important;
+}
+.apheya-tools-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important}
+.apheya-tools-list>a{height:100%!important;min-height:112px!important;min-width:0!important}
+.apheya-tools-list>a>span{min-width:0}
+@media(max-width:900px){
+  .apheya-today-strip{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:none!important}
+  .apheya-today-item,.apheya-today-item:first-child,.apheya-today-item:nth-child(2),.apheya-today-item:nth-child(3){min-height:150px!important}
+}
+@media(max-width:640px){
+  .apheya-today-strip{grid-template-columns:minmax(0,1fr)!important}
+  .apheya-today-item,.apheya-today-item:first-child,.apheya-today-item:nth-child(2),.apheya-today-item:nth-child(3){min-height:126px!important}
+  .apheya-tools-list{grid-template-columns:minmax(0,1fr)!important}
+}
