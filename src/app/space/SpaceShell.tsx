@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { ReactNode, useEffect } from "react";
+import { ReactNode, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth/client";
 import type { CloudStorageStatus } from "@/lib/use-cloud-storage";
@@ -40,7 +40,18 @@ function Icon({name}:{name:string}) {
 export function SpaceShell({active,eyebrow,title,description,children,storageStatus="loading"}:{active:string;eyebrow:string;title:string;description:string;children:ReactNode;storageStatus?:CloudStorageStatus}) {
   const router=useRouter();
   const {data:session,isPending}=authClient.useSession();
+  const [subscription,setSubscription]=useState<{effectivePlan:"free"|"pro"|"ultimatum";trialActive:boolean;trialEndsAt:string|null}|null>(null);
+  const [subscriptionLoading,setSubscriptionLoading]=useState(true);
   useEffect(()=>{if(!isPending&&!session)router.replace("/auth/sign-in")},[isPending,session,router]);
+  useEffect(()=>{
+    if(!session)return;
+    let active=true;
+    fetch("/api/subscription",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).then(data=>{if(active)setSubscription(data)}).catch(()=>{if(active)setSubscription({effectivePlan:"free",trialActive:false,trialEndsAt:null})}).finally(()=>{if(active)setSubscriptionLoading(false)});
+    return()=>{active=false};
+  },[session]);
+  const pageFeature:Record<string,string>={overview:"overview",mood:"moods",journal:"journal",practices:"practices",progress:"progress",self:"self",relationships:"relationships",day:"day",materials:"materials",memory:"memory"};
+  const required=pageFeature[active]||"";
+  const allowed=active==="profile"||subscription?.effectivePlan==="ultimatum"||(subscription?.effectivePlan==="pro"&&["moods","journal","practices","day"].includes(required));
   if(isPending||!session) return <main className="auth-loading"><Image src="/ai-orb.svg" width={52} height={52} alt=""/><p>{isPending?"Открываем твоё пространство…":"Перенаправляем на страницу входа…"}</p></main>;
   return <main className="space-app">
     <aside className="space-rail">
@@ -51,7 +62,7 @@ export function SpaceShell({active,eyebrow,title,description,children,storageSta
     </aside>
     <section className="space-main">
       <header className="space-header"><div className="space-mobile-brand"><Image src="/ai-orb.svg" width={28} height={28} alt=""/> <span>АФЕЯ <small>APHEYA</small></span></div><span className="space-header-note">ТВОЁ ЛИЧНОЕ ПРОСТРАНСТВО</span><Link href="/" className="space-home-link"><Icon name="home"/> <span>На главную</span></Link><span className={"space-sync-status "+storageStatus}>{storageStatus==="synced"?"Сохранено в облаке":storageStatus==="local"?"Локально · нет связи":"Синхронизация…"}</span><Link href="/chat" className="space-open-chat">Открыть чат <span>↗</span></Link></header>
-      <div className="space-page-content"><div className="space-page-heading"><div className="space-page-eyebrow">{eyebrow}</div><h1>{title}</h1><p>{description}</p></div>{storageStatus==="loading"?<div className="space-cloud-loading">Синхронизируем твоё пространство…</div>:children}</div>
+      <div className="space-page-content"><div className="space-page-heading"><div className="space-page-eyebrow">{eyebrow}</div><h1>{title}</h1><p>{description}</p></div>{subscriptionLoading?<div className="space-cloud-loading">Проверяем доступ к твоему пространству…</div>:allowed?(storageStatus==="loading"?<div className="space-cloud-loading">Синхронизируем твоё пространство…</div>:children):<section className="subscription-lock"><span className="subscription-lock-kicker">ДОПОЛНИТЕЛЬНЫЕ ВОЗМОЖНОСТИ АФЕИ</span><h2>Эта функция пока закрыта.</h2><p>{subscription?.trialActive?"Пробный доступ ко всем возможностям завершится через 24 часа после регистрации.":"Открой эту функцию с подпиской Pro или Ultimatum."}</p><div className="subscription-lock-meta"><span>Текущий тариф</span><b>{subscription?.trialActive?"Пробный доступ":subscription?.effectivePlan==="pro"?"Pro":subscription?.effectivePlan==="ultimatum"?"Ultimatum":"Free"}</b></div><Link href="/space/subscription" className="subscription-lock-button">Посмотреть тарифы <span>↗</span></Link></section>}</div>
     </section>
     <nav className="space-mobile-nav" aria-label="Основная навигация"><Link href="/space" className={active==="overview"?"active":""} aria-current={active==="overview"?"page":undefined}><Icon name="home"/><span>Главная</span></Link><Link href="/space/mood" className={active==="mood"?"active":""} aria-current={active==="mood"?"page":undefined}><Icon name="heart"/><span>Настроение</span></Link><Link href="/chat" className="space-mobile-chat"><Icon name="message"/><span>Чат</span></Link><Link href="/space/practices" className={active==="practices"?"active":""} aria-current={active==="practices"?"page":undefined}><Icon name="spark"/><span>Практики</span></Link><Link href="/space/profile" className={active==="profile"?"active space-mobile-all":"space-mobile-all"} aria-current={active==="profile"?"page":undefined}><Icon name="user"/><span>Профиль</span></Link></nav>
   </main>;
